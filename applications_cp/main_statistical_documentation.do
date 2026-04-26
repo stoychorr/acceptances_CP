@@ -1,6 +1,4 @@
-* ============================================================
 * BREXIT UCAS: ADMISSIONS-PIPELINE CONDUCT MODELS ONLY
-* ============================================================
 
 clear all
 set more off
@@ -24,7 +22,7 @@ ssc install reghdfe, replace
 
 ssc install require, replace
 
-* ---------- 1. Import ----------
+* Import
 
 import excel "/Users/stoycho/Desktop/applications_cp/data_filtered.xlsx", sheet("full_data") firstrow clear
 
@@ -60,7 +58,7 @@ duplicates report country_id Year
 isid country_id Year
 xtset country_id Year
 
-* ---------- 2. Variables ----------
+*Variables
 gen post = Year >= 2021
 gen event_time = Year - 2020
 
@@ -83,10 +81,7 @@ gen ln_app_lag  = ln(L.Applicants + 1)
 
 drop if missing(ln_acc_rate, ln_app_lag, eu_real, post, event_time)
 
-* ============================================================
-* 3. STATIC PIPELINE CONDUCT PARAMETER
-* ============================================================
-
+* STATIC PIPELINE CONDUCT PARAMETER
 
 reghdfe ln_acc_rate ///
     c.ln_app_lag ///
@@ -103,8 +98,7 @@ reghdfe ln_acc_rate ///
     i.country_id i.Year, ///
     vce(cluster country_id)
 	
-* 4. EVENT-STUDY PIPELINE CONDUCT MODEL
-
+* EVENT-STUDY PIPELINE CONDUCT MODEL
 
 * Event-time variable
 gen event_id = event_time + 10
@@ -120,6 +114,7 @@ reghdfe ln_acc_rate ///
 eststo conduct_event
 
 * Plot only EU x event-time x lagged-applicant coefficients
+
 cap which coefplot
 if _rc ssc install coefplot, replace
 
@@ -146,9 +141,7 @@ coefplot conduct_event, ///
 
 graph export "conduct_event_study.png", replace
 
-* ============================================================
-* 5. RELOAD DATA FOR QUANTILE MODELS
-* ============================================================
+* RELOAD DATA FOR QUANTILE MODELS
 
 import excel "/Users/stoycho/Desktop/applications_cp/data_filtered.xlsx", ///
     sheet("full_data") firstrow clear
@@ -226,10 +219,9 @@ eststo conduct_q75
 
 esttab conduct_q25 conduct_q50 conduct_q75, se
 
-* ============================================================
 * REAL GMM: DYNAMIC ADMISSIONS-PIPELINE CONDUCT MODEL
 * Same conduct structure as FE / quantile models
-* ============================================================
+
 
 cap which xtabond2
 if _rc ssc install xtabond2, replace
@@ -255,3 +247,109 @@ xtabond2 ln_acc_rate ///
     twostep robust small
 
 eststo conduct_sysgmm
+
+* new regressions with alternative control groups
+
+clear all
+set more off
+
+import excel "/Users/stoycho/Documents/GitHub/acceptances_CP/applications_cp/data_filtered.xlsx", ///
+    sheet("full_data") firstrow clear
+
+keep if Year >= 2016
+drop if Domicile_named_country == "All"
+
+destring Acceptance_rate, replace ignore(",") force
+destring Applicants, replace ignore(",") force
+
+* -------------------------
+* Group definitions
+* -------------------------
+
+gen eu_real = inlist(Domicile_named_country,"Austria","Belgium","Bulgaria","Croatia","Cyprus (European Union)") | ///
+              inlist(Domicile_named_country,"Czech Republic","Denmark","Estonia","Finland","France") | ///
+              inlist(Domicile_named_country,"Germany","Greece","Hungary","Italy","Latvia") | ///
+              inlist(Domicile_named_country,"Lithuania","Luxembourg","Malta","Netherlands","Poland") | ///
+              inlist(Domicile_named_country,"Portugal","Romania","Slovakia","Slovenia","Spain","Sweden")
+
+gen synth_poor = inlist(Domicile_named_country,"Pakistan","Nepal","Bangladesh","Ethiopia") | ///
+                 inlist(Domicile_named_country,"Uganda","Tanzania, United Republic of","Rwanda","Mozambique") | ///
+                 inlist(Domicile_named_country,"Malawi","Sierra Leone","Ghana","Nigeria") | ///
+                 inlist(Domicile_named_country,"Kenya","Zimbabwe")
+
+gen synth_rich = inlist(Domicile_named_country,"United States of America","Canada","Australia","Norway") | ///
+                 inlist(Domicile_named_country,"Switzerland","Singapore","Qatar","United Arab Emirates") | ///
+                 inlist(Domicile_named_country,"Kuwait","Saudi Arabia","Israel","Japan") | ///
+                 Domicile_named_country == "Hong Kong"
+
+gen synth_standard = ///
+    inlist(Domicile_named_country,"Australia","Saudi Arabia","Russian Federation","Peru","Kuwait") | ///
+    inlist(Domicile_named_country,"Bahrain","Singapore","Switzerland","Hong Kong","United States of America") | ///
+    inlist(Domicile_named_country,"Thailand","Canada","Mauritius","Qatar","Norway") | ///
+    inlist(Domicile_named_country,"Israel","Malaysia","Jordan","Albania","Serbia") | ///
+    inlist(Domicile_named_country,"Ireland","Jersey","Macao","United Arab Emirates","Vietnam [Viet Nam]") | ///
+    Domicile_named_country == "Turkey"
+
+* Keep only countries ever used by the regression modules
+keep if eu_real == 1 | synth_poor == 1 | synth_rich == 1 | synth_standard ==1
+
+encode Domicile_named_country, gen(country_id)
+isid country_id Year
+xtset country_id Year
+
+gen post = Year >= 2021
+gen event_time = Year - 2020
+
+gen ln_acc_rate = ln(Acceptance_rate + 1)
+gen ln_app_lag  = ln(L.Applicants + 1)
+
+drop if missing(ln_acc_rate, ln_app_lag, eu_real, post)
+
+* Model 1: EU vs poor controls only
+
+reghdfe ln_acc_rate ///
+    c.ln_app_lag ///
+    i.eu_real#c.ln_app_lag ///
+    i.post#c.ln_app_lag ///
+    i.eu_real#i.post#c.ln_app_lag ///
+    if eu_real == 1 | synth_poor == 1, ///
+    absorb(country_id Year) vce(cluster country_id)
+
+eststo conduct_poor
+
+* Model 2: EU vs rich controls only
+
+reghdfe ln_acc_rate ///
+    c.ln_app_lag ///
+    i.eu_real#c.ln_app_lag ///
+    i.post#c.ln_app_lag ///
+    i.eu_real#i.post#c.ln_app_lag ///
+    if eu_real == 1 | synth_rich == 1, ///
+    absorb(country_id Year) vce(cluster country_id)
+
+eststo conduct_rich
+
+* Model 3: EU vs pooled poor + rich controls
+
+reghdfe ln_acc_rate ///
+    c.ln_app_lag ///
+    i.eu_real#c.ln_app_lag ///
+    i.post#c.ln_app_lag ///
+    i.eu_real#i.post#c.ln_app_lag ///
+    if eu_real == 1 | synth_poor == 1 | synth_rich == 1, ///
+    absorb(country_id Year) vce(cluster country_id)
+
+eststo conduct_pooled
+
+* Model: EU minus Portugal vs standard synthetic controls
+
+reghdfe ln_acc_rate ///
+    c.ln_app_lag ///
+    i.eu_real#c.ln_app_lag ///
+    i.post#c.ln_app_lag ///
+    i.eu_real#i.post#c.ln_app_lag ///
+    if (eu_real == 1 | synth_standard == 1) ///
+        & Domicile_named_country != "Portugal", ///
+    absorb(country_id Year) vce(cluster country_id)
+
+eststo c_std_nopt
