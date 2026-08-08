@@ -1,0 +1,387 @@
+---
+title: "Ireland's Postgraduate Masters and the Brexit Tuition Effect"
+subtitle: "Revised synthetic difference-in-differences analysis"
+author: "Stoycho Nikolov"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    number_sections: true
+  pdf_document:
+    toc: true
+    number_sections: true
+params:
+  taught_file: "taught_masters.csv"
+  research_file: "research_masters.csv"
+  treatment_year: "2021/2022"
+  excluded_donors: !r c("India", "China")
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE, message = FALSE, warning = FALSE,
+  fig.width = 7.2, fig.height = 4.4, fig.align = "center"
+)
+options(scipen = 999)
+set.seed(1305)
+```
+
+# Purpose
+
+This file reproduces the taught-masters and research-masters estimates and the
+diagnostic checks reported in the revised manuscript. The outcome is annual
+enrolment in Ireland by domicile country. Other European Union countries form
+the treated group and Non-EU countries form the donor pool. Treatment begins in
+2021/22, after the Brexit transition ended.
+
+The coefficient is an enrolment effect, not a structural demand parameter. If
+Irish programmes ration places, the estimate can combine displaced demand with
+substitution across rationed and unrationed programmes. The empirical checks
+therefore test the stability of the enrolment result across donor pools and do
+not reinterpret enrolment as unconstrained demand.
+
+# Packages and data
+
+```{r packages}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(synthdid)
+library(sandwich)
+library(lmtest)
+library(knitr)
+
+`%notin%` <- Negate(`%in%`)
+```
+
+```{r data}
+years <- c(
+  "2018/2019", "2019/2020", "2020/2021", "2021/2022",
+  "2022/2023", "2023/2024", "2024/2025"
+)
+
+locate_data <- function(name) {
+  candidates <- c(name, file.path("data", name), file.path("..", "data", name))
+  hit <- candidates[file.exists(candidates)]
+  if (!length(hit)) stop("Could not find ", name, ".")
+  hit[[1]]
+}
+
+read_hea_panel <- function(path) {
+  x <- read.csv(path, check.names = FALSE, stringsAsFactors = FALSE)
+  names(x)[1:2] <- c("group", "country")
+  x <- x[!grepl("_TOTAL$", x$group) & x$group != "TOTAL", ]
+  x[years] <- lapply(x[years], function(z) {
+    z <- suppressWarnings(as.numeric(z))
+    z[is.na(z)] <- 0
+    z
+  })
+  x
+}
+
+taught <- read_hea_panel(locate_data(params$taught_file))
+research <- read_hea_panel(locate_data(params$research_file))
+T0_main <- match(params$treatment_year, years) - 1L
+stopifnot(T0_main == 3L)
+```
+
+# Estimation helpers
+
+```{r helpers}
+make_blocks <- function(df, analysis_years = years, drop_controls = character(),
+                        retain_zero_treated = FALSE,
+                        retain_zero_controls = FALSE) {
+  treated <- df %>% filter(group == "(Other) EU")
+  controls <- df %>%
+    filter(group == "Non-EU", country %notin% drop_controls)
+
+  if (!retain_zero_treated) {
+    treated <- treated[rowSums(treated[analysis_years]) > 0, , drop = FALSE]
+  }
+  if (!retain_zero_controls) {
+    controls <- controls[rowSums(controls[analysis_years]) > 0, , drop = FALSE]
+  }
+
+  Y <- as.matrix(bind_rows(controls, treated)[analysis_years])
+  storage.mode(Y) <- "double"
+  list(
+    Y = Y, N0 = nrow(controls), N1 = nrow(treated),
+    controls = controls, treated = treated, years = analysis_years
+  )
+}
+
+fit_sdid <- function(df, analysis_years = years, T0 = T0_main,
+                     drop_controls = character(),
+                     vcov_method = "bootstrap") {
+  b <- make_blocks(df, analysis_years, drop_controls)
+  est <- synthdid_estimate(b$Y, N0 = b$N0, T0 = T0)
+  se <- sqrt(as.numeric(vcov(est, method = vcov_method)))
+  z <- as.numeric(est) / se
+  c(b, list(
+    est = est, att = as.numeric(est), se = se,
+    p = 2 * pnorm(-abs(z)), T0 = T0
+  ))
+}
+
+sdid_event_path <- function(fit, label) {
+  w <- attr(fit$est, "weights")
+  treated_path <- colMeans(fit$Y[(fit$N0 + 1):nrow(fit$Y), , drop = FALSE])
+  control_path <- as.numeric(t(w$omega) %*%
+                               fit$Y[seq_len(fit$N0), , drop = FALSE])
+  raw_gap <- treated_path - control_path
+  pre_gap <- sum(w$lambda * raw_gap[seq_len(fit$T0)])
+  data.frame(
+    model = label,
+    year = fit$years,
+    event_time = seq_along(fit$years) - (fit$T0 + 1L),
+    estimate = raw_gap - pre_gap
+  )
+}
+
+make_long <- function(df, analysis_years = years,
+                      drop_controls = character()) {
+  b <- make_blocks(df, analysis_years, drop_controls)
+  bind_rows(
+    b$controls %>% mutate(eu = 0L),
+    b$treated %>% mutate(eu = 1L)
+  ) %>%
+    mutate(unit = paste(group, country, sep = "__")) %>%
+    pivot_longer(all_of(analysis_years), names_to = "year", values_to = "outcome") %>%
+    mutate(year_id = match(year, analysis_years))
+}
+
+twfe_event_test <- function(df, drop_controls = character(), reference = 3L) {
+  dat <- make_long(df, years, drop_controls)
+  event_ids <- setdiff(seq_along(years), reference)
+  event_vars <- paste0("event_", event_ids)
+  for (j in seq_along(event_ids)) {
+    dat[[event_vars[j]]] <- dat$eu * as.integer(dat$year_id == event_ids[j])
+  }
+  form <- as.formula(paste(
+    "outcome ~", paste(event_vars, collapse = " + "),
+    "+ factor(unit) + factor(year_id)"
+  ))
+  mod <- lm(form, data = dat)
+  V <- vcovCL(mod, cluster = dat$unit, type = "HC1")
+  ct <- coeftest(mod, vcov. = V)
+
+  lead_names <- paste0("event_", seq_len(reference - 1L))
+  lead_names <- intersect(lead_names, rownames(ct))
+  b <- coef(mod)[lead_names]
+  V_pre <- V[lead_names, lead_names, drop = FALSE]
+  W <- as.numeric(t(b) %*% qr.solve(V_pre, b))
+
+  event_table <- data.frame(
+    year_id = event_ids,
+    year = years[event_ids],
+    event_time = event_ids - (reference + 1L),
+    estimate = ct[event_vars, "Estimate"],
+    std_error = ct[event_vars, "Std. Error"],
+    p = ct[event_vars, "Pr(>|t|)"],
+    row.names = NULL
+  )
+
+  list(
+    table = event_table,
+    joint_pretrend_p = pchisq(W, df = length(lead_names), lower.tail = FALSE)
+  )
+}
+
+fake_onset <- function(df, drop_controls = character()) {
+  placebo_years <- years[1:3]
+  dat <- make_long(df, placebo_years, drop_controls) %>%
+    mutate(fake_post = as.integer(year_id == 3L), did = eu * fake_post)
+  mod <- lm(outcome ~ did + factor(unit) + factor(year_id), data = dat)
+  V <- vcovCL(mod, cluster = dat$unit, type = "HC1")
+  ct <- coeftest(mod, vcov. = V)
+  data.frame(
+    estimate = ct["did", "Estimate"],
+    std_error = ct["did", "Std. Error"],
+    p = ct["did", "Pr(>|t|)"]
+  )
+}
+
+tidy_sdid <- function(fit, outcome, donor_pool) {
+  data.frame(
+    outcome = outcome, donor_pool = donor_pool,
+    estimate = fit$att, std_error = fit$se,
+    p = fit$p, donors = fit$N0, treated = fit$N1
+  )
+}
+```
+
+# Main estimates
+
+The preferred donor pool excludes India and China because their exceptional
+post-2020 growth is not a credible approximation to the counterfactual path for
+European Union enrolment. The full pool remains visible as a prespecified
+sensitivity result.
+
+```{r main-estimates}
+fit_taught_full <- fit_sdid(taught)
+fit_taught_preferred <- fit_sdid(
+  taught, drop_controls = params$excluded_donors
+)
+fit_research_full <- fit_sdid(research)
+fit_research_preferred <- fit_sdid(
+  research, drop_controls = params$excluded_donors
+)
+
+main_results <- bind_rows(
+  tidy_sdid(fit_taught_full, "Taught masters", "Full donor pool"),
+  tidy_sdid(fit_taught_preferred, "Taught masters", "Excluding India and China"),
+  tidy_sdid(fit_research_full, "Research masters", "Full donor pool"),
+  tidy_sdid(fit_research_preferred, "Research masters", "Excluding India and China")
+)
+
+kable(
+  transform(main_results,
+            estimate = round(estimate, 2), std_error = round(std_error, 2),
+            p = round(p, 3)),
+  row.names = FALSE,
+  caption = "Synthetic difference-in-differences estimates"
+)
+```
+
+# Pretrends and fake-onset tests
+
+The event-study coefficients use an unweighted country and year fixed-effects
+model with country-clustered standard errors. They are a transparent diagnostic
+for the identifying trend assumption. The joint test evaluates the two leads.
+The fake-onset test assigns treatment to 2020/21 and discards every genuine
+post-treatment year.
+
+```{r pretrend-tests}
+diagnostic_specs <- list(
+  "Taught, full pool" = list(data = taught, drop = character()),
+  "Taught, preferred pool" = list(data = taught, drop = params$excluded_donors),
+  "Research, full pool" = list(data = research, drop = character()),
+  "Research, preferred pool" = list(data = research, drop = params$excluded_donors)
+)
+
+diagnostics <- lapply(names(diagnostic_specs), function(nm) {
+  s <- diagnostic_specs[[nm]]
+  es <- twfe_event_test(s$data, s$drop)
+  pl <- fake_onset(s$data, s$drop)
+  data.frame(
+    specification = nm,
+    joint_pretrend_p = es$joint_pretrend_p,
+    fake_onset_estimate = pl$estimate,
+    fake_onset_se = pl$std_error,
+    fake_onset_p = pl$p
+  )
+}) %>% bind_rows()
+
+kable(
+  transform(diagnostics,
+            joint_pretrend_p = round(joint_pretrend_p, 3),
+            fake_onset_estimate = round(fake_onset_estimate, 2),
+            fake_onset_se = round(fake_onset_se, 2),
+            fake_onset_p = round(fake_onset_p, 3)),
+  row.names = FALSE,
+  caption = "Joint pretrend and fake-onset tests"
+)
+```
+
+```{r taught-event-plot}
+taught_event <- sdid_event_path(fit_taught_preferred, "Taught masters")
+
+ggplot(taught_event, aes(event_time, estimate)) +
+  geom_hline(yintercept = 0, colour = "grey55") +
+  geom_vline(xintercept = -0.5, linetype = 2, colour = "grey45") +
+  geom_line(linewidth = 0.7, colour = "#1B4F72") +
+  geom_point(size = 2, colour = "#1B4F72") +
+  scale_x_continuous(breaks = taught_event$event_time,
+                     labels = taught_event$year) +
+  labs(x = NULL, y = "Treated minus synthetic control",
+       title = "Preferred taught-masters synthetic difference-in-differences path") +
+  theme_minimal(base_size = 11) +
+  theme(axis.text.x = element_text(angle = 35, hjust = 1))
+```
+
+# Alternative control groups
+
+The following specifications remove donor groups associated with distinct
+post-2020 mobility shocks. They address the concern that an unrationed donor
+market with an exceptional demand shock may be a poor counterfactual for a
+rationed Irish market. They do not identify latent demand directly.
+
+```{r alternative-controls}
+alternative_drops <- list(
+  "Full pool" = character(),
+  "Excluding India and China" = c("India", "China"),
+  "Excluding flagged high-growth donors" = c(
+    "India", "China", "Qatar", "Pakistan", "Saudi Arabia", "Macao", "Bahrain"
+  ),
+  "Excluding South Asia" = c(
+    "Afghanistan", "India", "Pakistan", "Bangladesh", "Sri Lanka", "Nepal",
+    "Bhutan", "Maldives"
+  ),
+  "Excluding East Asia" = c(
+    "China", "Hong Kong", "Macao", "Japan", "Korea, Republic of", "Taiwan", "Mongolia"
+  ),
+  "Excluding Gulf states" = c(
+    "Bahrain", "Kuwait", "Oman", "Qatar", "Saudi Arabia", "United Arab Emirates"
+  ),
+  "Excluding North America" = c("Canada", "United States")
+)
+
+alternative_results <- lapply(names(alternative_drops), function(nm) {
+  f <- fit_sdid(taught, drop_controls = alternative_drops[[nm]])
+  data.frame(
+    donor_pool = nm, estimate = f$att, std_error = f$se,
+    p = f$p, donors = f$N0
+  )
+}) %>% bind_rows()
+
+kable(
+  transform(alternative_results,
+            estimate = round(estimate, 2), std_error = round(std_error, 2),
+            p = round(p, 3)),
+  row.names = FALSE,
+  caption = "Taught-masters estimates under alternative donor exclusions"
+)
+```
+
+# Leave-one-donor-out stability
+
+```{r leave-one-out}
+preferred_controls <- fit_taught_preferred$controls$country
+
+leave_one_out <- lapply(preferred_controls, function(country_i) {
+  f <- fit_sdid(
+    taught,
+    drop_controls = c(params$excluded_donors, country_i),
+    vcov_method = "jackknife"
+  )
+  data.frame(omitted_donor = country_i, estimate = f$att)
+}) %>% bind_rows() %>% arrange(estimate)
+
+kable(
+  transform(leave_one_out, estimate = round(estimate, 2)),
+  row.names = FALSE,
+  caption = "Preferred taught-masters estimate after omitting each donor in turn"
+)
+
+ggplot(leave_one_out, aes(reorder(omitted_donor, estimate), estimate)) +
+  geom_hline(yintercept = fit_taught_preferred$att, linetype = 2,
+             colour = "grey45") +
+  geom_point(colour = "#1B4F72") +
+  coord_flip() +
+  labs(x = NULL, y = "SDID estimate",
+       title = "Leave-one-donor-out stability") +
+  theme_minimal(base_size = 10)
+```
+
+# Reproducibility information
+
+```{r session-info}
+sessionInfo()
+```
+
+# Reference
+
+Arkhangelsky, D., Athey, S., Hirshberg, D. A., Imbens, G. W., & Wager, S.
+(2021). Synthetic difference-in-differences. *American Economic Review, 111*(12),
+4088–4118. https://doi.org/10.1257/aer.20190159

@@ -1,0 +1,383 @@
+---
+title: "Ireland's Postgraduate Masters and the Brexit Tuition Effect"
+author: "Stoycho Nikolov"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+  pdf_document:
+    toc: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+set.seed(1305)
+```
+
+# Packages
+
+```{r packages}
+library(dplyr)
+library(tidyr)
+library(synthdid)
+library(fixest)
+library(knitr)
+```
+
+# Data
+
+The RMD and the two CSV files are in the same folder.
+
+```{r data}
+years <- c(
+  "2018/2019", "2019/2020", "2020/2021", "2021/2022",
+  "2022/2023", "2023/2024", "2024/2025"
+)
+
+taught <- read.csv("HEA_Students_Summary_Domicile Group_by_Academic_Year_2026-07-05 18_01_03.996032.csv", check.names = FALSE)
+research <- read.csv("HEA_Students_Summary_Domicile Group_by_Academic_Year_2026-07-05 18_01_36.941688.csv", check.names = FALSE)
+
+names(taught)[1:2] <- c("group", "country")
+names(research)[1:2] <- c("group", "country")
+
+taught[years] <- lapply(taught[years], as.numeric)
+research[years] <- lapply(research[years], as.numeric)
+taught[years][is.na(taught[years])] <- 0
+research[years][is.na(research[years])] <- 0
+
+taught <- taught[
+  taught$group %in% c("(Other) EU", "Non-EU") &
+    !grepl("_TOTAL$", taught$group) &
+    rowSums(taught[years]) > 0,
+]
+
+research <- research[
+  research$group %in% c("(Other) EU", "Non-EU") &
+    !grepl("_TOTAL$", research$group) &
+    rowSums(research[years]) > 0,
+]
+
+taught_eu <- taught[taught$group == "(Other) EU", ]
+taught_non_eu <- taught[taught$group == "Non-EU", ]
+taught_non_eu_ex <- taught_non_eu[
+  !taught_non_eu$country %in% c("India", "China"),
+]
+
+research_eu <- research[research$group == "(Other) EU", ]
+research_non_eu <- research[research$group == "Non-EU", ]
+research_non_eu_ex <- research_non_eu[
+  !research_non_eu$country %in% c("India", "China"),
+]
+```
+
+# Synthetic difference-in-differences
+
+```{r sdid}
+Y_taught_full <- as.matrix(rbind(taught_non_eu[years], taught_eu[years]))
+Y_taught_ex <- as.matrix(rbind(taught_non_eu_ex[years], taught_eu[years]))
+Y_research_full <- as.matrix(rbind(research_non_eu[years], research_eu[years]))
+Y_research_ex <- as.matrix(rbind(research_non_eu_ex[years], research_eu[years]))
+
+sdid_taught_full <- synthdid_estimate(
+  Y_taught_full, N0 = nrow(taught_non_eu), T0 = 3
+)
+
+sdid_taught_ex <- synthdid_estimate(
+  Y_taught_ex, N0 = nrow(taught_non_eu_ex), T0 = 3
+)
+
+sdid_research_full <- synthdid_estimate(
+  Y_research_full, N0 = nrow(research_non_eu), T0 = 3
+)
+
+sdid_research_ex <- synthdid_estimate(
+  Y_research_ex, N0 = nrow(research_non_eu_ex), T0 = 3
+)
+
+se_taught_full <- sqrt(as.numeric(vcov(sdid_taught_full, method = "bootstrap")))
+se_taught_ex <- sqrt(as.numeric(vcov(sdid_taught_ex, method = "bootstrap")))
+se_research_full <- sqrt(as.numeric(vcov(sdid_research_full, method = "bootstrap")))
+se_research_ex <- sqrt(as.numeric(vcov(sdid_research_ex, method = "bootstrap")))
+
+sdid_results <- data.frame(
+  model = c(
+    "Taught full",
+    "Taught excluding India and China",
+    "Research full",
+    "Research excluding India and China"
+  ),
+  estimate = c(
+    as.numeric(sdid_taught_full),
+    as.numeric(sdid_taught_ex),
+    as.numeric(sdid_research_full),
+    as.numeric(sdid_research_ex)
+  ),
+  std_error = c(
+    se_taught_full,
+    se_taught_ex,
+    se_research_full,
+    se_research_ex
+  )
+)
+
+sdid_results$p_value <- 2 * pnorm(
+  -abs(sdid_results$estimate / sdid_results$std_error)
+)
+
+kable(sdid_results, digits = 3, row.names = FALSE)
+```
+
+# Two-way fixed effects
+
+The TWFE samples match the four SDID samples. Standard errors are clustered by
+domicile country.
+
+```{r twfe-data}
+taught_long <- taught %>%
+  mutate(
+    eu = as.integer(group == "(Other) EU"),
+    unit = paste(group, country, sep = "__")
+  ) %>%
+  pivot_longer(all_of(years), names_to = "year", values_to = "enrolment") %>%
+  mutate(
+    post = as.integer(year %in% years[4:7]),
+    did = eu * post
+  )
+
+research_long <- research %>%
+  mutate(
+    eu = as.integer(group == "(Other) EU"),
+    unit = paste(group, country, sep = "__")
+  ) %>%
+  pivot_longer(all_of(years), names_to = "year", values_to = "enrolment") %>%
+  mutate(
+    post = as.integer(year %in% years[4:7]),
+    did = eu * post
+  )
+
+taught_long_ex <- taught_long[
+  !taught_long$country %in% c("India", "China"),
+]
+
+research_long_ex <- research_long[
+  !research_long$country %in% c("India", "China"),
+]
+```
+
+```{r twfe}
+twfe_taught_full <- feols(
+  enrolment ~ did | unit + year,
+  cluster = ~unit,
+  data = taught_long
+)
+
+twfe_taught_ex <- feols(
+  enrolment ~ did | unit + year,
+  cluster = ~unit,
+  data = taught_long_ex
+)
+
+twfe_research_full <- feols(
+  enrolment ~ did | unit + year,
+  cluster = ~unit,
+  data = research_long
+)
+
+twfe_research_ex <- feols(
+  enrolment ~ did | unit + year,
+  cluster = ~unit,
+  data = research_long_ex
+)
+
+etable(
+  list(
+    "Taught full" = twfe_taught_full,
+    "Taught excluding India and China" = twfe_taught_ex,
+    "Research full" = twfe_research_full,
+    "Research excluding India and China" = twfe_research_ex
+  ),
+  dict = c(did = "EU x Post"),
+  fitstat = ~n + r2 + ar2
+)
+```
+
+# Event studies
+
+```{r}
+# Four event studies matching the four main specifications
+
+es_taught_full <- feols(
+  enrolment ~ i(year, eu, ref = "2020/2021") | unit + year,
+  cluster = ~unit,
+  data = taught_long
+)
+
+es_taught_ex <- feols(
+  enrolment ~ i(year, eu, ref = "2020/2021") | unit + year,
+  cluster = ~unit,
+  data = taught_long_ex
+)
+
+es_research_full <- feols(
+  enrolment ~ i(year, eu, ref = "2020/2021") | unit + year,
+  cluster = ~unit,
+  data = research_long
+)
+
+es_research_ex <- feols(
+  enrolment ~ i(year, eu, ref = "2020/2021") | unit + year,
+  cluster = ~unit,
+  data = research_long_ex
+)
+
+event_models <- list(
+  "Taught full" = es_taught_full,
+  "Taught excluding India and China" = es_taught_ex,
+  "Research full" = es_research_full,
+  "Research excluding India and China" = es_research_ex
+)
+
+print(
+  etable(
+    event_models,
+    keep = "year",
+    se.below = TRUE,
+    fitstat = ~n + r2 + ar2
+  )
+)
+
+old_par <- par(no.readonly = TRUE)
+
+par(mfrow = c(2, 2))
+
+iplot(
+  es_taught_full,
+  main = "Taught masters, full pool",
+  xlab = "Academic year",
+  ylab = "EU effect",
+  ref.line = 0
+)
+
+iplot(
+  es_taught_ex,
+  main = "Taught masters, excluding India and China",
+  xlab = "Academic year",
+  ylab = "EU effect",
+  ref.line = 0
+)
+
+iplot(
+  es_research_full,
+  main = "Research masters, full pool",
+  xlab = "Academic year",
+  ylab = "EU effect",
+  ref.line = 0
+)
+
+iplot(
+  es_research_ex,
+  main = "Research masters, excluding India and China",
+  xlab = "Academic year",
+  ylab = "EU effect",
+  ref.line = 0
+)
+
+par(old_par)
+```
+
+```{r}
+# Native synthetic DiD treated-versus-synthetic-control plots
+
+library(ggplot2)
+
+print(
+  synthdid_plot(sdid_taught_full) +
+    scale_x_continuous(
+      breaks = 1:7,
+      labels = years
+    ) +
+    geom_vline(
+      xintercept = 3.5,
+      linetype = "dashed",
+      colour = "black"
+    ) +
+    labs(
+      title = "Taught masters, full donor pool",
+      x = "Academic year",
+      y = "Enrolment"
+    ) +
+    theme(
+      axis.text.x = element_text(angle = 45, hjust = 1)
+    )
+)
+
+print(
+  synthdid_plot(sdid_taught_ex) +
+    scale_x_continuous(
+      breaks = 1:7,
+      labels = years
+    ) +
+    geom_vline(
+      xintercept = 3.5,
+      linetype = "dashed",
+      colour = "black"
+    ) +
+    labs(
+      title = "Taught masters, excluding India and China",
+      x = "Academic year",
+      y = "Enrolment"
+    ) +
+    theme(
+      axis.text.x = element_text(angle = 45, hjust = 1)
+    )
+)
+
+print(
+  synthdid_plot(sdid_research_full) +
+    scale_x_continuous(
+      breaks = 1:7,
+      labels = years
+    ) +
+    geom_vline(
+      xintercept = 3.5,
+      linetype = "dashed",
+      colour = "black"
+    ) +
+    labs(
+      title = "Research masters, full donor pool",
+      x = "Academic year",
+      y = "Enrolment"
+    ) +
+    theme(
+      axis.text.x = element_text(angle = 45, hjust = 1)
+    )
+)
+
+print(
+  synthdid_plot(sdid_research_ex) +
+    scale_x_continuous(
+      breaks = 1:7,
+      labels = years
+    ) +
+    geom_vline(
+      xintercept = 3.5,
+      linetype = "dashed",
+      colour = "black"
+    ) +
+    labs(
+      title = "Research masters, excluding India and China",
+      x = "Academic year",
+      y = "Enrolment"
+    ) +
+    theme(
+      axis.text.x = element_text(angle = 45, hjust = 1)
+    )
+)
+```
+
+
+# Reference
+
+Arkhangelsky, D., Athey, S., Hirshberg, D. A., Imbens, G. W., & Wager, S.
+(2021). Synthetic difference-in-differences. *American Economic Review, 111*(12),
+4088–4118. https://doi.org/10.1257/aer.20190159

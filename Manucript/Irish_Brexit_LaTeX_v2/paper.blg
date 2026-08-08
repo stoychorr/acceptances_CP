@@ -1,0 +1,5 @@
+[0] Config.pm:311> INFO - This is Biber 2.16
+[0] Config.pm:314> INFO - Logfile is 'paper.blg'
+[89] biber-darwin:340> INFO - === Sat Aug  8, 2026, 23:46:51
+[289] Utils.pm:411> ERROR - Cannot find 'paper.bcf'!
+[289] Biber.pm:132> INFO - ERRORS: 1
