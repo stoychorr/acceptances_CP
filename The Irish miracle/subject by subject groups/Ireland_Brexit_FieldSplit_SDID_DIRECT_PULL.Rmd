@@ -1,0 +1,313 @@
+---
+title: "Brexit and Irish Taught-Masters Enrolment by Field of Study"
+subtitle: "Synthetic difference-in-differences with the synthdid package"
+author: "Stoycho"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    number_sections: true
+    theme: readable
+params:
+  file_hard: "Hard_sciences.xlsx"
+  file_social: "Social_sciences.xlsx"
+  drop_donors: !r c("India", "China")
+  onset_primary: 2021
+  onset_lag: 2022
+  eu_fee: 7500
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 7, fig.height = 4.3, dpi = 130)
+library(readxl)     # read the xlsx
+library(dplyr)      # reshape
+library(synthdid)   # the estimator, the jackknife, and the plot
+library(knitr)      # tables
+
+# The Excel workbooks are in the same folder as this Rmd.
+# Keep the Rmd and both xlsx files together, then knit/run from that folder.
+years <- as.character(2018:2024)
+```
+
+# What this file does
+
+This document estimates how Brexit changed European Union taught-masters enrolment in Ireland, run separately for two field groups, using the synthdid package of Arkhangelsky et al. (2021). The package does the heavy lifting, so the code here only reads the data, arranges it into a matrix, and calls the estimator. Treated units are the 26 European Union domicile countries, the donor pool is the Non-EU domicile countries, and India and China are dropped from the pool in the preferred specification because their scale swamps the synthetic control. Install the package once with `remotes::install_github("synth-inference/synthdid")`.
+
+One caveat holds throughout. The outcome is graduates rounded to the nearest five under HEA disclosure control, not entrants, so the series carry rounding noise and a graduation lag of about a year, which is why the treatment date is checked at both 2021 and 2022.
+
+# Read the two extracts
+
+Each cell of the workbook holds a full comma separated record, so the first column is read as text and parsed as a small table.
+
+```{r read}
+read_hea <- function(path) {
+  raw <- read_excel(path, col_names = FALSE)
+  df  <- read.csv(text = paste(raw[[1]], collapse = "\n"),
+                  check.names = FALSE, stringsAsFactors = FALSE)
+  names(df)[1:2] <- c("group", "country")
+  df <- df[!grepl("_TOTAL$", df$group), c("group", "country", years)]
+  df[years] <- lapply(df[years], as.numeric)
+  df[is.na(df)] <- 0
+  df
+}
+
+hard_path <- "Hard_sciences.xlsx"
+social_path <- "Social_sciences.xlsx"
+
+hard_df <- read_hea(hard_path)
+social_df <- read_hea(social_path)
+
+panel <- list(hard = hard_df,
+              social = social_df)
+```
+
+# One helper to arrange and estimate
+
+The only real work is stacking controls on top of treated units and telling the package how many of each come first. Everything after that is a package call.
+
+```{r}
+# Model 1
+# Social sciences, primary onset, full donor pool
+
+social_primary_full <- df_social %>%
+  filter(group %in% c("Non-EU", "(Other) EU")) %>%
+  mutate(tot = rowSums(across(all_of(years)))) %>%
+  filter(group == "(Other) EU" | tot > 0) %>%
+  select(-tot) %>%
+  pivot_longer(
+    cols = all_of(years),
+    names_to = "year",
+    values_to = "outcome"
+  ) %>%
+  mutate(
+    year = as.integer(year),
+    unit = country,
+    treated = ifelse(group == "(Other) EU" & year >= params$onset_primary, 1, 0)
+  ) %>%
+  select(unit, year, outcome, treated)
+
+setup_social_primary_full <- panel.matrices(
+  panel = social_primary_full,
+  unit = "unit",
+  time = "year",
+  outcome = "outcome",
+  treatment = "treated"
+)
+
+est_social_primary_full <- synthdid_estimate(
+  setup_social_primary_full$Y,
+  setup_social_primary_full$N0,
+  setup_social_primary_full$T0
+)
+
+summary(est_social_primary_full)
+plot(est_social_primary_full)
+```
+
+
+```{r helper}
+specs <- data.frame(
+  field = c(
+    "social", "social", "social", "social",
+    "hard",   "hard",   "hard",   "hard"
+  ),
+  onset = c(
+    params$onset_primary,
+    params$onset_primary,
+    params$onset_lag,
+    params$onset_lag,
+    params$onset_primary,
+    params$onset_primary,
+    params$onset_lag,
+    params$onset_lag
+  ),
+  pool = c(
+    "full pool",
+    "ex India, China",
+    "full pool",
+    "ex India, China",
+    "full pool",
+    "ex India, China",
+    "full pool",
+    "ex India, China"
+  ),
+  stringsAsFactors = FALSE
+)
+
+res <- data.frame()
+```
+
+```{r}
+for (i in seq_len(nrow(specs))) {
+
+  df_i    <- panel[[specs$field[i]]]
+  onset_i <- specs$onset[i]
+  pool_i  <- specs$pool[i]
+
+  if (pool_i == "ex India, China") {
+    drop_i <- params$drop_donors
+  } else {
+    drop_i <- character()
+  }
+
+  ctrl <- df_i %>%
+    filter(group == "Non-EU", !country %in% drop_i) %>%
+    mutate(tot = rowSums(across(all_of(years)))) %>%
+    filter(tot > 0) %>%
+    select(-tot)
+
+  trt <- df_i %>%
+    filter(group == "(Other) EU")
+
+  Y <- as.matrix(bind_rows(ctrl, trt)[years])
+
+  N0 <- nrow(ctrl)
+  T0 <- sum(as.integer(years) < onset_i)
+
+  est <- synthdid_estimate(Y, N0 = N0, T0 = T0)
+
+  att <- as.numeric(est)
+  se  <- sqrt(as.numeric(vcov(est, method = "jackknife")))
+  z   <- att / se
+  p   <- 2 * pnorm(-abs(z))
+
+  res <- rbind(
+    res,
+    data.frame(
+      field = specs$field[i],
+      onset = onset_i,
+      pool = pool_i,
+      ATT = round(att, 2),
+      SE = round(se, 2),
+      z = round(z, 2),
+      p = round(p, 3),
+      donors = N0,
+      treated = nrow(trt),
+      T0 = T0
+    )
+  )
+}
+
+res <- res[order(res$field, res$onset, res$pool), ]
+
+kable(
+  res,
+  row.names = FALSE,
+  caption = "Extra taught-masters graduates per EU country per post year"
+)
+```
+
+
+# Results across specifications
+
+```{r results}
+specs <- expand.grid(field = c("social", "hard"),
+                     onset = c(params$onset_primary, params$onset_lag),
+                     pool  = c("full pool", "ex India, China"),
+                     stringsAsFactors = FALSE)
+
+res <- data.frame()
+for (i in seq_len(nrow(specs))) {
+  s    <- specs[i, ]
+  drop <- if (s$pool == "ex India, China") params$drop_donors else character()
+  f    <- fit_sdid(panel[[s$field]], s$onset, drop)
+  z    <- f$att / f$se
+  res  <- rbind(res, data.frame(
+    field = s$field, onset = s$onset, pool = s$pool,
+    ATT = round(f$att, 2), SE = round(f$se, 2), z = round(z, 2),
+    p = round(2 * pnorm(-abs(z)), 3),
+    donors = f$N0, treated = f$N1, T0 = f$T0))
+}
+res <- res[order(res$field, res$onset, res$pool), ]
+kable(res, row.names = FALSE,
+      caption = "Extra taught-masters graduates per EU country per post year")
+```
+
+In the preferred pool that removes India and China, broad social sciences show a positive and significant effect that survives moving the treatment date for the graduation lag, while hard sciences show an effect about a quarter of the size that is indistinguishable from zero. Keeping India and China in the pool inflates the jackknife error to the point of uninformativeness, which is the reason for dropping them.
+
+# Event studies for the preferred specification
+
+The package draws the treated path against its synthetic control directly. Flat separation before treatment supports the design and a gap opening after it is the effect.
+
+```{r plot-social, fig.height=4.2}
+soc <- fit_sdid(panel$social, params$onset_primary, params$drop_donors)
+synthdid_plot(soc$est) + ggplot2::labs(title = "Broad social sciences, taught masters")
+```
+
+```{r plot-hard, fig.height=4.2}
+hard <- fit_sdid(panel$hard, params$onset_primary, params$drop_donors)
+synthdid_plot(hard$est) + ggplot2::labs(title = "Hard sciences, taught masters")
+```
+
+The social sciences panel separates sharply after treatment while the hard sciences panel barely moves. This is the model prediction in the data. The scalable field group absorbs the displaced demand and the lab-constrained one does not.
+
+# An illustrative revenue figure
+
+```{r revenue}
+pref       <- fit_sdid(panel$social, params$onset_primary, params$drop_donors)
+per_year   <- pref$att * pref$N1
+post_years <- length(years) - pref$T0
+rev_year   <- per_year * params$eu_fee
+rev_cum    <- rev_year * post_years
+
+data.frame(
+  metric = c("ATT per country per year",
+             "Extra graduates per year",
+             "Illustrative EU tuition per year",
+             "Illustrative cumulative EU tuition"),
+  value = c(sprintf("%.2f", pref$att),
+            sprintf("%.0f", per_year),
+            sprintf("EUR %s", format(round(rev_year), big.mark = ",")),
+            sprintf("EUR %s", format(round(rev_cum),  big.mark = ",")))
+) |> kable()
+```
+
+These euro figures are illustrative. They price one year of the significant social sciences effect at the European Union taught fee and read annual graduates as a stand in for annual fee payers on one year programmes, so treat them as an order of magnitude.
+
+# Appendix. First-principles cross-check
+
+The main body trusts the package. This appendix reproduces the estimator by
+hand with quadratic programming, purely to confirm the package numbers are not
+a black box. It should return the same preferred social sciences estimate.
+
+```{r appendix, message=FALSE}
+library(quadprog)
+
+simplex_ls <- function(X, y, z2) {                              # min||b+Xw-y||^2+z2||w||^2
+  X <- as.matrix(X); k <- ncol(X); A <- cbind(1, X)
+  Dmat <- 2 * (crossprod(A) + z2 * diag(c(0, rep(1, k)))) + diag(1e-8, k + 1)
+  dvec <- 2 * as.vector(crossprod(A, y))
+  Amat <- cbind(c(0, rep(1, k)), rbind(0, diag(k)))
+  sol  <- solve.QP(Dmat, dvec, Amat, c(1, rep(0, k)), meq = 1)$solution
+  w <- pmax(sol[-1], 0); w / sum(w)
+}
+
+sdid_manual <- function(Yc, Yt, T0) {
+  Yc <- as.matrix(Yc); Yt <- as.matrix(Yt)
+  N1 <- nrow(Yt); Tn <- ncol(Yc); pre <- 1:T0; post <- (T0 + 1):Tn
+  tr <- colMeans(Yt)
+  sigma <- sd(Yc[, pre[-1]] - Yc[, pre[-length(pre)]])
+  z2 <- (((N1 * (Tn - T0))^0.25 * sigma)^2) * T0
+  omega <- simplex_ls(t(Yc[, pre]), tr[pre], z2)
+  lam   <- simplex_ls(Yc[, pre], rowMeans(Yc[, post]), (1e-6 * sigma)^2)
+  synth <- as.vector(omega %*% Yc)
+  (mean(tr[post]) - sum(lam * tr[pre])) - (mean(synth[post]) - sum(lam * synth[pre]))
+}
+
+ctrl <- panel$social %>% filter(group == "Non-EU", !country %in% params$drop_donors) %>%
+  mutate(tot = rowSums(across(all_of(years)))) %>% filter(tot > 0)
+trt  <- panel$social %>% filter(group == "(Other) EU")
+manual <- sdid_manual(ctrl[years], trt[years],
+                      sum(as.integer(years) < params$onset_primary))
+
+data.frame(source = c("synthdid package", "first principles"),
+           ATT = round(c(pref$att, manual), 2)) |> kable()
+```
+
+# References
+
+Arkhangelsky, D., Athey, S., Hirshberg, D. A., Imbens, G. W., & Wager, S.
+(2021). Synthetic difference-in-differences. *American Economic Review,
+111*(12), 4088–4118. https://doi.org/10.1257/aer.20190159

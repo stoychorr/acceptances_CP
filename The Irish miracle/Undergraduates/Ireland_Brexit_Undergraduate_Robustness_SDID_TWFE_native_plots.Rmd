@@ -1,0 +1,659 @@
+---
+title: "Undergraduate robustness check, Brexit and Irish higher education"
+author: "Stoycho Nikolov"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+This script reproduces the undergraduate robustness check. It assumes the
+three HEA download files sit in the same folder as this `.Rmd`. The main
+estimator is synthetic difference in differences. A conventional, unweighted
+two-way fixed-effects model estimated with `plm` is included as a deliberately
+plain robustness check. Both estimators are run with the full donor pool and
+with China and India excluded.
+
+# Packages
+
+```{r packages}
+library(synthdid)  # synthetic difference in differences
+library(plm)       # plain panel TWFE robustness check
+library(lmtest)    # coefficient tests
+library(sandwich)  # clustered covariance matrices
+library(ggplot2)   # labels for native synthdid plots
+```
+
+# Read the three files
+
+The HEA year columns come in as text such as `2018/2019`, so the original
+column names are retained and the seven year columns are forced to numeric.
+
+```{r read}
+dom <- read.csv(
+  "HEA_Students_Summary_Domicile Group_by_Academic_Year_2026-07-10 08_36_50.712124.csv",
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+
+field <- read.csv(
+  "HEA_Students_Summary_Field of Study_by_Academic_Year_2026-07-10 08_37_06.111955.csv",
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+
+inst <- read.csv(
+  "HEA_Students_Summary_Institute_by_Academic_Year_2026-07-10 08_37_15.71355.csv",
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+
+years <- c(
+  "2018/2019", "2019/2020", "2020/2021", "2021/2022",
+  "2022/2023", "2023/2024", "2024/2025"
+)
+
+for (y in years) {
+  dom[[y]] <- as.numeric(dom[[y]])
+  field[[y]] <- as.numeric(field[[y]])
+  inst[[y]] <- as.numeric(inst[[y]])
+}
+```
+
+# Clean the domicile file
+
+The download stacks country detail rows, group subtotal rows ending in
+`_TOTAL`, and a grand `TOTAL` row. The subtotal and grand-total rows are
+removed to prevent double counting. The analysis then retains the treated
+Other EU group and the Non-EU donor pool.
+
+```{r clean}
+dom <- dom[!grepl("_TOTAL", dom[["Domicile Group"]]), ]
+dom <- dom[dom[["Domicile Group"]] != "TOTAL", ]
+
+pan_wide <- dom[
+  dom[["Domicile Group"]] %in% c("(Other) EU", "Non-EU"),
+]
+```
+
+# Reshape to a balanced country-by-year panel
+
+```{r reshape}
+long <- data.frame()
+
+for (y in years) {
+  tmp <- data.frame(
+    group = pan_wide[["Domicile Group"]],
+    country = pan_wide[["Domicile"]],
+    year = y,
+    enrol = pan_wide[[y]],
+    stringsAsFactors = FALSE
+  )
+  long <- rbind(long, tmp)
+}
+
+# Suppressed or missing cells are treated as zero, as in the original script.
+long$enrol[is.na(long$enrol)] <- 0
+
+# Numeric time index fixes the chronological ordering for panel estimators.
+long$year_id <- match(long$year, years)
+
+# Treatment begins in 2021/22 for every Other EU country.
+long$eu <- ifelse(long$group == "(Other) EU", 1, 0)
+long$post <- ifelse(long$year_id >= 4, 1, 0)
+long$did <- long$eu * long$post
+
+# Restricted donor pool used in the second specification.
+long_ex <- long[!(long$country %in% c("India", "China")), ]
+
+# Confirm that both panels are balanced.
+pdim(pdata.frame(long, index = c("country", "year_id")))
+pdim(pdata.frame(long_ex, index = c("country", "year_id")))
+
+length(unique(long$country[long$eu == 1]))
+length(unique(long$country[long$eu == 0]))
+length(unique(long_ex$country[long_ex$eu == 0]))
+```
+
+# Synthetic difference in differences
+
+Synthetic DiD estimates unit weights and pre-treatment time weights jointly.
+The reported standard errors use bootstrap inference. The first model uses all
+Non-EU countries. The second removes China and India from the donor pool.
+
+## Full donor pool
+
+```{r sdid-full}
+sdid_data_full <- panel.matrices(
+  long,
+  unit = "country",
+  time = "year_id",
+  outcome = "enrol",
+  treatment = "did"
+)
+
+sdid_full <- synthdid_estimate(
+  sdid_data_full$Y,
+  sdid_data_full$N0,
+  sdid_data_full$T0
+)
+
+sdid_full_att <- as.numeric(sdid_full)
+sdid_full_se <- sqrt(as.numeric(vcov(sdid_full, method = "bootstrap")))
+sdid_full_ci <- sdid_full_att + c(-1, 1) * 1.96 * sdid_full_se
+
+sdid_full_results <- data.frame(
+  specification = "SDID, full donor pool",
+  estimate = sdid_full_att,
+  std_error = sdid_full_se,
+  conf_low = sdid_full_ci[1],
+  conf_high = sdid_full_ci[2]
+)
+
+sdid_full_results
+summary(sdid_full)
+```
+
+```{r sdid-full-plot, fig.width=7.2, fig.height=4.8}
+synthdid_plot(sdid_full) +
+  ggplot2::labs(
+    title = "Undergraduate enrolment, full donor pool",
+    x = NULL,
+    y = "Undergraduate enrolment"
+  )
+```
+
+## China and India excluded
+
+```{r sdid-excluded}
+sdid_data_ex <- panel.matrices(
+  long_ex,
+  unit = "country",
+  time = "year_id",
+  outcome = "enrol",
+  treatment = "did"
+)
+
+sdid_ex <- synthdid_estimate(
+  sdid_data_ex$Y,
+  sdid_data_ex$N0,
+  sdid_data_ex$T0
+)
+
+sdid_ex_att <- as.numeric(sdid_ex)
+sdid_ex_se <- sqrt(as.numeric(vcov(sdid_ex, method = "bootstrap")))
+sdid_ex_ci <- sdid_ex_att + c(-1, 1) * 1.96 * sdid_ex_se
+
+sdid_ex_results <- data.frame(
+  specification = "SDID, China and India excluded",
+  estimate = sdid_ex_att,
+  std_error = sdid_ex_se,
+  conf_low = sdid_ex_ci[1],
+  conf_high = sdid_ex_ci[2]
+)
+
+sdid_ex_results
+summary(sdid_ex)
+```
+
+```{r sdid-excluded-plot, fig.width=7.2, fig.height=4.8}
+synthdid_plot(sdid_ex) +
+  ggplot2::labs(
+    title = "Undergraduate enrolment, China and India excluded",
+    x = NULL,
+    y = "Undergraduate enrolment"
+  )
+```
+
+## Synthetic DiD estimates together
+
+```{r sdid-combined}
+sdid_results <- rbind(sdid_full_results, sdid_ex_results)
+sdid_results
+```
+
+# Plain unweighted TWFE with plm
+
+These models use no entity weights. They estimate a conventional within model
+with country and year fixed effects. Standard errors are clustered by country.
+
+## Full donor pool
+
+```{r twfe-full}
+panel_full <- pdata.frame(
+  long,
+  index = c("country", "year_id"),
+  drop.index = FALSE
+)
+
+m_twfe_full <- plm(
+  enrol ~ did,
+  data = panel_full,
+  model = "within",
+  effect = "twoways"
+)
+
+vcov_twfe_full <- vcovHC(
+  m_twfe_full,
+  method = "arellano",
+  type = "HC1",
+  cluster = "group"
+)
+
+twfe_full_test <- coeftest(m_twfe_full, vcov = vcov_twfe_full)
+twfe_full_test
+```
+
+## China and India excluded
+
+```{r twfe-excluded}
+panel_ex <- pdata.frame(
+  long_ex,
+  index = c("country", "year_id"),
+  drop.index = FALSE
+)
+
+m_twfe_ex <- plm(
+  enrol ~ did,
+  data = panel_ex,
+  model = "within",
+  effect = "twoways"
+)
+
+vcov_twfe_ex <- vcovHC(
+  m_twfe_ex,
+  method = "arellano",
+  type = "HC1",
+  cluster = "group"
+)
+
+twfe_ex_test <- coeftest(m_twfe_ex, vcov = vcov_twfe_ex)
+twfe_ex_test
+```
+
+## Main estimates together
+
+```{r estimates-together}
+twfe_results <- data.frame(
+  specification = c(
+    "TWFE, full donor pool",
+    "TWFE, China and India excluded"
+  ),
+  estimate = c(
+    twfe_full_test["did", "Estimate"],
+    twfe_ex_test["did", "Estimate"]
+  ),
+  std_error = c(
+    twfe_full_test["did", "Std. Error"],
+    twfe_ex_test["did", "Std. Error"]
+  )
+)
+
+twfe_results$conf_low <- twfe_results$estimate - 1.96 * twfe_results$std_error
+twfe_results$conf_high <- twfe_results$estimate + 1.96 * twfe_results$std_error
+
+all_main_results <- rbind(sdid_results, twfe_results)
+all_main_results
+```
+
+# Event studies for every specification
+
+The omitted reference period is 2020/21, the final pre-treatment year.
+The two TWFE event studies are conventional coefficient paths with
+country-clustered 95 percent confidence intervals. The two synthetic DiD
+paths compare the treated average with the synthetic control in each year and
+normalize the gap by the SDID-weighted pre-treatment average. The mean of the
+four post-treatment values equals the corresponding SDID estimate. The
+`synthdid` package does not attach separate period-by-period standard errors
+to this curve, so it is reported as a dynamic point-estimate diagnostic.
+
+## Create event-time indicators
+
+```{r event-indicators}
+long$d_1819 <- ifelse(long$year_id == 1 & long$eu == 1, 1, 0)
+long$d_1920 <- ifelse(long$year_id == 2 & long$eu == 1, 1, 0)
+long$d_2122 <- ifelse(long$year_id == 4 & long$eu == 1, 1, 0)
+long$d_2223 <- ifelse(long$year_id == 5 & long$eu == 1, 1, 0)
+long$d_2324 <- ifelse(long$year_id == 6 & long$eu == 1, 1, 0)
+long$d_2425 <- ifelse(long$year_id == 7 & long$eu == 1, 1, 0)
+
+long_ex$d_1819 <- ifelse(long_ex$year_id == 1 & long_ex$eu == 1, 1, 0)
+long_ex$d_1920 <- ifelse(long_ex$year_id == 2 & long_ex$eu == 1, 1, 0)
+long_ex$d_2122 <- ifelse(long_ex$year_id == 4 & long_ex$eu == 1, 1, 0)
+long_ex$d_2223 <- ifelse(long_ex$year_id == 5 & long_ex$eu == 1, 1, 0)
+long_ex$d_2324 <- ifelse(long_ex$year_id == 6 & long_ex$eu == 1, 1, 0)
+long_ex$d_2425 <- ifelse(long_ex$year_id == 7 & long_ex$eu == 1, 1, 0)
+
+event_terms <- c(
+  "d_1819", "d_1920", "d_2122", "d_2223", "d_2324", "d_2425"
+)
+
+event_years <- c(
+  "2018/2019", "2019/2020", "2021/2022",
+  "2022/2023", "2023/2024", "2024/2025"
+)
+```
+
+## TWFE event study, full donor pool
+
+```{r twfe-event-full}
+panel_full_es <- pdata.frame(
+  long,
+  index = c("country", "year_id"),
+  drop.index = FALSE
+)
+
+m_es_twfe_full <- plm(
+  enrol ~ d_1819 + d_1920 + d_2122 + d_2223 + d_2324 + d_2425,
+  data = panel_full_es,
+  model = "within",
+  effect = "twoways"
+)
+
+vcov_es_twfe_full <- vcovHC(
+  m_es_twfe_full,
+  method = "arellano",
+  type = "HC1",
+  cluster = "group"
+)
+
+es_twfe_full_test <- coeftest(m_es_twfe_full, vcov = vcov_es_twfe_full)
+
+es_twfe_full <- data.frame(
+  year = event_years,
+  estimate = es_twfe_full_test[event_terms, "Estimate"],
+  std_error = es_twfe_full_test[event_terms, "Std. Error"],
+  specification = "TWFE, full donor pool",
+  stringsAsFactors = FALSE
+)
+
+es_twfe_full$conf_low <- es_twfe_full$estimate - 1.96 * es_twfe_full$std_error
+es_twfe_full$conf_high <- es_twfe_full$estimate + 1.96 * es_twfe_full$std_error
+es_twfe_full
+```
+
+```{r twfe-event-full-plot, fig.width=7.2, fig.height=4.5}
+plot(
+  1:7,
+  c(es_twfe_full$estimate[1:2], 0, es_twfe_full$estimate[3:6]),
+  type = "b",
+  pch = 19,
+  lwd = 2,
+  xaxt = "n",
+  xlab = "",
+  ylab = "Estimated effect on undergraduate enrolment",
+  main = "TWFE event study, full donor pool"
+)
+axis(1, at = 1:7, labels = years)
+abline(h = 0, lty = 2)
+abline(v = 3.5, lty = 3)
+
+arrows(
+  x0 = c(1:2, 4:7),
+  y0 = es_twfe_full$conf_low,
+  x1 = c(1:2, 4:7),
+  y1 = es_twfe_full$conf_high,
+  angle = 90,
+  code = 3,
+  length = 0.05
+)
+```
+
+## TWFE event study, China and India excluded
+
+```{r twfe-event-excluded}
+panel_ex_es <- pdata.frame(
+  long_ex,
+  index = c("country", "year_id"),
+  drop.index = FALSE
+)
+
+m_es_twfe_ex <- plm(
+  enrol ~ d_1819 + d_1920 + d_2122 + d_2223 + d_2324 + d_2425,
+  data = panel_ex_es,
+  model = "within",
+  effect = "twoways"
+)
+
+vcov_es_twfe_ex <- vcovHC(
+  m_es_twfe_ex,
+  method = "arellano",
+  type = "HC1",
+  cluster = "group"
+)
+
+es_twfe_ex_test <- coeftest(m_es_twfe_ex, vcov = vcov_es_twfe_ex)
+
+es_twfe_ex <- data.frame(
+  year = event_years,
+  estimate = es_twfe_ex_test[event_terms, "Estimate"],
+  std_error = es_twfe_ex_test[event_terms, "Std. Error"],
+  specification = "TWFE, China and India excluded",
+  stringsAsFactors = FALSE
+)
+
+es_twfe_ex$conf_low <- es_twfe_ex$estimate - 1.96 * es_twfe_ex$std_error
+es_twfe_ex$conf_high <- es_twfe_ex$estimate + 1.96 * es_twfe_ex$std_error
+es_twfe_ex
+```
+
+```{r twfe-event-excluded-plot, fig.width=7.2, fig.height=4.5}
+plot(
+  1:7,
+  c(es_twfe_ex$estimate[1:2], 0, es_twfe_ex$estimate[3:6]),
+  type = "b",
+  pch = 19,
+  lwd = 2,
+  xaxt = "n",
+  xlab = "",
+  ylab = "Estimated effect on undergraduate enrolment",
+  main = "TWFE event study, China and India excluded"
+)
+axis(1, at = 1:7, labels = years)
+abline(h = 0, lty = 2)
+abline(v = 3.5, lty = 3)
+
+arrows(
+  x0 = c(1:2, 4:7),
+  y0 = es_twfe_ex$conf_low,
+  x1 = c(1:2, 4:7),
+  y1 = es_twfe_ex$conf_high,
+  angle = 90,
+  code = 3,
+  length = 0.05
+)
+```
+
+## Synthetic DiD event study, full donor pool
+
+```{r sdid-event-full}
+sdid_setup_full <- attr(sdid_full, "setup")
+sdid_weights_full <- attr(sdid_full, "weights")
+sdid_n1_full <- nrow(sdid_setup_full$Y) - sdid_setup_full$N0
+
+# Treated-minus-synthetic-control gap in every year.
+sdid_gap_full <- as.numeric(
+  t(c(
+    -sdid_weights_full$omega,
+    rep(1 / sdid_n1_full, sdid_n1_full)
+  )) %*% sdid_setup_full$Y
+)
+
+# Normalize every year by the SDID-weighted pre-treatment gap.
+sdid_pre_base_full <- sum(
+  sdid_gap_full[1:sdid_setup_full$T0] * sdid_weights_full$lambda
+)
+
+sdid_curve_full <- sdid_gap_full - sdid_pre_base_full
+
+es_sdid_full <- data.frame(
+  year = years,
+  estimate = sdid_curve_full,
+  specification = "SDID, full donor pool",
+  stringsAsFactors = FALSE
+)
+
+es_sdid_full
+mean(es_sdid_full$estimate[4:7])
+as.numeric(sdid_full)
+```
+
+```{r sdid-event-full-plot, fig.width=7.2, fig.height=4.8}
+synthdid_plot(sdid_full) +
+  ggplot2::labs(
+    title = "Undergraduate enrolment, full donor pool",
+    x = NULL,
+    y = "Undergraduate enrolment"
+  )
+```
+
+## Synthetic DiD event study, China and India excluded
+
+```{r sdid-event-excluded}
+sdid_setup_ex <- attr(sdid_ex, "setup")
+sdid_weights_ex <- attr(sdid_ex, "weights")
+sdid_n1_ex <- nrow(sdid_setup_ex$Y) - sdid_setup_ex$N0
+
+# Treated-minus-synthetic-control gap in every year.
+sdid_gap_ex <- as.numeric(
+  t(c(
+    -sdid_weights_ex$omega,
+    rep(1 / sdid_n1_ex, sdid_n1_ex)
+  )) %*% sdid_setup_ex$Y
+)
+
+# Normalize every year by the SDID-weighted pre-treatment gap.
+sdid_pre_base_ex <- sum(
+  sdid_gap_ex[1:sdid_setup_ex$T0] * sdid_weights_ex$lambda
+)
+
+sdid_curve_ex <- sdid_gap_ex - sdid_pre_base_ex
+
+es_sdid_ex <- data.frame(
+  year = years,
+  estimate = sdid_curve_ex,
+  specification = "SDID, China and India excluded",
+  stringsAsFactors = FALSE
+)
+
+es_sdid_ex
+mean(es_sdid_ex$estimate[4:7])
+as.numeric(sdid_ex)
+```
+
+```{r sdid-event-excluded-plot, fig.width=7.2, fig.height=4.8}
+synthdid_plot(sdid_ex) +
+  ggplot2::labs(
+    title = "Undergraduate enrolment, China and India excluded",
+    x = NULL,
+    y = "Undergraduate enrolment"
+  )
+```
+
+## Combined event-study tables
+
+```{r event-tables}
+twfe_event_results <- rbind(es_twfe_full, es_twfe_ex)
+sdid_event_results <- rbind(es_sdid_full, es_sdid_ex)
+
+twfe_event_results
+sdid_event_results
+```
+
+# Group totals and indexed path figure
+
+```{r totals}
+eu_tot <- c()
+non_tot <- c()
+gb_tot <- c()
+
+for (y in years) {
+  eu_tot <- c(
+    eu_tot,
+    sum(dom[dom[["Domicile Group"]] == "(Other) EU", y], na.rm = TRUE)
+  )
+  non_tot <- c(
+    non_tot,
+    sum(dom[dom[["Domicile Group"]] == "Non-EU", y], na.rm = TRUE)
+  )
+  gb_tot <- c(
+    gb_tot,
+    sum(dom[dom[["Domicile Group"]] == "Great Britain", y], na.rm = TRUE)
+  )
+}
+
+eu_tot
+non_tot
+gb_tot
+
+eu_idx <- 100 * eu_tot / eu_tot[1]
+non_idx <- 100 * non_tot / non_tot[1]
+gb_idx <- 100 * gb_tot / gb_tot[1]
+```
+
+```{r figure, fig.width=7.2, fig.height=4.2}
+plot(
+  1:7,
+  eu_idx,
+  type = "b",
+  pch = 19,
+  lwd = 2,
+  col = "steelblue",
+  ylim = c(40, 240),
+  xaxt = "n",
+  xlab = "",
+  ylab = "Undergraduate enrolment index (2018/19 = 100)"
+)
+lines(1:7, non_idx, type = "b", pch = 15, lwd = 2, col = "grey40")
+lines(1:7, gb_idx, type = "b", pch = 17, lwd = 2, col = "firebrick", lty = 2)
+
+abline(v = 3.5, lty = 2, col = "grey60")
+abline(h = 100, lty = 3, col = "grey80")
+axis(1, at = 1:7, labels = years)
+legend(
+  "topleft",
+  bty = "n",
+  legend = c("Other EU (treated)", "Non-EU (control)", "Great Britain"),
+  col = c("steelblue", "grey40", "firebrick"),
+  pch = c(19, 15, 17),
+  lty = c(1, 1, 2),
+  lwd = 2
+)
+```
+
+# Field of study context
+
+All-domicile undergraduate growth by broad field cannot isolate the EU channel,
+so it is retained as descriptive context only.
+
+```{r field}
+field <- field[!grepl("_TOTAL", field[["Field of Study"]]), ]
+field <- field[field[["Field of Study"]] != "TOTAL", ]
+
+ss <- field[
+  field[["Field of Study"]] ==
+    "Social sciences, journalism and information",
+]
+
+ss_1819 <- sum(ss[["2018/2019"]], na.rm = TRUE)
+ss_2425 <- sum(ss[["2024/2025"]], na.rm = TRUE)
+
+ss_1819
+ss_2425
+100 * (ss_2425 / ss_1819 - 1)
+```
+
+# References
+
+Arkhangelsky, D., Athey, S., Hirshberg, D. A., Imbens, G. W., & Wager, S.
+(2021). Synthetic difference-in-differences. *American Economic Review,
+111*(12), 4088–4118. https://doi.org/10.1257/aer.20190159
+
+Croissant, Y., & Millo, G. (2008). Panel data econometrics in R, the `plm`
+package. *Journal of Statistical Software, 27*(2), 1–43.
+https://doi.org/10.18637/jss.v027.i02

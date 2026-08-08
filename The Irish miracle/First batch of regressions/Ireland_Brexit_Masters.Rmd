@@ -1,0 +1,498 @@
+---
+title: "Ireland's Postgraduate Masters and the Brexit Tuition Effect"
+subtitle: "A reproducible revenue reconstruction and synthetic difference-in-differences pipeline"
+author: "Stoycho Nikolov"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+    df_print: kable
+  pdf_document:
+    toc: true
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      cache = TRUE, fig.width = 7, fig.height = 4.2, fig.align = "center")
+options(scipen = 999)
+```
+
+# Overview
+
+This document reconstructs the tuition revenue that Irish higher education earned from postgraduate masters enrolment across the 2018/19 to 2024/25 academic years, and then isolates the share of the increase that is plausibly caused by Brexit. It answers two separate questions. One is an accounting reconstruction of gross fee income and its growth, which needs no causal assumption. The other is a synthetic difference-in-differences estimate of the channel through which Brexit diverted European Union students to Ireland, which does.
+
+The headline causal number comes from the maintained synthdid package of Arkhangelsky, Athey, Hirshberg, Imbens and Wager, so it is the reference implementation a referee will recognise. Appendix A rebuilds the same estimator in plain code and checks that the two agree. Appendix B gives the event study for every specification. Appendix C runs alternative checks. All settings sit at the top of the data chunk as plain variables, so there is one place to edit and nothing hidden in the header.
+
+# Installing the package
+
+```{r libs}
+library(synthdid)
+`%notin%` <- Negate(`%in%`)
+```
+
+# Data and settings
+
+The data come from the Higher Education Authority of Ireland, tabulated by domicile group and academic year. Counts are headcounts of students active in each year, so revenue is annual tuition income for that year and not a per cohort lifetime figure. The Authority rounds every cell to the nearest five and suppresses very small cells, so country rows sum a little below the published group totals. The revenue work uses the published totals, and the causal work uses the country panel.
+
+```{r constants}
+# ---- edit here ----
+taught_file   <- "HEA_Students_Summary_Domicile Group_by_Academic_Year_2026-07-05 18_01_03.996032.csv"
+research_file <- "HEA_Students_Summary_Domicile Group_by_Academic_Year_2026-07-05 18_01_36.941688.csv"
+
+fee_eu_t  <- 7500      # EU taught fee
+fee_non_t <- 18000     # Non-EU taught fee
+fee_eu_r  <- 6000      # EU research fee
+fee_non_r <- 10000     # Non-EU research fee
+growth    <- 0.03      # counterfactual annual growth for the accounting view
+share     <- 0.50      # central Brexit attribution share
+iters     <- 2500      # projected gradient steps for the appendix estimator
+# --------------------
+
+YRD    <- c("2018/19","2019/20","2020/21","2021/22","2022/23","2023/24","2024/25")
+GROUPS <- c("(Other) EU","Great Britain","Ireland","Non-EU","Northern Ireland","Unknown")
+T0     <- 3            # three pre years, treatment from 2021/22
+
+feeT <- c(fee_eu_t, fee_eu_t, fee_eu_t, fee_non_t, fee_eu_t, fee_eu_t); names(feeT) <- GROUPS
+feeR <- c(fee_eu_r, fee_eu_r, fee_eu_r, fee_non_r, fee_eu_r, fee_eu_r); names(feeR) <- GROUPS
+
+stopifnot(file.exists(taught_file), file.exists(research_file))
+taught   <- read.csv(taught_file,   check.names = TRUE, stringsAsFactors = FALSE)
+research <- read.csv(research_file, check.names = TRUE, stringsAsFactors = FALSE)
+
+names(taught)[1:2]   <- c("group", "dom")
+names(research)[1:2] <- c("group", "dom")
+
+YRS <- names(taught)[3:9]   # year columns by position, so header spelling does not matter
+```
+
+Great Britain and Northern Ireland are priced at the European Union rate because Ireland kept that status for United Kingdom students under the Common Travel Area, so the Brexit channel works through European Union and Non-EU flows and not through a fee reclassification of United Kingdom students.
+
+# Revenue reconstruction
+
+Revenue in each year is enrolment times fee, summed across groups, and growth is the rise over the 2018/19 baseline.
+
+$$
+R_t = \sum_g E_{g,t}\, f_g, \qquad \text{growth}_t = R_t - R_{2018}.
+$$
+
+```{r revenue}
+Mt <- matrix(0, length(GROUPS), length(YRS), dimnames = list(GROUPS, YRS)); Mr <- Mt
+for (g in GROUPS){
+  rt <- taught[taught$group == paste0(g, "_TOTAL"), ]
+  rr <- research[research$group == paste0(g, "_TOTAL"), ]
+  if (nrow(rt)) Mt[g, ] <- as.numeric(rt[1, YRS])
+  if (nrow(rr)) Mr[g, ] <- as.numeric(rr[1, YRS])
+}
+tot_t <- colSums(Mt * feeT)
+tot_r <- colSums(Mr * feeR)
+
+knitr::kable(data.frame(Year = YRD,
+  Taught_enrolment = colSums(Mt), Taught_revenue = tot_t,
+  Research_enrolment = colSums(Mr), Research_revenue = tot_r, check.names = FALSE),
+  format.args = list(big.mark = ","),
+  caption = "Enrolment and gross tuition revenue by year (euro).")
+
+cg_t <- sum(tot_t[-1] - tot_t[1]); cg_r <- sum(tot_r[-1] - tot_r[1])
+```
+
+Gross taught fee income rises from about `r round(tot_t[1]/1e6,1)` million euro in 2018/19 to about `r round(tot_t[7]/1e6,1)` million euro in 2024/25. Cumulative extra revenue from growth is about `r round(cg_t/1e6,1)` million euro for taught and about `r round(cg_r/1e6,1)` million euro for research, so roughly `r round((cg_t+cg_r)/1e6,1)` million euro combined. This figure needs no causal assumption, since it prices observed enrolment at observed fees.
+
+# Accounting view of Brexit
+
+Grow each mobile group from its baseline at a modest rate, count enrolment above that path from 2021/22 as diversion, price it, and credit a share to Brexit.
+
+$$
+E^{cf}_{t} = E_{2018}(1+\gamma)^{k}, \qquad
+\text{Brexit} = \text{share} \times \sum \max(0,\ E_t - E^{cf}_t)\, f .
+$$
+
+```{r accounting}
+
+mobile <- c("(Other) EU","Great Britain","Non-EU")
+
+gross <- 0
+
+for (g in mobile){
+  
+  cf_t <- Mt[g,1]*(1+growth)^(0:6); x_t <- pmax(0, Mt[g,]-cf_t); x_t[1:T0] <- 0
+  
+  cf_r <- Mr[g,1]*(1+growth)^(0:6); x_r <- pmax(0, Mr[g,]-cf_r); x_r[1:T0] <- 0
+  
+  gross <- gross + sum(x_t[(T0+1):7]*feeT[g]) + sum(x_r[(T0+1):7]*feeR[g])
+  
+}
+
+
+knitr::kable(data.frame(
+  
+  Share = c("Low (0.25)","Central (0.50)","High (0.75)"),
+  
+  Brexit_revenue = gross*c(0.25,0.50,0.75), check.names = FALSE),
+  
+  format.args = list(big.mark = ","),
+  
+  caption = "Accounting attribution of Brexit revenue, taught plus research (euro).")
+```
+
+At the central share of one half this route puts the combined Brexit revenue near `r round(gross*share/1e6,1)` million euro across the four post transition years, in a band from about `r round(gross*0.25/1e6,1)` to about `r round(gross*0.75/1e6,1)` million euro. Almost all of it is Non-EU, and specifically the India led expansion, so the number leans on the assumed share. That is why the causal estimate matters.
+
+# Identification and the estimator
+
+The design treats each European Union country as treated and each Non-EU country as control. European Union students lost their United Kingdom home fee status and loan access when the transition ended, which made the United Kingdom sharply more expensive for them from the 2021/22 intake, while Non-EU students never held that status and so carry the common shocks of the period, the pandemic and Ireland's wider internationalisation.
+
+The estimator fits weights on the control countries and on the pre years so the reweighted controls track the treated group through the pre period, then reads the effect as a difference in differences.
+
+$$
+\hat\tau = \big(\text{treated}_{\text{post}} - \text{treated}_{\text{pre}}\big)
+         - \big(\text{control}_{\text{post}} - \text{control}_{\text{pre}}\big),
+$$
+
+where the control side uses the fitted weights. The treated block of European Union countries switches on together in 2021/22, which is the structure the package expects. The low level call needs the outcome matrix with control rows first and pre years first, the number of controls, and the number of pre years.
+
+```{r}
+# Official example in the documentation 
+
+# Estimate the effect of California Proposition 99 on cigarette consumption
+data('california_prop99')
+
+# Since the object thats being pushed is panel matrices it means we should have smth like 
+
+# YEAR       1  2  3  4  5 
+# Country 1  X1 X2 X3 X4 X5 and so on 
+
+# It will also create the treatment separation if the table contains something called "treated" as it will do here
+setup = panel.matrices(california_prop99)
+
+# From here synthdid_estimate requires not a lot of things
+tau.hat = synthdid_estimate(setup$Y, setup$N0, setup$T0)
+
+# The varience - covariance matrix is estimable through the typical channels: 
+se = sqrt(vcov(tau.hat, method='placebo'))
+
+sprintf('point estimate: %1.2f', tau.hat)
+
+sprintf('95%% CI (%1.2f, %1.2f)', tau.hat - 1.96 * se, tau.hat + 1.96 * se)
+
+plot(tau.hat)
+```
+
+```{r sdid-main}
+
+#split by taking only the EU group
+
+eu  <- taught[taught$group == "(Other) EU", ]; 
+
+#Only non-zero rows 
+eu  <- eu[rowSums(eu[,YRS])  > 0, ]
+
+#The same for the non-eu group
+non <- taught[taught$group == "Non-EU", ];     
+
+non <- non[rowSums(non[,YRS]) > 0, ]
+
+#YRS is a vector containing all the years, the matrix is basically the wide table
+
+Y_full   <- as.matrix(rbind(non[,YRS], eu[,YRS]))
+
+# Y- the observation matrix, N0 is the number of control units, T0 is the number of pre-treatment time steps, X is a list of time varying covariates but we are not going to put that today. 
+
+tau_full <- synthdid_estimate(Y_full, N0 = nrow(non), T0 = T0) #This is the estimator
+
+se_full  <- sqrt(vcov(tau_full, method = "bootstrap")) # This is the manual variance covariance estimation
+
+
+# Second specification without china and india
+
+non2     <- non[non$dom %notin% c("India","China"), ]
+
+Y_pref   <- as.matrix(rbind(non2[,YRS], eu[,YRS]))
+tau_pref <- synthdid_estimate(Y_pref, N0 = nrow(non2), T0 = T0)
+se_pref  <- sqrt(vcov(tau_pref, method = "bootstrap"))
+
+# Third specification research only full sample
+eu_r  <- research[research$group == "(Other) EU", ]; 
+
+eu_r  <- eu_r[rowSums(eu_r[,YRS])  > 0, ]
+
+non_r <- research[research$group == "Non-EU", ];     
+
+non_r <- non_r[rowSums(non_r[,YRS]) > 0, ]
+
+Y_res   <- as.matrix(rbind(non_r[,YRS], eu_r[,YRS]))
+tau_res <- synthdid_estimate(Y_res, N0 = nrow(non_r), T0 = T0)
+se_res  <- sqrt(vcov(tau_res, method = "bootstrap"))
+
+# Third specification research China and india excluded
+
+non_r_PF <- research[research$dom %notin% c("China", "India"), ]
+Y_res_PF   <- as.matrix(rbind(non_r_PF[,YRS], eu_r[,YRS]))
+tau_res_PF <- synthdid_estimate(Y_res_PF, N0 = nrow(non_r), T0 = T0)
+se_res_PF <- sqrt(vcov(tau_res_PF, method = "bootstrap"))
+```
+
+# Results
+
+The coefficient is the average effect on the treated, in extra enrolments per European Union country per post year. The preferred column drops India and China, whose own global demand shock breaks the control assumption.
+
+```{r results}
+
+summary(tau_full)
+se_full 
+
+summary(tau_pref)
+se_pref  
+
+summary(tau_res)
+se_res
+
+summary(tau_res_PF)
+se_res_PF
+```
+
+In the full pool the taught effect is positive but noisy, near `r round(as.numeric(tau_full),1)` students per country. Dropping India and China sharpens it to about `r round(as.numeric(tau_pref),1)` and pulls the standard error down, because the synthetic control no longer has to absorb two units moving for reasons of their own. The research panel is thin and its effect is a small insignificant number, so it should not be read as a real change.
+
+# Parallel trends
+
+The package plot shows the treated European Union series against its synthetic control, with the line at the 2021/22 onset. Overlap through the pre period is the parallel trends check, and the gap that opens afterward is the effect. The numeric leads and lags are in Appendix B.
+
+```{r es-plot, fig.cap="Treated EU trajectory against the synthetic control, preferred specification."}
+plot(tau_full)
+plot(tau_pref)
+plot(tau_res)
+plot(tau_res_PF)
+```
+
+# The panel regressions
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(plm)
+library(lmtest)
+library(sandwich)
+
+taught_panel <- taught %>%
+  pivot_longer(
+    cols = starts_with("X"),
+    names_to = "academic_year",
+    values_to = "students"
+  ) %>%
+  mutate(
+    academic_year = sub("^X", "", academic_year),
+    year = as.integer(substr(academic_year, 1, 4))
+  ) %>%
+  arrange(dom, year)
+
+taught_panel <- taught_panel %>%
+  group_by(dom) %>%
+  filter(sum(students, na.rm = TRUE) != 0) %>%
+  ungroup()
+
+taught_panel <- na.omit(
+  taught_panel[taught_panel$group %in% c("(Other) EU", "Non-EU"), ]
+)
+
+taught_panel <- taught_panel[, -3]
+
+dim(taught_panel)
+
+# Create the DiD variables
+taught_panel <- taught_panel %>%
+  mutate(
+    EU = as.integer(group == "(Other) EU"),
+    Post = as.integer(year >= 2021),
+    EU_Post = EU * Post
+  )
+
+# Check that every country-year observation is unique
+taught_panel %>%
+  count(dom, year) %>%
+  filter(n > 1)
+
+# Convert the data into a plm panel
+taught_pdata <- pdata.frame(
+  taught_panel,
+  index = c("dom", "year")
+)
+
+# Two-way fixed-effects DiD
+taught_did <- plm(
+  students ~ EU_Post,
+  data = taught_pdata,
+  model = "within",
+  effect = "twoways"
+)
+
+summary(taught_did)
+
+# Country-clustered robust standard errors
+coeftest(
+  taught_did,
+  vcov = vcovHC(
+    taught_did,
+    method = "arellano",
+    type = "HC1",
+    cluster = "group"
+  )
+)
+
+# Two-way fixed-effects DiD China and india removed
+taught_did_pref <- plm(
+  students ~ EU_Post,
+  data = taught_pdata[taught_pdata$dom %notin% c("China", "India"),],
+  model = "within",
+  effect = "twoways"
+)
+
+stargazer::stargazer(taught_did,taught_did_pref, type="text"  )
+```
+
+# From the coefficient to euros
+
+Cumulative attributable revenue is the effect times the number of treated countries times the four post years times the European Union fee.
+
+```{r euros}
+N1 <- nrow(eu); T1 <- length(YRS) - T0
+euro <- as.numeric(tau_pref) * N1 * T1 * fee_eu_t
+knitr::kable(data.frame(
+  Quantity = c("ATT per country per year","Extra EU students per year",
+               "Cumulative extra student years","Cumulative EU tuition (euro)"),
+  Value = c(round(as.numeric(tau_pref),2), round(as.numeric(tau_pref)*N1),
+            round(as.numeric(tau_pref)*N1*T1), round(euro)), check.names = FALSE),
+  format.args = list(big.mark = ","))
+```
+
+The preferred estimate puts the cumulative European Union tuition attributable to Brexit near `r round(euro/1e6,1)` million euro, with each whole point of the effect worth `r format(N1*fee_eu_t, big.mark=",")` euro of annual revenue.
+
+# Appendix A. The estimator in plain code
+
+This appendix rebuilds the estimator so every step is visible, and checks that it lands where synthdid does. The unit weights are fitted by a projected gradient descent on the simplex with a small ridge, the time weights by the same routine without the ridge, and the effect is a difference in differences on the reweighted panel. Inference is the leave one unit out bootstrap.
+
+```{r a-functions}
+proj <- function(v){ u<-sort(v,decreasing=TRUE); c<-cumsum(u)-1; r<-max(which(u-c/seq_along(u)>0)); pmax(v-c[r]/r,0) }
+wsolve <- function(X, y, zeta, iters, ridge=TRUE){
+  Xd<-sweep(X,2,colMeans(X)); yd<-y-mean(y); reg<-if(ridge) zeta^2*nrow(X) else 1e-6
+  s<-1/(2*(norm(Xd,"2")^2+reg)); w<-rep(1/ncol(X),ncol(X))
+  for(i in 1:iters) w<-proj(as.numeric(w-s*(2*t(Xd)%*%(Xd%*%w-yd)+2*reg*w))); w
+}
+fit <- function(Ytr, Yco, T0=3, iters=2500, om="solve", la="solve", robust=FALSE){
+  Tn<-ncol(Ytr); post<-(T0+1):Tn; N1<-nrow(Ytr); N0<-nrow(Yco)
+  d<-as.numeric(t(apply(Yco[,1:T0,drop=FALSE],1,diff)))
+  sigma<-if(robust) 1.4826*median(abs(d-median(d))) else sd(d)
+  zeta<-(N1*length(post))^0.25*max(sigma,1e-6)
+  omega<-if(om=="solve") wsolve(t(Yco[,1:T0,drop=FALSE]), colMeans(Ytr[,1:T0,drop=FALSE]), zeta, iters, TRUE) else rep(1/N0,N0)
+  lam  <-if(la=="solve") wsolve(Yco[,1:T0,drop=FALSE], rowMeans(Yco[,post,drop=FALSE]), zeta, iters, FALSE) else rep(1/T0,T0)
+  dtr<-rowMeans(Ytr[,post,drop=FALSE])-Ytr[,1:T0,drop=FALSE]%*%lam
+  dco<-rowMeans(Yco[,post,drop=FALSE])-Yco[,1:T0,drop=FALSE]%*%lam
+  btr<-mean(rowMeans(Ytr[,1:T0,drop=FALSE])); bco<-rowMeans(Yco[,1:T0,drop=FALSE])
+  path<-sapply(1:Tn, function(t) (mean(Ytr[,t])-btr)-sum(omega*(Yco[,t]-bco)))
+  list(tau=as.numeric(mean(dtr)-sum(omega*dco)), path=path)
+}
+panels <- function(f, drop=NULL){
+  d<-read.csv(f,check.names=TRUE,stringsAsFactors=FALSE); names(d)[1:2]<-c("group","dom")
+  e<-d[d$group=="(Other) EU",]; n<-d[d$group=="Non-EU",]
+  e<-e[rowSums(e[,YRS])>0,]; n<-n[rowSums(n[,YRS])>0,]; if(!is.null(drop)) n<-n[!(n$dom %in% drop),]; list(eu=e,non=n)
+}
+jack <- function(EU, NON, T0=3, iters=2500, om="solve", la="solve", robust=FALSE){
+  base<-fit(as.matrix(EU[,YRS]), as.matrix(NON[,YRS]), T0, iters, om, la, robust)
+  u<-rbind(cbind(g="tr",EU[,c("dom",YRS)]), cbind(g="co",NON[,c("dom",YRS)])); taus<-c(); P<-list()
+  for(i in 1:nrow(u)){ s<-u[-i,]; e<-s[s$g=="tr",]; c<-s[s$g=="co",]; if(nrow(e)<2||nrow(c)<3) next
+    ff<-fit(as.matrix(e[,YRS]), as.matrix(c[,YRS]), T0, iters, om, la, robust); taus<-c(taus,ff$tau); P[[length(P)+1]]<-ff$path }
+  n<-length(taus); Pm<-do.call(rbind,P)
+  list(tau=base$tau, se=sqrt((n-1)/n*sum((taus-mean(taus))^2)),
+       path=base$path, se_path=sqrt((n-1)/n*colSums(sweep(Pm,2,colMeans(Pm))^2)))
+}
+```
+
+```{r a-validate}
+pf  <- panels(taught_file, NULL)
+pp  <- panels(taught_file, c("India","China"))
+a_full <- jack(pf$eu, pf$non, iters=iters)
+a_pref <- jack(pp$eu, pp$non, iters=iters)
+knitr::kable(data.frame(
+  Specification  = c("Taught, full pool","Taught, ex India and China"),
+  synthdid_ATT   = round(c(as.numeric(tau_full), as.numeric(tau_pref)),2),
+  plain_ATT      = round(c(a_full$tau, a_pref$tau),2),
+  plain_SE       = round(c(a_full$se,  a_pref$se),2), check.names = FALSE),
+  caption = "Validation. The plain estimator against the synthdid package.")
+```
+
+# Appendix B. Event studies for every specification
+
+Each coefficient is the per country gap between the treated group and its synthetic control, centred on the pre period mean, so the three pre treatment values are placebo tests. The break at 2021/22 and the flat pre period are the parallel trends evidence.
+
+```{r b-eventstudy}
+pr  <- panels(research_file, NULL)
+a_prefR <- jack(pp$eu, pp$non, iters=iters, robust=TRUE)
+a_res   <- jack(pr$eu, pr$non, iters=iters)
+ES <- list(`Taught, full`=a_full, `Taught, ex IN and CN`=a_pref,
+           `Taught, ex IN and CN, robust`=a_prefR, `Research, full`=a_res)
+
+es_tab <- function(r) data.frame(Year=YRD, Relative=ifelse(seq_along(YRD)<=T0,"lead","lag"),
+  Coefficient=round(r$path,2), Std_error=round(r$se_path,2),
+  p=round(2*(1-pnorm(abs(r$path/r$se_path))),3), check.names=FALSE)
+for(nm in names(ES)) print(knitr::kable(es_tab(ES[[nm]]), caption=paste("Event study.", nm)))
+```
+
+```{r b-eventplot, fig.width=10, fig.height=3.6, fig.cap="Event studies with 95 percent bootstrap intervals. Dashed line marks the 2021/22 onset. The robust taught fit matches the pre period exactly by construction and is omitted here."}
+es_plot <- function(r, title){ y<-r$path; s<-r$se_path; x<-seq_along(YRD)
+  plot(x,y,type="b",pch=19,xaxt="n",ylim=range(c(y-1.96*s,y+1.96*s,0)),xlab="",ylab="effect",main=title,cex.main=0.95)
+  axis(1,at=x,labels=YRD,cex.axis=0.75); arrows(x,y-1.96*s,x,y+1.96*s,angle=90,code=3,length=0.03)
+  abline(h=0,lty=3); abline(v=T0+0.5,col="grey50",lty=2) }
+par(mfrow=c(1,3), mar=c(3,4,2,1))
+es_plot(a_full,"Taught, full pool"); es_plot(a_pref,"Taught, ex India and China"); es_plot(a_res,"Research, full pool")
+```
+
+# Appendix C. Alternative checks
+
+Three checks probe the preferred taught result. The first walks up the estimator ladder from plain difference in differences, through synthetic control, to synthetic difference in differences, by switching the weights on. The second is a placebo in time that moves the fake onset back to 2020/21 and expects a near zero effect. The third drops one large donor at a time from the full pool and reports how the estimate moves.
+
+```{r c-ladder}
+did <- jack(pp$eu, pp$non, iters=iters, om="uniform", la="uniform")
+sc  <- jack(pp$eu, pp$non, iters=iters, om="solve",   la="uniform")
+sd  <- a_pref
+ladder <- data.frame(Estimator=c("DID","Synthetic control","Synthetic DID"),
+  ATT=round(c(did$tau,sc$tau,sd$tau),2), SE=round(c(did$se,sc$se,sd$se),2), check.names=FALSE)
+knitr::kable(ladder, caption="Estimator ladder, preferred pool.")
+```
+
+```{r c-placebo}
+YRS_all <- YRS; YRS <- YRS[1:3]                       # restrict to a two pre, one post placebo window
+pl <- jack(pp$eu[, c("dom", YRS)], pp$non[, c("dom", YRS)], T0 = 2, iters = iters)
+YRS <- YRS_all                                        # restore the full seven year window
+knitr::kable(data.frame(Check="Placebo, fake onset 2020/21",
+  ATT=round(pl$tau,2), SE=round(pl$se,2), p=round(2*(1-pnorm(abs(pl$tau/pl$se))),3), check.names=FALSE),
+  caption="In time placebo. A near zero effect supports the design.")
+```
+
+```{r c-loo}
+donors <- c("India","China","United States","Nigeria","Canada")
+loo <- sapply(donors, function(dc){ q<-panels(taught_file, dc); fit(as.matrix(q$eu[,YRS]), as.matrix(q$non[,YRS]), iters=iters)$tau })
+loo <- c(loo, none = fit(as.matrix(pf$eu[,YRS]), as.matrix(pf$non[,YRS]), iters=iters)$tau)
+knitr::kable(data.frame(Dropped=names(loo), ATT=round(as.numeric(loo),2), check.names=FALSE),
+  caption="Full pool sensitivity to dropping one donor.")
+```
+
+```{r c-plots, fig.width=10, fig.height=3.8, fig.cap="Left, the estimator ladder with 95 percent intervals. Right, the full pool estimate as each large donor is dropped."}
+par(mfrow=c(1,2), mar=c(4,4,2,1))
+x<-1:3; plot(x, ladder$ATT, pch=19, xlim=c(.5,3.5), ylim=c(0,32), xaxt="n", xlab="", ylab="ATT (students/country)", main="Estimator ladder")
+axis(1,at=x,labels=c("DID","SC","SDID")); arrows(x,ladder$ATT-1.96*ladder$SE,x,ladder$ATT+1.96*ladder$SE,angle=90,code=3,length=0.05); abline(h=0,lty=3)
+o<-order(loo); barplot(as.numeric(loo)[o], names.arg=names(loo)[o], horiz=TRUE, las=1, cex.names=0.7, xlab="ATT (students/country)", main="Drop one donor")
+```
+
+# Session information
+
+```{r session, echo=FALSE}
+sessionInfo()
+```
+
+# References
+
+Abadie, A., Diamond, A., & Hainmueller, J. (2010). Synthetic control methods for comparative case studies. Estimating the effect of California's tobacco control program. *Journal of the American Statistical Association, 105*(490), 493-505. <https://doi.org/10.1198/jasa.2009.ap08746>
+
+Arkhangelsky, D., Athey, S., Hirshberg, D. A., Imbens, G. W., & Wager, S. (2021). Synthetic difference-in-differences. *American Economic Review, 111*(12), 4088-4118. <https://doi.org/10.1257/aer.20190159>
+
+Higher Education Authority. (2025). *Students by domicile group and academic year* [Data set]. HEA Statistics. <https://hea.ie/statistics/>

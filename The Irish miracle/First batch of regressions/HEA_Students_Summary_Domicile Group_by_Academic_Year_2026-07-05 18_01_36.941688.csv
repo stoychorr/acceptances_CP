@@ -1,0 +1,118 @@
+"Domicile Group","Domicile","2018/2019","2019/2020","2020/2021","2021/2022","2022/2023","2023/2024","2024/2025"
+"(Other) EU","Austria",0,0,0,0,5,0,0
+"(Other) EU","Belgium",0,0,5,5,0,0,0
+"(Other) EU","Bulgaria",0,0,0,0,0,0,0
+"(Other) EU","Croatia",0,0,0,0,0,0,0
+"(Other) EU","Cyprus",0,0,0,0,0,0,0
+"(Other) EU","Czech Republic",0,0,0,0,0,0,0
+"(Other) EU","Denmark",0,0,5,0,0,0,0
+"(Other) EU","Finland",0,0,0,0,0,0,0
+"(Other) EU","France",5,5,5,5,5,5,5
+"(Other) EU","Germany",5,5,5,10,5,5,5
+"(Other) EU","Greece",0,0,5,0,0,5,0
+"(Other) EU","Hungary",0,0,0,0,0,0,0
+"(Other) EU","Italy",5,10,5,10,5,10,5
+"(Other) EU","Latvia",0,0,0,0,0,0,0
+"(Other) EU","Lithuania",0,0,0,0,0,0,0
+"(Other) EU","Luxembourg",0,0,0,0,0,0,0
+"(Other) EU","Malta",0,0,0,0,0,0,0
+"(Other) EU","Netherlands",5,5,5,5,5,5,0
+"(Other) EU","Poland",5,5,0,0,0,0,0
+"(Other) EU","Portugal",5,5,10,5,0,5,5
+"(Other) EU","Romania",0,0,0,0,0,0,0
+"(Other) EU","Slovenia",0,0,0,0,0,0,0
+"(Other) EU","Spain",5,5,5,5,5,5,5
+"(Other) EU","Sweden",0,0,0,0,0,0,0
+"(Other) EU_TOTAL",,30,50,55,55,35,50,45
+"Great Britain","Great Britain",10,10,25,20,20,15,15
+"Great Britain_TOTAL",,10,10,25,20,20,15,15
+"Ireland","Ireland",1195,1435,1510,1505,1270,1070,1095
+"Ireland_TOTAL",,1195,1435,1510,1505,1270,1070,1095
+"Non-EU","Afghanistan",0,0,0,0,0,0,0
+"Non-EU","Albania",0,0,0,0,0,0,0
+"Non-EU","Algeria",0,0,0,0,0,0,0
+"Non-EU","Argentina",0,0,0,0,0,0,0
+"Non-EU","Armenia",0,0,0,0,0,0,0
+"Non-EU","Australia",0,0,0,0,0,0,0
+"Non-EU","Bahrain",0,0,0,0,0,0,0
+"Non-EU","Bangladesh",0,0,0,0,5,5,10
+"Non-EU","Belarus",0,0,0,0,0,0,0
+"Non-EU","Belize",0,0,0,0,0,0,0
+"Non-EU","Bolivia",0,0,0,0,0,0,0
+"Non-EU","Brazil",15,15,10,5,5,5,5
+"Non-EU","Cameroon",0,0,0,0,0,0,0
+"Non-EU","Canada",5,5,5,5,0,0,5
+"Non-EU","Chile",0,0,0,0,0,0,0
+"Non-EU","China",25,30,25,30,25,20,25
+"Non-EU","Colombia",0,0,0,0,0,0,0
+"Non-EU","Congo",0,0,0,0,0,0,0
+"Non-EU","Egypt",0,5,0,0,0,5,0
+"Non-EU","El Salvador",0,0,0,0,0,0,0
+"Non-EU","Eritrea",0,0,0,0,0,0,0
+"Non-EU","Ethiopia",0,0,0,0,0,0,0
+"Non-EU","Ghana",0,0,0,0,0,5,5
+"Non-EU","Grenada",0,0,0,0,0,0,0
+"Non-EU","Guinea",0,0,0,0,0,0,0
+"Non-EU","Hong Kong",0,0,0,0,0,0,0
+"Non-EU","India",30,65,50,85,115,135,150
+"Non-EU","Indonesia",0,0,0,0,0,0,0
+"Non-EU","Iran, Islamic Republic of",0,5,15,10,10,10,10
+"Non-EU","Iraq",0,0,0,0,0,0,0
+"Non-EU","Israel",0,0,0,0,0,0,0
+"Non-EU","Jamaica",0,0,0,0,0,0,0
+"Non-EU","Japan",0,0,0,0,0,0,0
+"Non-EU","Jordan",0,0,0,0,5,5,0
+"Non-EU","Kenya",0,0,0,5,5,0,5
+"Non-EU","Korea, Republic of",0,0,0,0,0,0,0
+"Non-EU","Kuwait",5,5,0,0,0,0,0
+"Non-EU","Lebanon",0,0,0,0,0,0,0
+"Non-EU","Lesotho",0,0,0,0,0,0,0
+"Non-EU","Liberia",0,0,0,0,0,0,0
+"Non-EU","Malaysia",5,10,10,10,5,0,5
+"Non-EU","Maldives",0,0,0,0,0,0,0
+"Non-EU","Mauritius",0,0,0,0,0,0,0
+"Non-EU","Mexico",5,5,5,5,0,0,0
+"Non-EU","Moldova, Republic of",0,0,0,0,0,0,0
+"Non-EU","Morocco",0,0,0,0,0,0,0
+"Non-EU","Mozambique",0,0,0,0,0,0,0
+"Non-EU","Namibia",0,0,0,0,0,0,0
+"Non-EU","Nepal",0,0,0,0,0,0,0
+"Non-EU","New Zealand",0,0,0,0,0,0,0
+"Non-EU","Nigeria",5,15,10,10,20,10,5
+"Non-EU","Niue",0,0,0,0,0,0,0
+"Non-EU","Oman",0,0,0,0,0,0,0
+"Non-EU","Pakistan",10,10,10,15,30,30,20
+"Non-EU","Palestinian Territory, Occupied",0,0,0,0,0,0,0
+"Non-EU","Papua New Guinea",0,0,0,0,0,0,0
+"Non-EU","Peru",0,0,0,0,0,0,0
+"Non-EU","Philippines",5,0,0,0,0,0,0
+"Non-EU","Qatar",0,0,0,0,0,0,0
+"Non-EU","Russian Federation",5,5,0,5,0,0,0
+"Non-EU","Saudi Arabia",5,5,5,0,5,5,5
+"Non-EU","Singapore",0,0,0,0,0,5,0
+"Non-EU","South Africa",0,0,5,5,5,0,5
+"Non-EU","Sri Lanka",0,0,0,0,5,5,10
+"Non-EU","Sudan",0,0,0,0,0,0,0
+"Non-EU","Switzerland",0,0,0,0,0,0,0
+"Non-EU","Syrian Arab Republic",0,0,0,0,0,0,0
+"Non-EU","Taiwan",0,0,0,0,0,0,0
+"Non-EU","Tanzania, United Republic of",0,0,0,0,0,0,5
+"Non-EU","Thailand",0,0,0,0,0,0,0
+"Non-EU","Timor Leste",0,0,0,0,0,0,0
+"Non-EU","Trinidad and Tobago",0,0,0,0,0,0,0
+"Non-EU","Tunisia",0,0,0,0,0,0,0
+"Non-EU","Turkey",0,0,0,5,5,5,5
+"Non-EU","Uganda",0,0,0,0,5,5,0
+"Non-EU","Ukraine",0,0,0,0,0,0,0
+"Non-EU","United Arab Emirates",0,0,0,0,0,5,5
+"Non-EU","United States",20,20,15,15,15,15,15
+"Non-EU","Uruguay",0,0,0,0,0,0,0
+"Non-EU","Venezuela",0,0,0,0,0,0,0
+"Non-EU","Viet Nam",0,0,5,0,0,0,0
+"Non-EU","Zimbabwe",0,0,0,0,5,0,0
+"Non-EU_TOTAL",,170,225,200,240,305,320,330
+"Northern Ireland","Northern Ireland",15,10,20,15,10,15,15
+"Northern Ireland_TOTAL",,15,10,20,15,10,15,15
+"Unknown","Other",5,0,0,0,0,0,0
+"Unknown_TOTAL",,5,0,0,0,0,0,0
+"TOTAL","TOTAL",1425,1735,1810,1830,1640,1475,1500

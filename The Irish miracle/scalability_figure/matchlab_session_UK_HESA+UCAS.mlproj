@@ -1,0 +1,4219 @@
+{
+  "app": "MatchLab",
+  "version": "2.0",
+  "left_path": "C:/Users/Stoycho.rusinov/Desktop/HESA_and_Brexit_data/sources/UCAS end of cycle 2025 - Provider domicile - main scheme applicants applications offers acceptances.csv",
+  "right_path": "C:/Users/Stoycho.rusinov/Desktop/HESA_and_Brexit_data/sources/financial_data.xlsx",
+  "left_col": "Provider name",
+  "right_col": "HE Provider",
+  "profile_name": "Academic Institution",
+  "custom_profile": {
+    "name": "Custom",
+    "description": "Fully user-defined. Edit every rule in the Profile editor.",
+    "uppercase": true,
+    "strip_accents": true,
+    "transliterate_cyrillic": false,
+    "drop_brackets": true,
+    "strip_leading_code": false,
+    "leading_code_pattern": "^[A-Z]{1,3}[-_]?\\d{1,4}\\s+",
+    "ampersand_to_and": true,
+    "remove_legal_suffixes": false,
+    "remove_name_titles": false,
+    "remove_generational": false,
+    "remove_noise_words": false,
+    "noise_words": [],
+    "remove_digits": false,
+    "custom_replacements": []
+  },
+  "scorer": "Balanced (token + weighted)",
+  "top_n": 5,
+  "min_score": 60,
+  "current_index": 459,
+  "match_counter": 199,
+  "confirmed_rows": [
+    {
+      "left_value": "A11 Amity University [IN] London",
+      "right_value": "Amity University [IN] London",
+      "match_key": "M_000001",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:19:57"
+    },
+    {
+      "left_value": "A20 University of Aberdeen",
+      "right_value": "The University of Aberdeen",
+      "match_key": "M_000002",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:20:21"
+    },
+    {
+      "left_value": "A30 Abertay University",
+      "right_value": "Abertay University",
+      "match_key": "M_000003",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:20:38"
+    },
+    {
+      "left_value": "A40 Aberystwyth University",
+      "right_value": "Aberystwyth University",
+      "match_key": "M_000004",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:20:45"
+    },
+    {
+      "left_value": "A48 ACM (The Academy of Contemporary Music)",
+      "right_value": "ACM Guildford Limited",
+      "match_key": "M_000005",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:21:10"
+    },
+    {
+      "left_value": "A60 Anglia Ruskin University",
+      "right_value": "Anglia Ruskin University",
+      "match_key": "M_000006",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:24:35"
+    },
+    {
+      "left_value": "A65 Health Sciences University (formerly AECC University College)",
+      "right_value": "Health Sciences University",
+      "match_key": "M_000007",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "Health Sciences University is the current name of AECC University College. The institution’s 2024 financial statements explicitly identify it as “Health Sciences University formerly AECC University College” under the same registered company, number 00653859. The UCAS parenthetical records this name change, while the financial file uses the current name.",
+      "reviewed_at": "2026-07-11T16:26:00"
+    },
+    {
+      "left_value": "A66 Arts University Bournemouth",
+      "right_value": "The Arts University Bournemouth",
+      "match_key": "M_000008",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:26:09"
+    },
+    {
+      "left_value": "A80 Aston University, Birmingham",
+      "right_value": "Aston University",
+      "match_key": "M_000009",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "“Aston University, Birmingham” is the UCAS presentation of Aston University with its city appended as a geographic qualifier. The university name itself matches exactly. The other Birmingham institutions are separate providers.",
+      "reviewed_at": "2026-07-11T16:26:57"
+    },
+    {
+      "left_value": "B05 Academy of Live Technology",
+      "right_value": "Academy of Live Technology Ltd",
+      "match_key": "M_000010",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "The names identify the same provider. The financial file uses the registered legal name with the “Ltd” suffix, while UCAS uses the public institutional name. Companies House confirms Academy of Live Technology Ltd as the active company, number 07591694",
+      "reviewed_at": "2026-07-11T16:28:38"
+    },
+    {
+      "left_value": "B06 Bangor University",
+      "right_value": "Bangor University",
+      "match_key": "M_000011",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:28:43"
+    },
+    {
+      "left_value": "B16 University of Bath",
+      "right_value": "The University of Bath",
+      "match_key": "M_000012",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:31:31"
+    },
+    {
+      "left_value": "B20 Bath Spa University",
+      "right_value": "Bath Spa University",
+      "match_key": "M_000013",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:32:01"
+    },
+    {
+      "left_value": "B22 University of Bedfordshire",
+      "right_value": "University of Bedfordshire",
+      "match_key": "M_000014",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:32:17"
+    },
+    {
+      "left_value": "B24 Birkbeck, University of London",
+      "right_value": "Birkbeck College",
+      "match_key": "M_000015",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:33:29"
+    },
+    {
+      "left_value": "B25 Birmingham City University",
+      "right_value": "Birmingham City University",
+      "match_key": "M_000016",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:33:33"
+    },
+    {
+      "left_value": "B32 University of Birmingham",
+      "right_value": "The University of Birmingham",
+      "match_key": "M_000017",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:34:09"
+    },
+    {
+      "left_value": "B35 University College Birmingham",
+      "right_value": "University College Birmingham",
+      "match_key": "M_000018",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:34:16"
+    },
+    {
+      "left_value": "B38 Lincoln Bishop University",
+      "right_value": "Lincoln Bishop University",
+      "match_key": "M_000019",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:35:19"
+    },
+    {
+      "left_value": "B39 BIMM University",
+      "right_value": "BIMM University",
+      "match_key": "M_000020",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:35:24"
+    },
+    {
+      "left_value": "B44 University of Greater Manchester",
+      "right_value": "University of Greater Manchester",
+      "match_key": "M_000021",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:36:23"
+    },
+    {
+      "left_value": "B50 Bournemouth University",
+      "right_value": "Bournemouth University",
+      "match_key": "M_000022",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:36:38"
+    },
+    {
+      "left_value": "B54 BPP University",
+      "right_value": "BPP University",
+      "match_key": "M_000023",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:36:41"
+    },
+    {
+      "left_value": "B56 University of Bradford",
+      "right_value": "The University of Bradford",
+      "match_key": "M_000024",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:36:49"
+    },
+    {
+      "left_value": "B72 University of Brighton",
+      "right_value": "The University of Brighton",
+      "match_key": "M_000025",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:40:49"
+    },
+    {
+      "left_value": "B73 British Academy of Jewellery",
+      "right_value": "British Academy of Jewellery Limited",
+      "match_key": "M_000026",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:40:53"
+    },
+    {
+      "left_value": "B78 University of Bristol",
+      "right_value": "The University of Bristol",
+      "match_key": "M_000027",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:42:24"
+    },
+    {
+      "left_value": "B80 Bristol, UWE",
+      "right_value": "University of the West of England, Bristol",
+      "match_key": "M_000028",
+      "score": 0.809,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:43:21"
+    },
+    {
+      "left_value": "B84 Brunel University of London",
+      "right_value": "Brunel University London",
+      "match_key": "M_000029",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:43:51"
+    },
+    {
+      "left_value": "B90 University of Buckingham",
+      "right_value": "The University of Buckingham",
+      "match_key": "M_000030",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:46:21"
+    },
+    {
+      "left_value": "B94 Buckinghamshire New University",
+      "right_value": "Buckinghamshire New University",
+      "match_key": "M_000031",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:46:41"
+    },
+    {
+      "left_value": "C05 University of Cambridge",
+      "right_value": "The University of Cambridge",
+      "match_key": "M_000032",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:48:23"
+    },
+    {
+      "left_value": "C06 Cambridge School of Visual and Performing Arts",
+      "right_value": "Cambridge Arts and Sciences Limited",
+      "match_key": "M_000033",
+      "score": 0.742,
+      "relation_type": "same_entity",
+      "notes": "Cambridge School of Visual and Performing Arts is explicitly a trading division of Cambridge Arts and Sciences Limited. The UCAS file uses the educational brand, while the financial file uses the legal reporting entity. Companies House identifies CASL under company number 03454690.",
+      "reviewed_at": "2026-07-11T16:50:24"
+    },
+    {
+      "left_value": "C10 Canterbury Christ Church University",
+      "right_value": "Canterbury Christ Church University",
+      "match_key": "M_000034",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:50:36"
+    },
+    {
+      "left_value": "C15 Cardiff University",
+      "right_value": "Cardiff University",
+      "match_key": "M_000035",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:50:43"
+    },
+    {
+      "left_value": "C20 Cardiff Metropolitan University",
+      "right_value": "Cardiff Metropolitan University",
+      "match_key": "M_000036",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:50:52"
+    },
+    {
+      "left_value": "C30 University of Lancashire",
+      "right_value": "University of Lancashire",
+      "match_key": "M_000037",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:54:25"
+    },
+    {
+      "left_value": "C34 Central Film School London",
+      "right_value": "Central Film School",
+      "match_key": "M_000038",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:59:36"
+    },
+    {
+      "left_value": "C35 Royal Central School of Speech and Drama, University of London",
+      "right_value": "The Royal Central School of Speech and Drama",
+      "match_key": "M_000039",
+      "score": 0.98,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T16:59:49"
+    },
+    {
+      "left_value": "C52 Collective Acting Studio",
+      "right_value": "Collective Acting Studio",
+      "match_key": "M_000040",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:00:48"
+    },
+    {
+      "left_value": "C55 University of Chester",
+      "right_value": "University of Chester",
+      "match_key": "M_000041",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:03:33"
+    },
+    {
+      "left_value": "C58 University of Chichester",
+      "right_value": "The University of Chichester",
+      "match_key": "M_000042",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:03:53"
+    },
+    {
+      "left_value": "C60 City St George's, University of London",
+      "right_value": "City St George's, University of London",
+      "match_key": "M_000043",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:04:02"
+    },
+    {
+      "left_value": "C72 Cliff College",
+      "right_value": "Cliff College",
+      "match_key": "M_000044",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:09:52"
+    },
+    {
+      "left_value": "C80 Courtauld Institute of Art, University of London",
+      "right_value": "Courtauld Institute of Art",
+      "match_key": "M_000045",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "Confirmed same entity. The Courtauld Institute of Art is the independent University of London college represented by this UCAS record and prepares its own financial statements.",
+      "reviewed_at": "2026-07-11T17:13:41"
+    },
+    {
+      "left_value": "C93 University for the Creative Arts",
+      "right_value": "University for the Creative Arts",
+      "match_key": "M_000046",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "This is an exact name and institutional match. The UCAS provider and the financial record both represent the University for the Creative Arts. The perfect normalized score is valid and the other candidates are unrelated creative-education institutions. https://www.uca.ac.uk/about-us/student-financial-information/",
+      "reviewed_at": "2026-07-11T17:16:19"
+    },
+    {
+      "left_value": "C99 University of Cumbria",
+      "right_value": "University of Cumbria",
+      "match_key": "M_000047",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:17:48"
+    },
+    {
+      "left_value": "D14 David Game College - Higher Education Centre",
+      "right_value": "David Game College Ltd",
+      "match_key": "M_000048",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:21:30"
+    },
+    {
+      "left_value": "D26 De Montfort University",
+      "right_value": "De Montfort University",
+      "match_key": "M_000049",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:25:54"
+    },
+    {
+      "left_value": "D39 University of Derby",
+      "right_value": "University of Derby",
+      "match_key": "M_000050",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:26:25"
+    },
+    {
+      "left_value": "D86 Durham University",
+      "right_value": "University of Durham",
+      "match_key": "M_000051",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:26:42"
+    },
+    {
+      "left_value": "E14 University of East Anglia UEA",
+      "right_value": "The University of East Anglia",
+      "match_key": "M_000052",
+      "score": 0.98,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:27:38"
+    },
+    {
+      "left_value": "E28 University of East London",
+      "right_value": "The University of East London",
+      "match_key": "M_000053",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:27:49"
+    },
+    {
+      "left_value": "E41 Edge Hotel School",
+      "right_value": "Edge Hill University",
+      "match_key": "M_000054",
+      "score": 0.737,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:28:53"
+    },
+    {
+      "left_value": "E42 Edge Hill University",
+      "right_value": "Edge Hill University",
+      "match_key": "M_000055",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:28:57"
+    },
+    {
+      "left_value": "E56 The University of Edinburgh",
+      "right_value": "The University of Edinburgh",
+      "match_key": "M_000056",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:29:05"
+    },
+    {
+      "left_value": "E59 Edinburgh Napier University",
+      "right_value": "Edinburgh Napier University",
+      "match_key": "M_000059",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:29:46"
+    },
+    {
+      "left_value": "E70 University of Essex",
+      "right_value": "The University of Essex",
+      "match_key": "M_000060",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:29:51"
+    },
+    {
+      "left_value": "E76 University of the Built Environment",
+      "right_value": "University of the Built Environment",
+      "match_key": "M_000061",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:30:05"
+    },
+    {
+      "left_value": "E79 ESCP Business School",
+      "right_value": "ESCP Europe Business School",
+      "match_key": "M_000062",
+      "score": 0.942,
+      "relation_type": "same_entity",
+      "notes": "ESCP Business School” is the current name of the institution previously known as “ESCP Europe Business School.",
+      "reviewed_at": "2026-07-11T17:30:32"
+    },
+    {
+      "left_value": "E84 University of Exeter",
+      "right_value": "The University of Exeter",
+      "match_key": "M_000063",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:31:35"
+    },
+    {
+      "left_value": "F33 Falmouth University",
+      "right_value": "Falmouth University",
+      "match_key": "M_000064",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:31:55"
+    },
+    {
+      "left_value": "F70 Fashion Retail Academy",
+      "right_value": "Fashion Retail Academy",
+      "match_key": "M_000065",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:32:17"
+    },
+    {
+      "left_value": "F98 Futureworks",
+      "right_value": "Futureworks",
+      "match_key": "M_000066",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:32:21"
+    },
+    {
+      "left_value": "G28 University of Glasgow",
+      "right_value": "The University of Glasgow",
+      "match_key": "M_000067",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:32:27"
+    },
+    {
+      "left_value": "G42 Glasgow Caledonian University",
+      "right_value": "Glasgow Caledonian University",
+      "match_key": "M_000068",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:32:31"
+    },
+    {
+      "left_value": "G43 Glasgow School of Art",
+      "right_value": "Glasgow School of Art",
+      "match_key": "M_000069",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:32:36"
+    },
+    {
+      "left_value": "G50 University of Gloucestershire",
+      "right_value": "University of Gloucestershire",
+      "match_key": "M_000070",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:33:06"
+    },
+    {
+      "left_value": "G53 Wrexham University",
+      "right_value": "Wrexham University",
+      "match_key": "M_000071",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:33:12"
+    },
+    {
+      "left_value": "G56 Goldsmiths, University of London",
+      "right_value": "Goldsmiths College",
+      "match_key": "M_000072",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "“Goldsmiths, University of London” and “Goldsmiths College” refer to the same institution. The other London suggestions are separate entities.",
+      "reviewed_at": "2026-07-11T17:33:53"
+    },
+    {
+      "left_value": "G70 University of Greenwich",
+      "right_value": "The University of Greenwich",
+      "match_key": "M_000073",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:34:15"
+    },
+    {
+      "left_value": "H12 Harper Adams University",
+      "right_value": "Harper Adams University",
+      "match_key": "M_000074",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:35:53"
+    },
+    {
+      "left_value": "H22 Hartpury University",
+      "right_value": "Hartpury University",
+      "match_key": "M_000075",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:37:27"
+    },
+    {
+      "left_value": "H24 Heriot-Watt University",
+      "right_value": "Heriot-Watt University",
+      "match_key": "M_000076",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:37:32"
+    },
+    {
+      "left_value": "H36 University of Hertfordshire",
+      "right_value": "University of Hertfordshire",
+      "match_key": "M_000077",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:38:37"
+    },
+    {
+      "left_value": "H49 University of the Highlands and Islands (UHI)",
+      "right_value": "University of the Highlands and Islands",
+      "match_key": "M_000078",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:40:11"
+    },
+    {
+      "left_value": "H60 University of Huddersfield",
+      "right_value": "The University of Huddersfield",
+      "match_key": "M_000079",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:40:22"
+    },
+    {
+      "left_value": "H72 University of Hull",
+      "right_value": "The University of Hull",
+      "match_key": "M_000080",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:40:49"
+    },
+    {
+      "left_value": "H76 Hult International Business School",
+      "right_value": "Hult International Business School Ltd",
+      "match_key": "M_000081",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:45:38"
+    },
+    {
+      "left_value": "I20 ICON College of Technology and Management",
+      "right_value": "ICON College of Technology and Management",
+      "match_key": "M_000082",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:45:43"
+    },
+    {
+      "left_value": "I25 Institute of Contemporary Music Performance",
+      "right_value": "Institute of Contemporary Music Performance",
+      "match_key": "M_000083",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:45:47"
+    },
+    {
+      "left_value": "I35 Istituto Marangoni London",
+      "right_value": "Istituto Marangoni Limited",
+      "match_key": "M_000084",
+      "score": 0.98,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:45:56"
+    },
+    {
+      "left_value": "I36 International College of Musical Theatre (ICMT)",
+      "right_value": "International College of Musical Theatre",
+      "match_key": "M_000085",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:46:02"
+    },
+    {
+      "left_value": "I50 Imperial College London",
+      "right_value": "Imperial College of Science, Technology and Medicine",
+      "match_key": "M_000086",
+      "score": 0.759,
+      "relation_type": "same_entity",
+      "notes": "The Left Value (\"I50 Imperial College London\"): This represents the academic institution, likely using its UCAS (Universities and Colleges Admissions Service) identifier alongside its common public name.\n\nThe Selected Match (\"Imperial College of Science, Technology and Medicine\"): This is the exact, official legal name of the university. The name \"Imperial College London\" is actually its primary trade name used for branding and daily operations",
+      "reviewed_at": "2026-07-11T17:46:55"
+    },
+    {
+      "left_value": "I55 Walbrook Institute London",
+      "right_value": "Walbrook Institute London Limited",
+      "match_key": "M_000087",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:46:59"
+    },
+    {
+      "left_value": "I60 Islamic College for Advanced Studies - On Hold",
+      "right_value": "The Islamic College",
+      "match_key": "M_000088",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "The institution currently known as \"The Islamic College\" was originally established in 1998 under the name \"Islamic College for Advanced Studies\" (ICAS). Over time, the institution updated its branding to the shorter name.  \nThe Islamic College Founded? The Islamic College University in London, England\n+ 1\n\nThe \"I60\" prefix is likely an internal system identifier (similar to the UCAS codes we saw previously), and the \"- On Hold\" suffix appears to be an administrative status note attached to the raw data record. Because both the historic and current names refer to the exact same academic institution, checking the box for \"The Islamic College\" for a same_entity match is the correct choice.",
+      "reviewed_at": "2026-07-11T17:47:45"
+    },
+    {
+      "left_value": "J01 SP Jain London School of Management",
+      "right_value": "S P Jain London School of Management Limited",
+      "match_key": "M_000089",
+      "score": 0.957,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:47:51"
+    },
+    {
+      "left_value": "K12 Keele University",
+      "right_value": "Keele University",
+      "match_key": "M_000091",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:50:11"
+    },
+    {
+      "left_value": "K24 University of Kent",
+      "right_value": "The University of Kent",
+      "match_key": "M_000092",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:51:17"
+    },
+    {
+      "left_value": "K60 King's College London, University of London",
+      "right_value": "King's College London",
+      "match_key": "M_000093",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:51:27"
+    },
+    {
+      "left_value": "K84 Kingston University",
+      "right_value": "Kingston University",
+      "match_key": "M_000094",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:52:38"
+    },
+    {
+      "left_value": "L03 LAMDA (London Academy of Music & Dramatic Art)",
+      "right_value": "LAMDA Limited",
+      "match_key": "M_000095",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:53:57"
+    },
+    {
+      "left_value": "L14 Lancaster University",
+      "right_value": "The University of Lancaster",
+      "match_key": "M_000096",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:54:16"
+    },
+    {
+      "left_value": "L17 The University of Law",
+      "right_value": "The University of Law",
+      "match_key": "M_000097",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:54:20"
+    },
+    {
+      "left_value": "L23 University of Leeds",
+      "right_value": "The University of Leeds",
+      "match_key": "M_000098",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:54:30"
+    },
+    {
+      "left_value": "L24 Leeds Trinity University",
+      "right_value": "Leeds Trinity University",
+      "match_key": "M_000099",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:54:34"
+    },
+    {
+      "left_value": "L27 Leeds Beckett University",
+      "right_value": "Leeds Beckett University",
+      "match_key": "M_000100",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:54:38"
+    },
+    {
+      "left_value": "L28 Leeds Arts University",
+      "right_value": "Leeds Arts University",
+      "match_key": "M_000101",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:54:42"
+    },
+    {
+      "left_value": "L30 Leeds Conservatoire",
+      "right_value": "Leeds Conservatoire",
+      "match_key": "M_000102",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:54:45"
+    },
+    {
+      "left_value": "L34 University of Leicester",
+      "right_value": "The University of Leicester",
+      "match_key": "M_000103",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:54:56"
+    },
+    {
+      "left_value": "L39 University of Lincoln",
+      "right_value": "The University of Lincoln",
+      "match_key": "M_000104",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:55:40"
+    },
+    {
+      "left_value": "L41 University of Liverpool",
+      "right_value": "The University of Liverpool",
+      "match_key": "M_000105",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:55:44"
+    },
+    {
+      "left_value": "L46 Liverpool Hope University",
+      "right_value": "Liverpool Hope University",
+      "match_key": "M_000106",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:57:22"
+    },
+    {
+      "left_value": "L48 Liverpool Institute for Performing Arts",
+      "right_value": "The Liverpool Institute for Performing Arts",
+      "match_key": "M_000107",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:57:29"
+    },
+    {
+      "left_value": "L51 Liverpool John Moores University",
+      "right_value": "Liverpool John Moores University",
+      "match_key": "M_000108",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:57:34"
+    },
+    {
+      "left_value": "L52 LMA",
+      "right_value": "LMA",
+      "match_key": "M_000109",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:57:38"
+    },
+    {
+      "left_value": "L58 London Interdisciplinary School (LIS)",
+      "right_value": "The London Interdisciplinary School Ltd",
+      "match_key": "M_000110",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:58:19"
+    },
+    {
+      "left_value": "L61 London School of Management Education",
+      "right_value": "London School of Management Education",
+      "match_key": "M_000111",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:58:53"
+    },
+    {
+      "left_value": "L62 London College",
+      "right_value": "The London College",
+      "match_key": "M_000112",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:58:56"
+    },
+    {
+      "left_value": "L64 London School of Theology",
+      "right_value": "London School of Theology",
+      "match_key": "M_000113",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:59:39"
+    },
+    {
+      "left_value": "L68 London Metropolitan University",
+      "right_value": "London Metropolitan University",
+      "match_key": "M_000114",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T17:59:42"
+    },
+    {
+      "left_value": "L72 London School of Economics and Political Science, University of London",
+      "right_value": "London School of Economics and Political Science",
+      "match_key": "M_000115",
+      "score": 0.98,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:01:25"
+    },
+    {
+      "left_value": "L73 Bloomsbury Institute London",
+      "right_value": "Bloomsbury Institute",
+      "match_key": "M_000116",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:01:29"
+    },
+    {
+      "left_value": "L75 London South Bank University",
+      "right_value": "London South Bank University",
+      "match_key": "M_000117",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:01:34"
+    },
+    {
+      "left_value": "L79 Loughborough University",
+      "right_value": "Loughborough University",
+      "match_key": "M_000118",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:02:23"
+    },
+    {
+      "left_value": "L80 London College of Business Studies",
+      "right_value": "London College of Business Studies",
+      "match_key": "M_000119",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:02:28"
+    },
+    {
+      "left_value": "M01 International Business College Manchester",
+      "right_value": "International Business College Manchester Limited",
+      "match_key": "M_000120",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "Factual Verification\nThe Left Value (\"M01 International Business College Manchester\"): This represents the academic institution. The \"M01\" prefix is likely an internal system identifier or a centralized admissions code (like UCAS).\n\nThe Best Right Value (\"International Business College Manchester Limited\"): This is the official legal and corporate entity name registered for this specific college's operations.",
+      "reviewed_at": "2026-07-11T18:03:37"
+    },
+    {
+      "left_value": "M20 University of Manchester",
+      "right_value": "The University of Manchester",
+      "match_key": "M_000121",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:04:27"
+    },
+    {
+      "left_value": "M40 Manchester Metropolitan University",
+      "right_value": "The Manchester Metropolitan University",
+      "match_key": "M_000122",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:04:31"
+    },
+    {
+      "left_value": "M73 MetFilm",
+      "right_value": "Met Film School Limited",
+      "match_key": "M_000123",
+      "score": 0.693,
+      "relation_type": "same_entity",
+      "notes": "Factual Verification\nThe Left Value (\"M73 MetFilm\"): This represents the educational institution commonly known as MetFilm School. The \"M73\" prefix acts as an administrative identifier (such as a UCAS institution code).\n\nThe Best Right Value (\"Met Film School Limited\"): This is the exact, official corporate and legal entity name registered for MetFilm School's operations.",
+      "reviewed_at": "2026-07-11T18:05:27"
+    },
+    {
+      "left_value": "M80 Middlesex University",
+      "right_value": "Middlesex University",
+      "match_key": "M_000124",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:05:40"
+    },
+    {
+      "left_value": "M88 Mont Rose College of Management and Sciences",
+      "right_value": "Mont Rose College of Management and Sciences Limited",
+      "match_key": "M_000125",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "Factual Verification\nThe Left Value (\"M88 Mont Rose College of Management and Sciences\"): This represents the educational institution, commonly operating under this name. The \"M88\" prefix is likely an administrative or admissions code (such as a UCAS code).\n\nThe Best Right Value (\"Mont Rose College of Management and Sciences Limited\"): This is the official registered corporate and legal name for the exact same institution.",
+      "reviewed_at": "2026-07-11T18:06:19"
+    },
+    {
+      "left_value": "N11 Nazarene Theological College",
+      "right_value": "Nazarene Theological College",
+      "match_key": "M_000126",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:06:50"
+    },
+    {
+      "left_value": "N21 Newcastle University",
+      "right_value": "Newcastle University",
+      "match_key": "M_000127",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:06:57"
+    },
+    {
+      "left_value": "N36 Birmingham Newman University",
+      "right_value": "Birmingham Newman University",
+      "match_key": "M_000128",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:08:35"
+    },
+    {
+      "left_value": "N38 University of Northampton",
+      "right_value": "The University of Northampton",
+      "match_key": "M_000129",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:08:39"
+    },
+    {
+      "left_value": "N39 Norwich University of the Arts",
+      "right_value": "Norwich University of the Arts",
+      "match_key": "M_000130",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:08:45"
+    },
+    {
+      "left_value": "N44 New Model Institute for Technology and Engineering (NMITE)",
+      "right_value": "New Model Institute for Technology and Engineering (NMITE)",
+      "match_key": "M_000131",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:09:38"
+    },
+    {
+      "left_value": "N52 Norland",
+      "right_value": "Norland College",
+      "match_key": "M_000132",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "Factual Verification\nThe Left Value (\"N52 Norland\"): This refers to the highly prestigious provider of childcare training and education located in Bath. The \"N52\" prefix is its official UCAS institution code, and it is very commonly referred to simply as \"Norland.\"\n\nThe Best Right Value (\"Norland College\"): This is the formal, widely recognized name for the exact same educational institution.",
+      "reviewed_at": "2026-07-11T18:10:44"
+    },
+    {
+      "left_value": "N53 Northeastern University London",
+      "right_value": "Northeastern University London",
+      "match_key": "M_000133",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:10:51"
+    },
+    {
+      "left_value": "N77 Northumbria University, Newcastle",
+      "right_value": "University of Northumbria at Newcastle",
+      "match_key": "M_000134",
+      "score": 0.98,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:12:00"
+    },
+    {
+      "left_value": "N84 University of Nottingham",
+      "right_value": "University of Nottingham",
+      "match_key": "M_000135",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:12:24"
+    },
+    {
+      "left_value": "N91 Nottingham Trent University",
+      "right_value": "The Nottingham Trent University",
+      "match_key": "M_000136",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:12:36"
+    },
+    {
+      "left_value": "O33 University of Oxford",
+      "right_value": "The University of Oxford",
+      "match_key": "M_000137",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:13:35"
+    },
+    {
+      "left_value": "O66 Oxford Brookes University",
+      "right_value": "Oxford Brookes University",
+      "match_key": "M_000138",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:13:40"
+    },
+    {
+      "left_value": "P34 Escape Studios",
+      "right_value": "Escape Studios",
+      "match_key": "M_000139",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:13:51"
+    },
+    {
+      "left_value": "P56 University Centre Peterborough",
+      "right_value": "University Centre Peterborough",
+      "match_key": "M_000140",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:14:01"
+    },
+    {
+      "left_value": "P60 University of Plymouth",
+      "right_value": "University of Plymouth",
+      "match_key": "M_000141",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:14:11"
+    },
+    {
+      "left_value": "P65 Arts University Plymouth",
+      "right_value": "Arts University Plymouth",
+      "match_key": "M_000142",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:14:20"
+    },
+    {
+      "left_value": "P80 University of Portsmouth",
+      "right_value": "The University of Portsmouth",
+      "match_key": "M_000143",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:14:27"
+    },
+    {
+      "left_value": "Q25 Queen Margaret University, Edinburgh",
+      "right_value": "Queen Margaret University, Edinburgh",
+      "match_key": "M_000144",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:14:31"
+    },
+    {
+      "left_value": "Q50 Queen Mary University of London",
+      "right_value": "Queen Mary University of London",
+      "match_key": "M_000145",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:14:35"
+    },
+    {
+      "left_value": "Q75 Queen's University Belfast",
+      "right_value": "Queen's University Belfast",
+      "match_key": "M_000146",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:14:40"
+    },
+    {
+      "left_value": "R06 Ravensbourne University London",
+      "right_value": "Ravensbourne University London",
+      "match_key": "M_000147",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:15:01"
+    },
+    {
+      "left_value": "R12 University of Reading",
+      "right_value": "The University of Reading",
+      "match_key": "M_000148",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:15:05"
+    },
+    {
+      "left_value": "R18 Regent's University London",
+      "right_value": "Regent's University London Limited",
+      "match_key": "M_000149",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "Reasoning\nThe Left Value (\"R18 Regent's University London\"): This refers to the educational institution, with \"R18\" acting as an administrative or admissions code.\n\nThe Best Right Value (\"Regent's University London Limited\"): This is the official legal and corporate entity name for the institution. The two values represent the exact same educational entity, and the system has correctly assigned it a perfect score of 1.000.",
+      "reviewed_at": "2026-07-11T18:16:00"
+    },
+    {
+      "left_value": "R20 Richmond American University London",
+      "right_value": "Richmond, The American International University in London",
+      "match_key": "M_000150",
+      "score": 0.942,
+      "relation_type": "same_entity",
+      "notes": "Relation is the same institution under its former name. Companies House links the current trading name Richmond American University London to the legal entity Richmond, The American International University in London, Inc.",
+      "reviewed_at": "2026-07-11T18:17:54"
+    },
+    {
+      "left_value": "R25 Arden University",
+      "right_value": "Arden University",
+      "match_key": "M_000151",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:17:56"
+    },
+    {
+      "left_value": "R36 Robert Gordon University",
+      "right_value": "Robert Gordon University",
+      "match_key": "M_000152",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:17:59"
+    },
+    {
+      "left_value": "R48 University of Roehampton",
+      "right_value": "Roehampton University",
+      "match_key": "M_000153",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:18:07"
+    },
+    {
+      "left_value": "R51 Rose Bruford College",
+      "right_value": "Rose Bruford College of Theatre and Performance",
+      "match_key": "M_000154",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:18:35"
+    },
+    {
+      "left_value": "R54 Royal Agricultural University",
+      "right_value": "Royal Agricultural University",
+      "match_key": "M_000155",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:18:53"
+    },
+    {
+      "left_value": "R55 Royal Academy of Dance",
+      "right_value": "Royal Academy of Dance",
+      "match_key": "M_000156",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:18:56"
+    },
+    {
+      "left_value": "R68 Royal Conservatoire of Scotland",
+      "right_value": "Royal Conservatoire of Scotland",
+      "match_key": "M_000157",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:19:01"
+    },
+    {
+      "left_value": "R72 Royal Holloway, University of London",
+      "right_value": "Royal Holloway and Bedford New College",
+      "match_key": "M_000158",
+      "score": 0.786,
+      "relation_type": "same_entity",
+      "notes": "“Royal Holloway, University of London” is the institution’s public and operational name. Its own governance page states that its full legal name is “Royal Holloway and Bedford New College.” Companies House also records that entity as a Royal Charter company. The names therefore identify the same university, not separate institutions or a parent–subsidiary relationship https://www.royalholloway.ac.uk/about-us/more/senior-leadership-team-and-governance/charitable-status/ https://find-and-update.company-information.service.gov.uk/company/RC000823",
+      "reviewed_at": "2026-07-11T18:20:11"
+    },
+    {
+      "left_value": "R84 Royal Veterinary College, University of London",
+      "right_value": "The Royal Veterinary College",
+      "match_key": "M_000159",
+      "score": 0.98,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:20:16"
+    },
+    {
+      "left_value": "S01 SRUC Scotland's Rural College",
+      "right_value": "SRUC",
+      "match_key": "M_000160",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "“SRUC” is the standard abbreviated name of Scotland’s Rural College, while the left record gives the expanded branding “SRUC Scotland’s Rural College.” Both refer to the same institution.",
+      "reviewed_at": "2026-07-11T18:21:16"
+    },
+    {
+      "left_value": "S03 University of Salford",
+      "right_value": "The University of Salford",
+      "match_key": "M_000161",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:21:19"
+    },
+    {
+      "left_value": "S05 SAE Institute",
+      "right_value": "SAE Education Limited",
+      "match_key": "M_000162",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:21:25"
+    },
+    {
+      "left_value": "S09 SOAS University of London",
+      "right_value": "SOAS University of London",
+      "match_key": "M_000163",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:21:54"
+    },
+    {
+      "left_value": "S18 University of Sheffield",
+      "right_value": "The University of Sheffield",
+      "match_key": "M_000164",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:22:27"
+    },
+    {
+      "left_value": "S21 Sheffield Hallam University",
+      "right_value": "Sheffield Hallam University",
+      "match_key": "M_000165",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:22:59"
+    },
+    {
+      "left_value": "S27 University of Southampton",
+      "right_value": "The University of Southampton",
+      "match_key": "M_000166",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:23:11"
+    },
+    {
+      "left_value": "S30 Southampton, Solent University",
+      "right_value": "Southampton Solent University",
+      "match_key": "M_000167",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:23:19"
+    },
+    {
+      "left_value": "S36 University of St Andrews",
+      "right_value": "The University of St. Andrews",
+      "match_key": "M_000168",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:23:43"
+    },
+    {
+      "left_value": "S57 Spurgeon's College",
+      "right_value": "Spurgeon's College",
+      "match_key": "M_000169",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:24:52"
+    },
+    {
+      "left_value": "S64 St Mary's University, Twickenham",
+      "right_value": "St Mary's University, Twickenham",
+      "match_key": "M_000170",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:26:46"
+    },
+    {
+      "left_value": "S72 University of Staffordshire",
+      "right_value": "University of Staffordshire",
+      "match_key": "M_000171",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:27:12"
+    },
+    {
+      "left_value": "S75 University of Stirling",
+      "right_value": "The University of Stirling",
+      "match_key": "M_000172",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:27:19"
+    },
+    {
+      "left_value": "S78 University of Strathclyde",
+      "right_value": "The University of Strathclyde",
+      "match_key": "M_000173",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:27:27"
+    },
+    {
+      "left_value": "S79 Stranmillis University College",
+      "right_value": "Stranmillis University College",
+      "match_key": "M_000174",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:27:31"
+    },
+    {
+      "left_value": "S82 University of Suffolk",
+      "right_value": "University of Suffolk",
+      "match_key": "M_000175",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:27:34"
+    },
+    {
+      "left_value": "S84 University of Sunderland",
+      "right_value": "The University of Sunderland",
+      "match_key": "M_000176",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:27:42"
+    },
+    {
+      "left_value": "S85 University of Surrey",
+      "right_value": "The University of Surrey",
+      "match_key": "M_000177",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:27:45"
+    },
+    {
+      "left_value": "S90 University of Sussex",
+      "right_value": "The University of Sussex",
+      "match_key": "M_000178",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:27:51"
+    },
+    {
+      "left_value": "S93 Swansea University",
+      "right_value": "Swansea University",
+      "match_key": "M_000179",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:27:54"
+    },
+    {
+      "left_value": "S96 University of Wales Trinity Saint David (UWTSD Swansea)",
+      "right_value": "University of Wales Trinity Saint David",
+      "match_key": "M_000180",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:28:00"
+    },
+    {
+      "left_value": "T15 BIMM London",
+      "right_value": "BIMM University",
+      "match_key": "M_000181",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:30:27"
+    },
+    {
+      "left_value": "T20 Teesside University",
+      "right_value": "Teesside University",
+      "match_key": "M_000182",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:30:29"
+    },
+    {
+      "left_value": "T24 The Engineering & Design Institute London",
+      "right_value": "The Engineering and Design Institute London",
+      "match_key": "M_000183",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:30:34"
+    },
+    {
+      "left_value": "T80 University of Wales Trinity Saint David",
+      "right_value": "University of Wales Trinity Saint David",
+      "match_key": "M_000184",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:30:45"
+    },
+    {
+      "left_value": "U01 University Academy 92 (UA92)",
+      "right_value": "University Academy 92 Limited",
+      "match_key": "M_000185",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:30:54"
+    },
+    {
+      "left_value": "U20 Ulster University",
+      "right_value": "Ulster University",
+      "match_key": "M_000186",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:31:24"
+    },
+    {
+      "left_value": "U40 University of the West of Scotland",
+      "right_value": "The University of the West of Scotland",
+      "match_key": "M_000187",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:31:29"
+    },
+    {
+      "left_value": "U65 University of the Arts London",
+      "right_value": "University of the Arts, London",
+      "match_key": "M_000188",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:31:33"
+    },
+    {
+      "left_value": "W01 University of South Wales",
+      "right_value": "University of South Wales",
+      "match_key": "M_000189",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:31:41"
+    },
+    {
+      "left_value": "W05 University of West London",
+      "right_value": "The University of West London",
+      "match_key": "M_000190",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:31:45"
+    },
+    {
+      "left_value": "W20 University of Warwick",
+      "right_value": "The University of Warwick",
+      "match_key": "M_000191",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:41:56"
+    },
+    {
+      "left_value": "W31 West Dean College",
+      "right_value": "West Dean College",
+      "match_key": "M_000192",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:42:04"
+    },
+    {
+      "left_value": "W50 University of Westminster, London",
+      "right_value": "The University of Westminster",
+      "match_key": "M_000193",
+      "score": 0.96,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:43:23"
+    },
+    {
+      "left_value": "W75 University of Wolverhampton",
+      "right_value": "The University of Wolverhampton",
+      "match_key": "M_000194",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:44:58"
+    },
+    {
+      "left_value": "W76 University of Winchester",
+      "right_value": "The University of Winchester",
+      "match_key": "M_000195",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:45:01"
+    },
+    {
+      "left_value": "W80 University of Worcester",
+      "right_value": "University of Worcester",
+      "match_key": "M_000196",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:45:05"
+    },
+    {
+      "left_value": "Y50 University of York",
+      "right_value": "The University of York",
+      "match_key": "M_000197",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:49:01"
+    },
+    {
+      "left_value": "Y75 York St John University",
+      "right_value": "York St John University",
+      "match_key": "M_000198",
+      "score": 1.0,
+      "relation_type": "same_entity",
+      "notes": "",
+      "reviewed_at": "2026-07-11T18:49:14"
+    }
+  ],
+  "no_match_rows": [
+    {
+      "left_value": "A14 Abingdon and Witney College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:20:14"
+    },
+    {
+      "left_value": "A41 ABI College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:20:48"
+    },
+    {
+      "left_value": "A43 Access to Music",
+      "best_candidate": "Institute of Contemporary Music Performance",
+      "best_score": 0.642,
+      "reviewed_at": "2026-07-11T16:20:52"
+    },
+    {
+      "left_value": "A44 Accrington and Rossendale College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:20:56"
+    },
+    {
+      "left_value": "A45 College of Agriculture, Food and Rural Enterprise",
+      "best_candidate": "Royal Agricultural University",
+      "best_score": 0.61,
+      "reviewed_at": "2026-07-11T16:20:59"
+    },
+    {
+      "left_value": "A49 Al-Maktoum College of Higher Education",
+      "best_candidate": "SAE Education Limited",
+      "best_score": 0.833,
+      "reviewed_at": "2026-07-11T16:21:23"
+    },
+    {
+      "left_value": "A55 Buckinghamshire College Group",
+      "best_candidate": "Buckinghamshire New University",
+      "best_score": 0.865,
+      "reviewed_at": "2026-07-11T16:22:45"
+    },
+    {
+      "left_value": "A57 Amsterdam Fashion Academy",
+      "best_candidate": "Fashion Retail Academy",
+      "best_score": 0.653,
+      "reviewed_at": "2026-07-11T16:23:49"
+    },
+    {
+      "left_value": "A70 University Centre Askham Bryan",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:26:14"
+    },
+    {
+      "left_value": "A81 Associated Studios Performing Arts Academy",
+      "best_candidate": "Escape Studios",
+      "best_score": 0.742,
+      "reviewed_at": "2026-07-11T16:27:39"
+    },
+    {
+      "left_value": "All",
+      "best_candidate": "All Nations Christian College Limited",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:27:45"
+    },
+    {
+      "left_value": "B01 Boston College",
+      "best_candidate": "Aston University",
+      "best_score": 0.727,
+      "reviewed_at": "2026-07-11T16:27:50"
+    },
+    {
+      "left_value": "B07 Belfast Metropolitan College",
+      "best_candidate": "London Metropolitan University",
+      "best_score": 0.759,
+      "reviewed_at": "2026-07-11T16:29:16"
+    },
+    {
+      "left_value": "B08 Barnet and Southgate College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:29:18"
+    },
+    {
+      "left_value": "B09 Barnfield College, Luton",
+      "best_candidate": "Brunel University London",
+      "best_score": 0.643,
+      "reviewed_at": "2026-07-11T16:30:14"
+    },
+    {
+      "left_value": "B11 Barking and Dagenham College - On Hold",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:30:18"
+    },
+    {
+      "left_value": "B13 Barnsley College University Centre",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:30:19"
+    },
+    {
+      "left_value": "B15 Basingstoke College of Technology",
+      "best_candidate": "Academy of Live Technology Ltd",
+      "best_score": 0.784,
+      "reviewed_at": "2026-07-11T16:31:21"
+    },
+    {
+      "left_value": "B18 Bicton College",
+      "best_candidate": "The University of Brighton",
+      "best_score": 0.714,
+      "reviewed_at": "2026-07-11T16:31:45"
+    },
+    {
+      "left_value": "B19 Bishop Auckland College",
+      "best_candidate": "Lincoln Bishop University",
+      "best_score": 0.676,
+      "reviewed_at": "2026-07-11T16:31:47"
+    },
+    {
+      "left_value": "B20 Bath Spa University",
+      "best_candidate": "Bath Spa University",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T16:31:52"
+    },
+    {
+      "left_value": "B21 Bath College - On Hold",
+      "best_candidate": "Bath Spa University",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:32:08"
+    },
+    {
+      "left_value": "B23 Bedford College Group",
+      "best_candidate": "Royal Holloway and Bedford New College",
+      "best_score": 0.762,
+      "reviewed_at": "2026-07-11T16:33:22"
+    },
+    {
+      "left_value": "B30 BMet (Birmingham Metropolitan College)",
+      "best_candidate": "Met Film School Limited",
+      "best_score": 0.609,
+      "reviewed_at": "2026-07-11T16:33:37"
+    },
+    {
+      "left_value": "B36 Bexley College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:34:19"
+    },
+    {
+      "left_value": "B37 University Centre Bishop Burton",
+      "best_candidate": "Lincoln Bishop University",
+      "best_score": 0.653,
+      "reviewed_at": "2026-07-11T16:35:13"
+    },
+    {
+      "left_value": "B40 Blackburn College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:35:26"
+    },
+    {
+      "left_value": "B41 Blackpool and the Fylde College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:35:27"
+    },
+    {
+      "left_value": "B42 Berkshire College of Agriculture",
+      "best_candidate": "Royal Agricultural University",
+      "best_score": 0.615,
+      "reviewed_at": "2026-07-11T16:36:18"
+    },
+    {
+      "left_value": "B46 Bolton College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:36:24"
+    },
+    {
+      "left_value": "B48 Bournville College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:36:25"
+    },
+    {
+      "left_value": "B49 Bournemouth and Poole College",
+      "best_candidate": "Bournemouth University",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:36:34"
+    },
+    {
+      "left_value": "B55 Boomsatsuma",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:36:43"
+    },
+    {
+      "left_value": "B60 Bradford College",
+      "best_candidate": "The University of Bradford",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T16:38:03"
+    },
+    {
+      "left_value": "B64 Bristol Old Vic Theatre School",
+      "best_candidate": "The University of Bristol",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:38:56"
+    },
+    {
+      "left_value": "B67 British Institute of Technology, England",
+      "best_candidate": "Academy of Live Technology Ltd",
+      "best_score": 0.822,
+      "reviewed_at": "2026-07-11T16:40:02"
+    },
+    {
+      "left_value": "B68 Bridgend College",
+      "best_candidate": "The University of Cambridge",
+      "best_score": 0.706,
+      "reviewed_at": "2026-07-11T16:40:38"
+    },
+    {
+      "left_value": "B69 Burnley College",
+      "best_candidate": "The University of Surrey",
+      "best_score": 0.615,
+      "reviewed_at": "2026-07-11T16:40:42"
+    },
+    {
+      "left_value": "B70 University Centre Somerset",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:40:43"
+    },
+    {
+      "left_value": "B74 Brighton and Sussex Medical School",
+      "best_candidate": "The University of Brighton",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:40:59"
+    },
+    {
+      "left_value": "B76 City College Brighton & Hove",
+      "best_candidate": "The City College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:41:06"
+    },
+    {
+      "left_value": "B77 City of Bristol College",
+      "best_candidate": "The City College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:42:21"
+    },
+    {
+      "left_value": "B81 ESO and BCOM -  part of BCNO Group",
+      "best_candidate": "BCNO Limited",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:43:27"
+    },
+    {
+      "left_value": "B83 Brooklands Technical College",
+      "best_candidate": "Dyson Technical Training Limited",
+      "best_score": 0.608,
+      "reviewed_at": "2026-07-11T16:43:31"
+    },
+    {
+      "left_value": "B87 UCO School of Osteopathy (formerly University College of Osteopathy)",
+      "best_candidate": "The College of Osteopaths",
+      "best_score": 0.75,
+      "reviewed_at": "2026-07-11T16:46:11"
+    },
+    {
+      "left_value": "B92 SMB College Group",
+      "best_candidate": "JSA Education Group Ltd.",
+      "best_score": 0.771,
+      "reviewed_at": "2026-07-11T16:46:24"
+    },
+    {
+      "left_value": "B93 Bury College",
+      "best_candidate": "Bloomsbury Institute",
+      "best_score": 0.703,
+      "reviewed_at": "2026-07-11T16:46:34"
+    },
+    {
+      "left_value": "B97 London South East Colleges (Bromley College)",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:48:07"
+    },
+    {
+      "left_value": "C01 School Centred Initial Teacher Training in East London Schools (SCITTELS)",
+      "best_candidate": "The University of East London",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:48:15"
+    },
+    {
+      "left_value": "C02 University Centre Calderdale College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:48:19"
+    },
+    {
+      "left_value": "C09 Cambridge Regional College",
+      "best_candidate": "The University of Cambridge",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:50:30"
+    },
+    {
+      "left_value": "C12 EKC Group - On hold",
+      "best_candidate": "Study Group",
+      "best_score": 0.717,
+      "reviewed_at": "2026-07-11T16:50:40"
+    },
+    {
+      "left_value": "C16 Cardiff and Vale College",
+      "best_candidate": "Cardiff University",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:50:48"
+    },
+    {
+      "left_value": "C22 Coleg Sir Gar",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T16:50:53"
+    },
+    {
+      "left_value": "C24 Carshalton College",
+      "best_candidate": "Aston University",
+      "best_score": 0.688,
+      "reviewed_at": "2026-07-11T16:52:34"
+    },
+    {
+      "left_value": "C27 Central Bedfordshire College",
+      "best_candidate": "University of Bedfordshire",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:54:07"
+    },
+    {
+      "left_value": "C29 University Campus Scarborough",
+      "best_candidate": "University Centre Peterborough",
+      "best_score": 0.648,
+      "reviewed_at": "2026-07-11T16:54:16"
+    },
+    {
+      "left_value": "C32 Central College Nottingham (formerly South Nottingham College)",
+      "best_candidate": "University of Nottingham",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:56:13"
+    },
+    {
+      "left_value": "C33 University of Central Lancashire London",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T16:59:32"
+    },
+    {
+      "left_value": "C39 City of Glasgow College",
+      "best_candidate": "The City College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:00:42"
+    },
+    {
+      "left_value": "C41 McTimoney College of Chiropractic",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:00:43"
+    },
+    {
+      "left_value": "C54 City College Norwich (incorporating Easton College)",
+      "best_candidate": "The City College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:03:28"
+    },
+    {
+      "left_value": "C56 Chesterfield College",
+      "best_candidate": "University of Chester",
+      "best_score": 0.802,
+      "reviewed_at": "2026-07-11T17:03:44"
+    },
+    {
+      "left_value": "C57 Chichester College Group (inc Brinsbury, Chichester, Crawley, Northbrook & Worthing Colleges)",
+      "best_candidate": "The University of Chichester",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:03:48"
+    },
+    {
+      "left_value": "C64 Coventry College",
+      "best_candidate": "Coventry University",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T17:05:27"
+    },
+    {
+      "left_value": "C65 City and Islington College",
+      "best_candidate": "The City College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:07:05"
+    },
+    {
+      "left_value": "C69 Sunderland College",
+      "best_candidate": "The University of Sunderland",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T17:08:44"
+    },
+    {
+      "left_value": "C71 The Northern School of Art",
+      "best_candidate": "Northern College of Acupuncture",
+      "best_score": 0.822,
+      "reviewed_at": "2026-07-11T17:09:47"
+    },
+    {
+      "left_value": "C74 City of London College",
+      "best_candidate": "The City College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:10:47"
+    },
+    {
+      "left_value": "C75 University Centre Colchester at Colchester Institute",
+      "best_candidate": "University of Chester",
+      "best_score": 0.78,
+      "reviewed_at": "2026-07-11T17:11:57"
+    },
+    {
+      "left_value": "C78 Cornwall College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:11:59"
+    },
+    {
+      "left_value": "C83 City College Plymouth",
+      "best_candidate": "The City College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:14:38"
+    },
+    {
+      "left_value": "C85 Coventry University",
+      "best_candidate": "Coventry University",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T17:14:40"
+    },
+    {
+      "left_value": "C87 Vogue College of Fashion",
+      "best_candidate": "Fashion Retail Academy",
+      "best_score": 0.686,
+      "reviewed_at": "2026-07-11T17:14:46"
+    },
+    {
+      "left_value": "C88 Craven College",
+      "best_candidate": "Cranfield University",
+      "best_score": 0.608,
+      "reviewed_at": "2026-07-11T17:14:48"
+    },
+    {
+      "left_value": "C89 Creative Academy",
+      "best_candidate": "University for the Creative Arts",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:14:51"
+    },
+    {
+      "left_value": "C92 Croydon University Centre",
+      "best_candidate": "The London College",
+      "best_score": 0.615,
+      "reviewed_at": "2026-07-11T17:15:06"
+    },
+    {
+      "left_value": "C96 City of Wolverhampton College",
+      "best_candidate": "The University of Wolverhampton",
+      "best_score": 0.98,
+      "reviewed_at": "2026-07-11T17:17:43"
+    },
+    {
+      "left_value": "D01 Universite Paris Dauphine, London Campus",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:20:39"
+    },
+    {
+      "left_value": "D15 Dartington Trust - On Hold",
+      "best_candidate": "Tavistock and Portman NHS Foundation Trust",
+      "best_score": 0.671,
+      "reviewed_at": "2026-07-11T17:25:48"
+    },
+    {
+      "left_value": "D16 dBs Institute",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:25:50"
+    },
+    {
+      "left_value": "D22 Dearne Valley College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:25:51"
+    },
+    {
+      "left_value": "D38 Derby College",
+      "best_candidate": "University of Derby",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T17:26:20"
+    },
+    {
+      "left_value": "D52 Doncaster College and University Centre",
+      "best_candidate": "The University of Lancaster",
+      "best_score": 0.778,
+      "reviewed_at": "2026-07-11T17:26:30"
+    },
+    {
+      "left_value": "D55 Duchy College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:26:37"
+    },
+    {
+      "left_value": "D58 Dudley College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:26:38"
+    },
+    {
+      "left_value": "D65 University of Dundee",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:26:38"
+    },
+    {
+      "left_value": "E10 Ealing, Hammersmith and West London College",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:27:11"
+    },
+    {
+      "left_value": "E27 Eastleigh College",
+      "best_candidate": "Newcastle University",
+      "best_score": 0.667,
+      "reviewed_at": "2026-07-11T17:27:41"
+    },
+    {
+      "left_value": "E29 East Riding College",
+      "best_candidate": "The University of Reading",
+      "best_score": 0.677,
+      "reviewed_at": "2026-07-11T17:28:18"
+    },
+    {
+      "left_value": "E30 Easton College",
+      "best_candidate": "Aston University",
+      "best_score": 0.909,
+      "reviewed_at": "2026-07-11T17:28:43"
+    },
+    {
+      "left_value": "E32 Orbital South Colleges University Centre",
+      "best_candidate": "University of South Wales",
+      "best_score": 0.717,
+      "reviewed_at": "2026-07-11T17:28:49"
+    },
+    {
+      "left_value": "E41 Edge Hotel School",
+      "best_candidate": "Edge Hill University",
+      "best_score": 0.737,
+      "reviewed_at": "2026-07-11T17:29:21"
+    },
+    {
+      "left_value": "E32 Orbital South Colleges University Centre",
+      "best_candidate": "University of South Wales",
+      "best_score": 0.717,
+      "reviewed_at": "2026-07-11T17:29:27"
+    },
+    {
+      "left_value": "E41 Edge Hotel School",
+      "best_candidate": "Edge Hill University",
+      "best_score": 0.737,
+      "reviewed_at": "2026-07-11T17:29:31"
+    },
+    {
+      "left_value": "E71 College of Esports",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:29:54"
+    },
+    {
+      "left_value": "E74 European School of Economics",
+      "best_candidate": "London School of Economics and Political Science",
+      "best_score": 0.742,
+      "reviewed_at": "2026-07-11T17:30:00"
+    },
+    {
+      "left_value": "E80 European School of Osteopathy",
+      "best_candidate": "The College of Osteopaths",
+      "best_score": 0.696,
+      "reviewed_at": "2026-07-11T17:31:03"
+    },
+    {
+      "left_value": "E81 Exeter College",
+      "best_candidate": "The University of Exeter",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T17:31:30"
+    },
+    {
+      "left_value": "F10 Fairfield School of Business",
+      "best_candidate": "Hult International Business School Ltd",
+      "best_score": 0.711,
+      "reviewed_at": "2026-07-11T17:31:51"
+    },
+    {
+      "left_value": "F66 University Centre Farnborough",
+      "best_candidate": "University Centre Peterborough",
+      "best_score": 0.696,
+      "reviewed_at": "2026-07-11T17:32:14"
+    },
+    {
+      "left_value": "F95 Furness College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:32:18"
+    },
+    {
+      "left_value": "G09 Gateshead College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:32:22"
+    },
+    {
+      "left_value": "G45 Gloucestershire College",
+      "best_candidate": "University of Gloucestershire",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T17:33:02"
+    },
+    {
+      "left_value": "G59 Gower College Swansea",
+      "best_candidate": "Swansea University",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:34:11"
+    },
+    {
+      "left_value": "G74 GSM London (formerly Greenwich School of Management)",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:34:42"
+    },
+    {
+      "left_value": "G80 University Centre Grimsby",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:34:55"
+    },
+    {
+      "left_value": "G90 Guildford College",
+      "best_candidate": "ACM Guildford Limited",
+      "best_score": 0.98,
+      "reviewed_at": "2026-07-11T17:35:23"
+    },
+    {
+      "left_value": "H01 Herefordshire, Ludlow & North Shropshire College",
+      "best_candidate": "University of Hertfordshire",
+      "best_score": 0.62,
+      "reviewed_at": "2026-07-11T17:35:28"
+    },
+    {
+      "left_value": "H03 University Centre Hadlow",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:35:38"
+    },
+    {
+      "left_value": "H04 Halesowen College",
+      "best_candidate": "The University of Wales (central functions)",
+      "best_score": 0.631,
+      "reviewed_at": "2026-07-11T17:35:41"
+    },
+    {
+      "left_value": "H07 Harrogate College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:35:43"
+    },
+    {
+      "left_value": "H08 College of Haringey, Enfield and North East London",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:35:48"
+    },
+    {
+      "left_value": "H11 Harrow College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:35:49"
+    },
+    {
+      "left_value": "H14 New City College (incorporating Havering College)",
+      "best_candidate": "The City College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:36:16"
+    },
+    {
+      "left_value": "H18 Hereford College of Arts",
+      "best_candidate": "Leeds Arts University",
+      "best_score": 0.696,
+      "reviewed_at": "2026-07-11T17:36:42"
+    },
+    {
+      "left_value": "H19 Heart of Worcestershire College",
+      "best_candidate": "University of Worcester",
+      "best_score": 0.732,
+      "reviewed_at": "2026-07-11T17:37:04"
+    },
+    {
+      "left_value": "H21 Henley College Coventry",
+      "best_candidate": "Coventry University",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:37:23"
+    },
+    {
+      "left_value": "H23 Harlow College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:37:29"
+    },
+    {
+      "left_value": "H25 Harper and Keele Veterinary School",
+      "best_candidate": "Keele University",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:38:09"
+    },
+    {
+      "left_value": "H26 Haybridge School Centred Initial Teacher Training",
+      "best_candidate": "Court Theatre Training Company Ltd",
+      "best_score": 0.662,
+      "reviewed_at": "2026-07-11T17:38:32"
+    },
+    {
+      "left_value": "H37 Hertford Regional College",
+      "best_candidate": "University of Hertfordshire",
+      "best_score": 0.667,
+      "reviewed_at": "2026-07-11T17:39:01"
+    },
+    {
+      "left_value": "H39 Highbury College",
+      "best_candidate": "Higher Rhythm Limited",
+      "best_score": 0.6,
+      "reviewed_at": "2026-07-11T17:39:20"
+    },
+    {
+      "left_value": "H51 Holy Cross Sixth Form College and University Centre",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:40:14"
+    },
+    {
+      "left_value": "H54 Hopwood Hall College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:40:16"
+    },
+    {
+      "left_value": "H65 Hugh Baird College",
+      "best_candidate": "Bird College",
+      "best_score": 0.651,
+      "reviewed_at": "2026-07-11T17:40:45"
+    },
+    {
+      "left_value": "H73 Hull College",
+      "best_candidate": "The University of Hull",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T17:41:36"
+    },
+    {
+      "left_value": "H75 Hull York Medical School",
+      "best_candidate": "The University of Hull",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:44:17"
+    },
+    {
+      "left_value": "J55 JCA | London Fashion Academy",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:49:37"
+    },
+    {
+      "left_value": "K01 University Centre West Kent",
+      "best_candidate": "The University of Kent",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:50:06"
+    },
+    {
+      "left_value": "K14 Morley College London",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:50:57"
+    },
+    {
+      "left_value": "K15 Kensington College of Business - On Hold",
+      "best_candidate": "London Business School",
+      "best_score": 0.759,
+      "reviewed_at": "2026-07-11T17:51:01"
+    },
+    {
+      "left_value": "K16 Kendal College",
+      "best_candidate": "The University of Kent",
+      "best_score": 0.669,
+      "reviewed_at": "2026-07-11T17:51:05"
+    },
+    {
+      "left_value": "K20 Kogan Academy of Dramatic Arts",
+      "best_candidate": "Royal Academy of Dramatic Art",
+      "best_score": 0.811,
+      "reviewed_at": "2026-07-11T17:51:14"
+    },
+    {
+      "left_value": "K31 Kent and Medway Medical School",
+      "best_candidate": "The University of Kent",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:51:20"
+    },
+    {
+      "left_value": "K82 South Thames College Group (inc Carshalton, South Thames and Kingston College)",
+      "best_candidate": "Study Group",
+      "best_score": 0.717,
+      "reviewed_at": "2026-07-11T17:51:32"
+    },
+    {
+      "left_value": "K82 South Thames College Group (inc Carshalton, South Thames and Kingston College)",
+      "best_candidate": "Study Group",
+      "best_score": 0.717,
+      "reviewed_at": "2026-07-11T17:51:56"
+    },
+    {
+      "left_value": "K83 Kingston College",
+      "best_candidate": "Kingston University",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T17:52:34"
+    },
+    {
+      "left_value": "K85 Kingston Maurward College",
+      "best_candidate": "Kingston University",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:52:40"
+    },
+    {
+      "left_value": "K90 Kirklees College",
+      "best_candidate": "The University of Leeds",
+      "best_score": 0.689,
+      "reviewed_at": "2026-07-11T17:52:44"
+    },
+    {
+      "left_value": "K95 KLC School of Design",
+      "best_candidate": "Inchbald School of Design Limited",
+      "best_score": 0.792,
+      "reviewed_at": "2026-07-11T17:53:50"
+    },
+    {
+      "left_value": "K96 Knowsley Community College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:53:52"
+    },
+    {
+      "left_value": "L01 Lewisham Southwark College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:53:52"
+    },
+    {
+      "left_value": "L05 Lakes College West Cumbria",
+      "best_candidate": "University of Cumbria",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:54:06"
+    },
+    {
+      "left_value": "L21 University Centre Leeds, Leeds City College",
+      "best_candidate": "The City College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:54:26"
+    },
+    {
+      "left_value": "L32 Leeds College of Building",
+      "best_candidate": "The University of Leeds",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:54:52"
+    },
+    {
+      "left_value": "L36 Leicester College",
+      "best_candidate": "The University of Leicester",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T17:55:35"
+    },
+    {
+      "left_value": "L42 Lincoln College University Centre",
+      "best_candidate": "The University of Lincoln",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T17:56:26"
+    },
+    {
+      "left_value": "L43 City of Liverpool College University Centre",
+      "best_candidate": "The City College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:57:16"
+    },
+    {
+      "left_value": "L53 Grwp Llandrillo Menai",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T17:57:39"
+    },
+    {
+      "left_value": "L57 London Film Academy",
+      "best_candidate": "London Film School Limited",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T17:58:15"
+    },
+    {
+      "left_value": "L60 London College of International Business Studies",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:58:48"
+    },
+    {
+      "left_value": "L63 ARU London",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T17:59:35"
+    },
+    {
+      "left_value": "L70 London School of Commerce",
+      "best_candidate": "London School of Commerce & IT Limited",
+      "best_score": 0.98,
+      "reviewed_at": "2026-07-11T18:01:19"
+    },
+    {
+      "left_value": "L77 Loughborough College",
+      "best_candidate": "Loughborough University",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T18:02:20"
+    },
+    {
+      "left_value": "L83 LCCM",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:02:30"
+    },
+    {
+      "left_value": "L84 London College of Contemporary Arts",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:02:40"
+    },
+    {
+      "left_value": "M10 UCEN Manchester",
+      "best_candidate": "The University of Manchester",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:04:22"
+    },
+    {
+      "left_value": "M61 Medipathways",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:04:32"
+    },
+    {
+      "left_value": "M62 Medway School of Pharmacy",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:04:33"
+    },
+    {
+      "left_value": "M65 Coleg Menai",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:04:33"
+    },
+    {
+      "left_value": "M76 MidKent College (Inc Medway School of Arts)",
+      "best_candidate": "The University of Kent",
+      "best_score": 0.796,
+      "reviewed_at": "2026-07-11T18:05:31"
+    },
+    {
+      "left_value": "M77 Mid Cheshire College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:05:32"
+    },
+    {
+      "left_value": "M78 Middlesbrough College",
+      "best_candidate": "Middlesex University",
+      "best_score": 0.636,
+      "reviewed_at": "2026-07-11T18:05:36"
+    },
+    {
+      "left_value": "M87 MidKent College",
+      "best_candidate": "The University of Kent",
+      "best_score": 0.796,
+      "reviewed_at": "2026-07-11T18:05:42"
+    },
+    {
+      "left_value": "M89 Milton Keynes College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:06:23"
+    },
+    {
+      "left_value": "M91 Morley College London",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:06:30"
+    },
+    {
+      "left_value": "M93 Moulton College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:06:31"
+    },
+    {
+      "left_value": "M99 University Centre Myerscough",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:06:32"
+    },
+    {
+      "left_value": "N06 East Lancashire UC",
+      "best_candidate": "University of Lancashire",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:06:43"
+    },
+    {
+      "left_value": "N12 NCIUL",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:06:51"
+    },
+    {
+      "left_value": "N13 NPTC Group",
+      "best_candidate": "JSA Education Group Ltd.",
+      "best_score": 0.742,
+      "reviewed_at": "2026-07-11T18:06:53"
+    },
+    {
+      "left_value": "N23 Newcastle College University Centre",
+      "best_candidate": "Newcastle University",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T18:07:00"
+    },
+    {
+      "left_value": "N28 New College Durham",
+      "best_candidate": "University of Durham",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:07:41"
+    },
+    {
+      "left_value": "N30 Nottingham College",
+      "best_candidate": "University of Nottingham",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T18:08:20"
+    },
+    {
+      "left_value": "N31 Newham College of Further Education",
+      "best_candidate": "SAE Education Limited",
+      "best_score": 0.833,
+      "reviewed_at": "2026-07-11T18:08:25"
+    },
+    {
+      "left_value": "N33 New College Stamford",
+      "best_candidate": "The University of Salford",
+      "best_score": 0.656,
+      "reviewed_at": "2026-07-11T18:08:27"
+    },
+    {
+      "left_value": "N34 New College Swindon University Centre",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:08:28"
+    },
+    {
+      "left_value": "N41 Greater Brighton Metropolitan College",
+      "best_candidate": "The University of Brighton",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:09:32"
+    },
+    {
+      "left_value": "N45 UON London",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:09:41"
+    },
+    {
+      "left_value": "N49 NESCOT",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:09:43"
+    },
+    {
+      "left_value": "N51 New College Telford",
+      "best_candidate": "Royal Holloway and Bedford New College",
+      "best_score": 0.634,
+      "reviewed_at": "2026-07-11T18:09:50"
+    },
+    {
+      "left_value": "N57 North Hertfordshire College",
+      "best_candidate": "University of Hertfordshire",
+      "best_score": 0.98,
+      "reviewed_at": "2026-07-11T18:11:47"
+    },
+    {
+      "left_value": "N59 Northampton College",
+      "best_candidate": "The University of Northampton",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T18:11:51"
+    },
+    {
+      "left_value": "N64 DN Colleges Group",
+      "best_candidate": "Kaplan International Colleges U.K. Limited",
+      "best_score": 0.726,
+      "reviewed_at": "2026-07-11T18:11:53"
+    },
+    {
+      "left_value": "N78 Northumberland College",
+      "best_candidate": "Norland College",
+      "best_score": 0.7,
+      "reviewed_at": "2026-07-11T18:12:05"
+    },
+    {
+      "left_value": "N79 North Warwickshire and South Leicestershire College",
+      "best_candidate": "University of South Wales",
+      "best_score": 0.717,
+      "reviewed_at": "2026-07-11T18:12:11"
+    },
+    {
+      "left_value": "N82 City College Norwich",
+      "best_candidate": "The City College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:12:19"
+    },
+    {
+      "left_value": "N85 North Kent College",
+      "best_candidate": "The University of Kent",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:12:31"
+    },
+    {
+      "left_value": "O10 University Campus Oldham",
+      "best_candidate": "Peking University HSBC Business School UK Campus",
+      "best_score": 0.721,
+      "reviewed_at": "2026-07-11T18:12:39"
+    },
+    {
+      "left_value": "O12 Oaklands College",
+      "best_candidate": "Moorlands College",
+      "best_score": 0.706,
+      "reviewed_at": "2026-07-11T18:12:45"
+    },
+    {
+      "left_value": "O22 Oxford Business College",
+      "best_candidate": "The University of Oxford",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:13:28"
+    },
+    {
+      "left_value": "O25 Activate Learning",
+      "best_candidate": "Kaplan Open Learning (Essex) Limited",
+      "best_score": 0.649,
+      "reviewed_at": "2026-07-11T18:13:32"
+    },
+    {
+      "left_value": "P26 University of London Institute in Paris",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:13:47"
+    },
+    {
+      "left_value": "P35 Pembrokeshire College",
+      "best_candidate": "University of Hertfordshire",
+      "best_score": 0.615,
+      "reviewed_at": "2026-07-11T18:13:53"
+    },
+    {
+      "left_value": "P51 Petroc",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:13:55"
+    },
+    {
+      "left_value": "P52 Peter Symonds' College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:13:55"
+    },
+    {
+      "left_value": "P59 Plumpton College",
+      "best_candidate": "The University of Southampton",
+      "best_score": 0.632,
+      "reviewed_at": "2026-07-11T18:14:06"
+    },
+    {
+      "left_value": "P63 Plymouth Marjon University",
+      "best_candidate": "University of Plymouth",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:14:15"
+    },
+    {
+      "left_value": "P73 pointblank Music School",
+      "best_candidate": "Point Blank Music School",
+      "best_score": 0.788,
+      "reviewed_at": "2026-07-11T18:14:22"
+    },
+    {
+      "left_value": "R01 South Eastern Regional College",
+      "best_candidate": "University of South Wales",
+      "best_score": 0.717,
+      "reviewed_at": "2026-07-11T18:14:42"
+    },
+    {
+      "left_value": "R02 Raindance Film School London",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:14:43"
+    },
+    {
+      "left_value": "R02 Raindance Film School London",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:14:52"
+    },
+    {
+      "left_value": "R14 University Centre Reaseheath",
+      "best_candidate": "The College of Health Ltd",
+      "best_score": 0.702,
+      "reviewed_at": "2026-07-11T18:15:08"
+    },
+    {
+      "left_value": "R52 University Centre Rotherham",
+      "best_candidate": "Roehampton University",
+      "best_score": 0.632,
+      "reviewed_at": "2026-07-11T18:18:49"
+    },
+    {
+      "left_value": "R86 Royal Welsh College of Music and Drama",
+      "best_candidate": "Royal Academy of Music",
+      "best_score": 0.942,
+      "reviewed_at": "2026-07-11T18:20:38"
+    },
+    {
+      "left_value": "R88 Runshaw College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:20:39"
+    },
+    {
+      "left_value": "R90 Ruskin College - On Hold",
+      "best_candidate": "Anglia Ruskin University",
+      "best_score": 0.619,
+      "reviewed_at": "2026-07-11T18:20:40"
+    },
+    {
+      "left_value": "R90 Ruskin College - On Hold",
+      "best_candidate": "Anglia Ruskin University",
+      "best_score": 0.619,
+      "reviewed_at": "2026-07-11T18:20:45"
+    },
+    {
+      "left_value": "S06 Selby College",
+      "best_candidate": "University of Derby",
+      "best_score": 0.6,
+      "reviewed_at": "2026-07-11T18:21:28"
+    },
+    {
+      "left_value": "S08 Sandwell College of Further and Higher Education",
+      "best_candidate": "SAE Education Limited",
+      "best_score": 0.833,
+      "reviewed_at": "2026-07-11T18:21:51"
+    },
+    {
+      "left_value": "S11 University Centre at Salford City College",
+      "best_candidate": "The City College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:22:22"
+    },
+    {
+      "left_value": "S19 St Patrick's College, London",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:22:34"
+    },
+    {
+      "left_value": "S20 South and City College Birmingham",
+      "best_candidate": "Birmingham City University",
+      "best_score": 0.98,
+      "reviewed_at": "2026-07-11T18:22:56"
+    },
+    {
+      "left_value": "S22 Sheffield College",
+      "best_candidate": "The University of Sheffield",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T18:23:04"
+    },
+    {
+      "left_value": "S23 Shrewsbury College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:23:05"
+    },
+    {
+      "left_value": "S26 Solihull College & University Centre",
+      "best_candidate": "The University of Hull",
+      "best_score": 0.76,
+      "reviewed_at": "2026-07-11T18:23:07"
+    },
+    {
+      "left_value": "S28 Somerset College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:23:12"
+    },
+    {
+      "left_value": "S32 University Centre South Devon",
+      "best_candidate": "London South Bank University",
+      "best_score": 0.728,
+      "reviewed_at": "2026-07-11T18:23:33"
+    },
+    {
+      "left_value": "S34 University Centre Sparsholt",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:23:34"
+    },
+    {
+      "left_value": "S35 Southport College",
+      "best_candidate": "The University of Southampton",
+      "best_score": 0.7,
+      "reviewed_at": "2026-07-11T18:23:39"
+    },
+    {
+      "left_value": "S41 South Cheshire College",
+      "best_candidate": "University of South Wales",
+      "best_score": 0.64,
+      "reviewed_at": "2026-07-11T18:23:45"
+    },
+    {
+      "left_value": "S42 Havant and South Downs College",
+      "best_candidate": "University of South Wales",
+      "best_score": 0.717,
+      "reviewed_at": "2026-07-11T18:23:51"
+    },
+    {
+      "left_value": "S43 University Centre South Essex",
+      "best_candidate": "The University of Essex",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:23:55"
+    },
+    {
+      "left_value": "S48 South Leicestershire College",
+      "best_candidate": "The University of Leicester",
+      "best_score": 0.732,
+      "reviewed_at": "2026-07-11T18:24:02"
+    },
+    {
+      "left_value": "S49 St George's (City St George's, University of London)",
+      "best_candidate": "City St George's, University of London",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:24:04"
+    },
+    {
+      "left_value": "S50 South Thames College",
+      "best_candidate": "University of South Wales",
+      "best_score": 0.783,
+      "reviewed_at": "2026-07-11T18:24:09"
+    },
+    {
+      "left_value": "S51 University Centre St Helens",
+      "best_candidate": "University of St Mark and St John",
+      "best_score": 0.628,
+      "reviewed_at": "2026-07-11T18:24:38"
+    },
+    {
+      "left_value": "S52 South Tyneside College",
+      "best_candidate": "University of South Wales",
+      "best_score": 0.64,
+      "reviewed_at": "2026-07-11T18:24:47"
+    },
+    {
+      "left_value": "S55 SGS (South Gloucestershire and Stroud College)",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:24:49"
+    },
+    {
+      "left_value": "S62 St Mary's College Blackburn",
+      "best_candidate": "St Mary's University College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:26:42"
+    },
+    {
+      "left_value": "S67 Southampton City College",
+      "best_candidate": "The University of Southampton",
+      "best_score": 0.98,
+      "reviewed_at": "2026-07-11T18:27:04"
+    },
+    {
+      "left_value": "S74 Stratford upon Avon College",
+      "best_candidate": "Stratford College London (SCL)",
+      "best_score": 0.8,
+      "reviewed_at": "2026-07-11T18:27:15"
+    },
+    {
+      "left_value": "S76 Trafford & Stockport College Group",
+      "best_candidate": "Study Group",
+      "best_score": 0.717,
+      "reviewed_at": "2026-07-11T18:27:22"
+    },
+    {
+      "left_value": "S83 East Sussex College",
+      "best_candidate": "The University of Sussex",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:27:36"
+    },
+    {
+      "left_value": "S89 Sussex Downs College",
+      "best_candidate": "The University of Sussex",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:27:47"
+    },
+    {
+      "left_value": "S98 Swindon College",
+      "best_candidate": "The London College",
+      "best_score": 0.615,
+      "reviewed_at": "2026-07-11T18:28:07"
+    },
+    {
+      "left_value": "T01 Scarborough TEC",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:28:08"
+    },
+    {
+      "left_value": "T10 Tameside College",
+      "best_candidate": "Teesside University",
+      "best_score": 0.75,
+      "reviewed_at": "2026-07-11T18:30:04"
+    },
+    {
+      "left_value": "T60 Tottenham Hotspur Foundation",
+      "best_candidate": "The King's Foundation",
+      "best_score": 0.786,
+      "reviewed_at": "2026-07-11T18:30:38"
+    },
+    {
+      "left_value": "T70 Tresham College",
+      "best_candidate": "Wrexham University",
+      "best_score": 0.714,
+      "reviewed_at": "2026-07-11T18:30:40"
+    },
+    {
+      "left_value": "T85 University Centre Truro and Penwith",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:30:47"
+    },
+    {
+      "left_value": "T89 Two Mile Ash ITTP (partnered with Chiltern Training Group)",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:30:48"
+    },
+    {
+      "left_value": "T90 Tyne Coast College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:30:49"
+    },
+    {
+      "left_value": "U10 UCFB",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:30:56"
+    },
+    {
+      "left_value": "U15 UK College of Business and Computing",
+      "best_candidate": "Peking University HSBC Business School UK Campus",
+      "best_score": 0.73,
+      "reviewed_at": "2026-07-11T18:31:21"
+    },
+    {
+      "left_value": "U80 UCL (University College London)",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:31:34"
+    },
+    {
+      "left_value": "U92 Universal Centre of Sport",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:31:35"
+    },
+    {
+      "left_value": "U95 Harrow, Richmond & Uxbridge College",
+      "best_candidate": "Richmond, The American International University in London",
+      "best_score": 0.642,
+      "reviewed_at": "2026-07-11T18:31:37"
+    },
+    {
+      "left_value": "V03 USP College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:31:38"
+    },
+    {
+      "left_value": "W08 University Centre at the Heart of Yorkshire Education Group (inc Wakefield College & Selby College)",
+      "best_candidate": "JSA Education Group Ltd.",
+      "best_score": 0.871,
+      "reviewed_at": "2026-07-11T18:31:48"
+    },
+    {
+      "left_value": "W12 Walsall College",
+      "best_candidate": "The University of Wales (central functions)",
+      "best_score": 0.667,
+      "reviewed_at": "2026-07-11T18:31:52"
+    },
+    {
+      "left_value": "W13 Waltham Forest College",
+      "best_candidate": "Waltham International College Limited",
+      "best_score": 0.742,
+      "reviewed_at": "2026-07-11T18:41:51"
+    },
+    {
+      "left_value": "W17 Warrington Collegiate",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:41:52"
+    },
+    {
+      "left_value": "W25 Warwickshire College and University Centre",
+      "best_candidate": "The University of Warwick",
+      "best_score": 0.802,
+      "reviewed_at": "2026-07-11T18:42:00"
+    },
+    {
+      "left_value": "W35 University Centre West Anglia",
+      "best_candidate": "The University of East Anglia",
+      "best_score": 0.909,
+      "reviewed_at": "2026-07-11T18:42:08"
+    },
+    {
+      "left_value": "W35 University Centre West Anglia",
+      "best_candidate": "The University of East Anglia",
+      "best_score": 0.909,
+      "reviewed_at": "2026-07-11T18:42:30"
+    },
+    {
+      "left_value": "W36 West Cheshire College",
+      "best_candidate": "University of the West of England, Bristol",
+      "best_score": 0.624,
+      "reviewed_at": "2026-07-11T18:42:35"
+    },
+    {
+      "left_value": "W40 West Herts College",
+      "best_candidate": "University of the West of England, Bristol",
+      "best_score": 0.685,
+      "reviewed_at": "2026-07-11T18:42:40"
+    },
+    {
+      "left_value": "W45 Vision West Nottinghamshire College (Vision University Centre Mansfield)",
+      "best_candidate": "West Dean College",
+      "best_score": 0.711,
+      "reviewed_at": "2026-07-11T18:42:45"
+    },
+    {
+      "left_value": "W46 West Suffolk College",
+      "best_candidate": "University of Suffolk",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:43:04"
+    },
+    {
+      "left_value": "W47 University Centre Weston",
+      "best_candidate": "Aston University",
+      "best_score": 0.727,
+      "reviewed_at": "2026-07-11T18:43:15"
+    },
+    {
+      "left_value": "W51 United Colleges Group",
+      "best_candidate": "Study Group",
+      "best_score": 0.717,
+      "reviewed_at": "2026-07-11T18:43:32"
+    },
+    {
+      "left_value": "W52 Capital City College",
+      "best_candidate": "The City College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:43:52"
+    },
+    {
+      "left_value": "W65 West Thames College",
+      "best_candidate": "University of the West of England, Bristol",
+      "best_score": 0.662,
+      "reviewed_at": "2026-07-11T18:44:27"
+    },
+    {
+      "left_value": "W66 Coastland College",
+      "best_candidate": "The University of the West of Scotland",
+      "best_score": 0.636,
+      "reviewed_at": "2026-07-11T18:44:34"
+    },
+    {
+      "left_value": "W67 Wigan and Leigh College",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:44:35"
+    },
+    {
+      "left_value": "W73 Wirral Metropolitan College",
+      "best_candidate": "London Metropolitan University",
+      "best_score": 0.759,
+      "reviewed_at": "2026-07-11T18:44:51"
+    },
+    {
+      "left_value": "W74 Wiltshire College and University Centre",
+      "best_candidate": "University of Lancashire",
+      "best_score": 0.632,
+      "reviewed_at": "2026-07-11T18:44:54"
+    },
+    {
+      "left_value": "W85 ARU Writtle (formerly Writtle University College)",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:45:09"
+    },
+    {
+      "left_value": "X05 Xenophon College London",
+      "best_candidate": "The London College",
+      "best_score": 0.96,
+      "reviewed_at": "2026-07-11T18:48:51"
+    },
+    {
+      "left_value": "Y25 Yeovil College University Centre",
+      "best_candidate": "",
+      "best_score": "",
+      "reviewed_at": "2026-07-11T18:48:53"
+    },
+    {
+      "left_value": "Y70 York College University Centre",
+      "best_candidate": "The University of York",
+      "best_score": 1.0,
+      "reviewed_at": "2026-07-11T18:49:07"
+    }
+  ],
+  "skipped_rows": [
+    {
+      "left_value": "K83 Kingston College",
+      "reason": "",
+      "reviewed_at": "2026-07-11T17:51:38"
+    }
+  ],
+  "confirmed_pairs": [
+    [
+      "I55 Walbrook Institute London",
+      "Walbrook Institute London Limited"
+    ],
+    [
+      "A40 Aberystwyth University",
+      "Aberystwyth University"
+    ],
+    [
+      "D14 David Game College - Higher Education Centre",
+      "David Game College Ltd"
+    ],
+    [
+      "E14 University of East Anglia UEA",
+      "The University of East Anglia"
+    ],
+    [
+      "L80 London College of Business Studies",
+      "London College of Business Studies"
+    ],
+    [
+      "G28 University of Glasgow",
+      "The University of Glasgow"
+    ],
+    [
+      "E59 Edinburgh Napier University",
+      "Edinburgh Napier University"
+    ],
+    [
+      "B39 BIMM University",
+      "BIMM University"
+    ],
+    [
+      "A20 University of Aberdeen",
+      "The University of Aberdeen"
+    ],
+    [
+      "K12 Keele University",
+      "Keele University"
+    ],
+    [
+      "W31 West Dean College",
+      "West Dean College"
+    ],
+    [
+      "I20 ICON College of Technology and Management",
+      "ICON College of Technology and Management"
+    ],
+    [
+      "W75 University of Wolverhampton",
+      "The University of Wolverhampton"
+    ],
+    [
+      "N11 Nazarene Theological College",
+      "Nazarene Theological College"
+    ],
+    [
+      "L61 London School of Management Education",
+      "London School of Management Education"
+    ],
+    [
+      "U01 University Academy 92 (UA92)",
+      "University Academy 92 Limited"
+    ],
+    [
+      "L23 University of Leeds",
+      "The University of Leeds"
+    ],
+    [
+      "R18 Regent's University London",
+      "Regent's University London Limited"
+    ],
+    [
+      "B78 University of Bristol",
+      "The University of Bristol"
+    ],
+    [
+      "N39 Norwich University of the Arts",
+      "Norwich University of the Arts"
+    ],
+    [
+      "N53 Northeastern University London",
+      "Northeastern University London"
+    ],
+    [
+      "S21 Sheffield Hallam University",
+      "Sheffield Hallam University"
+    ],
+    [
+      "W80 University of Worcester",
+      "University of Worcester"
+    ],
+    [
+      "L14 Lancaster University",
+      "The University of Lancaster"
+    ],
+    [
+      "B94 Buckinghamshire New University",
+      "Buckinghamshire New University"
+    ],
+    [
+      "G50 University of Gloucestershire",
+      "University of Gloucestershire"
+    ],
+    [
+      "L24 Leeds Trinity University",
+      "Leeds Trinity University"
+    ],
+    [
+      "L68 London Metropolitan University",
+      "London Metropolitan University"
+    ],
+    [
+      "C35 Royal Central School of Speech and Drama, University of London",
+      "The Royal Central School of Speech and Drama"
+    ],
+    [
+      "S75 University of Stirling",
+      "The University of Stirling"
+    ],
+    [
+      "I60 Islamic College for Advanced Studies - On Hold",
+      "The Islamic College"
+    ],
+    [
+      "W50 University of Westminster, London",
+      "The University of Westminster"
+    ],
+    [
+      "N21 Newcastle University",
+      "Newcastle University"
+    ],
+    [
+      "S90 University of Sussex",
+      "The University of Sussex"
+    ],
+    [
+      "S57 Spurgeon's College",
+      "Spurgeon's College"
+    ],
+    [
+      "S93 Swansea University",
+      "Swansea University"
+    ],
+    [
+      "W05 University of West London",
+      "The University of West London"
+    ],
+    [
+      "M88 Mont Rose College of Management and Sciences",
+      "Mont Rose College of Management and Sciences Limited"
+    ],
+    [
+      "F33 Falmouth University",
+      "Falmouth University"
+    ],
+    [
+      "P34 Escape Studios",
+      "Escape Studios"
+    ],
+    [
+      "S03 University of Salford",
+      "The University of Salford"
+    ],
+    [
+      "L30 Leeds Conservatoire",
+      "Leeds Conservatoire"
+    ],
+    [
+      "H60 University of Huddersfield",
+      "The University of Huddersfield"
+    ],
+    [
+      "E70 University of Essex",
+      "The University of Essex"
+    ],
+    [
+      "G53 Wrexham University",
+      "Wrexham University"
+    ],
+    [
+      "R20 Richmond American University London",
+      "Richmond, The American International University in London"
+    ],
+    [
+      "W01 University of South Wales",
+      "University of South Wales"
+    ],
+    [
+      "B38 Lincoln Bishop University",
+      "Lincoln Bishop University"
+    ],
+    [
+      "L46 Liverpool Hope University",
+      "Liverpool Hope University"
+    ],
+    [
+      "A65 Health Sciences University (formerly AECC University College)",
+      "Health Sciences University"
+    ],
+    [
+      "Q25 Queen Margaret University, Edinburgh",
+      "Queen Margaret University, Edinburgh"
+    ],
+    [
+      "H36 University of Hertfordshire",
+      "University of Hertfordshire"
+    ],
+    [
+      "C20 Cardiff Metropolitan University",
+      "Cardiff Metropolitan University"
+    ],
+    [
+      "H24 Heriot-Watt University",
+      "Heriot-Watt University"
+    ],
+    [
+      "B16 University of Bath",
+      "The University of Bath"
+    ],
+    [
+      "A48 ACM (The Academy of Contemporary Music)",
+      "ACM Guildford Limited"
+    ],
+    [
+      "K24 University of Kent",
+      "The University of Kent"
+    ],
+    [
+      "N44 New Model Institute for Technology and Engineering (NMITE)",
+      "New Model Institute for Technology and Engineering (NMITE)"
+    ],
+    [
+      "S09 SOAS University of London",
+      "SOAS University of London"
+    ],
+    [
+      "C99 University of Cumbria",
+      "University of Cumbria"
+    ],
+    [
+      "T80 University of Wales Trinity Saint David",
+      "University of Wales Trinity Saint David"
+    ],
+    [
+      "O66 Oxford Brookes University",
+      "Oxford Brookes University"
+    ],
+    [
+      "S84 University of Sunderland",
+      "The University of Sunderland"
+    ],
+    [
+      "N77 Northumbria University, Newcastle",
+      "University of Northumbria at Newcastle"
+    ],
+    [
+      "A80 Aston University, Birmingham",
+      "Aston University"
+    ],
+    [
+      "L73 Bloomsbury Institute London",
+      "Bloomsbury Institute"
+    ],
+    [
+      "H76 Hult International Business School",
+      "Hult International Business School Ltd"
+    ],
+    [
+      "R06 Ravensbourne University London",
+      "Ravensbourne University London"
+    ],
+    [
+      "D39 University of Derby",
+      "University of Derby"
+    ],
+    [
+      "B05 Academy of Live Technology",
+      "Academy of Live Technology Ltd"
+    ],
+    [
+      "C34 Central Film School London",
+      "Central Film School"
+    ],
+    [
+      "E42 Edge Hill University",
+      "Edge Hill University"
+    ],
+    [
+      "E79 ESCP Business School",
+      "ESCP Europe Business School"
+    ],
+    [
+      "A30 Abertay University",
+      "Abertay University"
+    ],
+    [
+      "R51 Rose Bruford College",
+      "Rose Bruford College of Theatre and Performance"
+    ],
+    [
+      "U65 University of the Arts London",
+      "University of the Arts, London"
+    ],
+    [
+      "G42 Glasgow Caledonian University",
+      "Glasgow Caledonian University"
+    ],
+    [
+      "N36 Birmingham Newman University",
+      "Birmingham Newman University"
+    ],
+    [
+      "B25 Birmingham City University",
+      "Birmingham City University"
+    ],
+    [
+      "E56 The University of Edinburgh",
+      "The University of Edinburgh"
+    ],
+    [
+      "L28 Leeds Arts University",
+      "Leeds Arts University"
+    ],
+    [
+      "S64 St Mary's University, Twickenham",
+      "St Mary's University, Twickenham"
+    ],
+    [
+      "R54 Royal Agricultural University",
+      "Royal Agricultural University"
+    ],
+    [
+      "G56 Goldsmiths, University of London",
+      "Goldsmiths College"
+    ],
+    [
+      "N84 University of Nottingham",
+      "University of Nottingham"
+    ],
+    [
+      "B56 University of Bradford",
+      "The University of Bradford"
+    ],
+    [
+      "K60 King's College London, University of London",
+      "King's College London"
+    ],
+    [
+      "R48 University of Roehampton",
+      "Roehampton University"
+    ],
+    [
+      "S18 University of Sheffield",
+      "The University of Sheffield"
+    ],
+    [
+      "S78 University of Strathclyde",
+      "The University of Strathclyde"
+    ],
+    [
+      "S96 University of Wales Trinity Saint David (UWTSD Swansea)",
+      "University of Wales Trinity Saint David"
+    ],
+    [
+      "I25 Institute of Contemporary Music Performance",
+      "Institute of Contemporary Music Performance"
+    ],
+    [
+      "R36 Robert Gordon University",
+      "Robert Gordon University"
+    ],
+    [
+      "B80 Bristol, UWE",
+      "University of the West of England, Bristol"
+    ],
+    [
+      "S01 SRUC Scotland's Rural College",
+      "SRUC"
+    ],
+    [
+      "W76 University of Winchester",
+      "The University of Winchester"
+    ],
+    [
+      "L52 LMA",
+      "LMA"
+    ],
+    [
+      "G43 Glasgow School of Art",
+      "Glasgow School of Art"
+    ],
+    [
+      "B22 University of Bedfordshire",
+      "University of Bedfordshire"
+    ],
+    [
+      "U20 Ulster University",
+      "Ulster University"
+    ],
+    [
+      "U40 University of the West of Scotland",
+      "The University of the West of Scotland"
+    ],
+    [
+      "S36 University of St Andrews",
+      "The University of St. Andrews"
+    ],
+    [
+      "B54 BPP University",
+      "BPP University"
+    ],
+    [
+      "D26 De Montfort University",
+      "De Montfort University"
+    ],
+    [
+      "L72 London School of Economics and Political Science, University of London",
+      "London School of Economics and Political Science"
+    ],
+    [
+      "L79 Loughborough University",
+      "Loughborough University"
+    ],
+    [
+      "B06 Bangor University",
+      "Bangor University"
+    ],
+    [
+      "C55 University of Chester",
+      "University of Chester"
+    ],
+    [
+      "R55 Royal Academy of Dance",
+      "Royal Academy of Dance"
+    ],
+    [
+      "E76 University of the Built Environment",
+      "University of the Built Environment"
+    ],
+    [
+      "L17 The University of Law",
+      "The University of Law"
+    ],
+    [
+      "R68 Royal Conservatoire of Scotland",
+      "Royal Conservatoire of Scotland"
+    ],
+    [
+      "P60 University of Plymouth",
+      "University of Plymouth"
+    ],
+    [
+      "B24 Birkbeck, University of London",
+      "Birkbeck College"
+    ],
+    [
+      "M80 Middlesex University",
+      "Middlesex University"
+    ],
+    [
+      "E84 University of Exeter",
+      "The University of Exeter"
+    ],
+    [
+      "N52 Norland",
+      "Norland College"
+    ],
+    [
+      "B20 Bath Spa University",
+      "Bath Spa University"
+    ],
+    [
+      "M40 Manchester Metropolitan University",
+      "The Manchester Metropolitan University"
+    ],
+    [
+      "S72 University of Staffordshire",
+      "University of Staffordshire"
+    ],
+    [
+      "C06 Cambridge School of Visual and Performing Arts",
+      "Cambridge Arts and Sciences Limited"
+    ],
+    [
+      "P65 Arts University Plymouth",
+      "Arts University Plymouth"
+    ],
+    [
+      "F70 Fashion Retail Academy",
+      "Fashion Retail Academy"
+    ],
+    [
+      "T20 Teesside University",
+      "Teesside University"
+    ],
+    [
+      "L03 LAMDA (London Academy of Music & Dramatic Art)",
+      "LAMDA Limited"
+    ],
+    [
+      "S82 University of Suffolk",
+      "University of Suffolk"
+    ],
+    [
+      "L51 Liverpool John Moores University",
+      "Liverpool John Moores University"
+    ],
+    [
+      "M73 MetFilm",
+      "Met Film School Limited"
+    ],
+    [
+      "S79 Stranmillis University College",
+      "Stranmillis University College"
+    ],
+    [
+      "C52 Collective Acting Studio",
+      "Collective Acting Studio"
+    ],
+    [
+      "M01 International Business College Manchester",
+      "International Business College Manchester Limited"
+    ],
+    [
+      "O33 University of Oxford",
+      "The University of Oxford"
+    ],
+    [
+      "C72 Cliff College",
+      "Cliff College"
+    ],
+    [
+      "L39 University of Lincoln",
+      "The University of Lincoln"
+    ],
+    [
+      "L62 London College",
+      "The London College"
+    ],
+    [
+      "D86 Durham University",
+      "University of Durham"
+    ],
+    [
+      "C15 Cardiff University",
+      "Cardiff University"
+    ],
+    [
+      "C80 Courtauld Institute of Art, University of London",
+      "Courtauld Institute of Art"
+    ],
+    [
+      "T24 The Engineering & Design Institute London",
+      "The Engineering and Design Institute London"
+    ],
+    [
+      "P80 University of Portsmouth",
+      "The University of Portsmouth"
+    ],
+    [
+      "L27 Leeds Beckett University",
+      "Leeds Beckett University"
+    ],
+    [
+      "N38 University of Northampton",
+      "The University of Northampton"
+    ],
+    [
+      "C58 University of Chichester",
+      "The University of Chichester"
+    ],
+    [
+      "C05 University of Cambridge",
+      "The University of Cambridge"
+    ],
+    [
+      "R84 Royal Veterinary College, University of London",
+      "The Royal Veterinary College"
+    ],
+    [
+      "L75 London South Bank University",
+      "London South Bank University"
+    ],
+    [
+      "Q75 Queen's University Belfast",
+      "Queen's University Belfast"
+    ],
+    [
+      "C93 University for the Creative Arts",
+      "University for the Creative Arts"
+    ],
+    [
+      "I36 International College of Musical Theatre (ICMT)",
+      "International College of Musical Theatre"
+    ],
+    [
+      "R72 Royal Holloway, University of London",
+      "Royal Holloway and Bedford New College"
+    ],
+    [
+      "W20 University of Warwick",
+      "The University of Warwick"
+    ],
+    [
+      "M20 University of Manchester",
+      "The University of Manchester"
+    ],
+    [
+      "S85 University of Surrey",
+      "The University of Surrey"
+    ],
+    [
+      "N91 Nottingham Trent University",
+      "The Nottingham Trent University"
+    ],
+    [
+      "F98 Futureworks",
+      "Futureworks"
+    ],
+    [
+      "B84 Brunel University of London",
+      "Brunel University London"
+    ],
+    [
+      "E28 University of East London",
+      "The University of East London"
+    ],
+    [
+      "A60 Anglia Ruskin University",
+      "Anglia Ruskin University"
+    ],
+    [
+      "H49 University of the Highlands and Islands (UHI)",
+      "University of the Highlands and Islands"
+    ],
+    [
+      "S05 SAE Institute",
+      "SAE Education Limited"
+    ],
+    [
+      "S30 Southampton, Solent University",
+      "Southampton Solent University"
+    ],
+    [
+      "B32 University of Birmingham",
+      "The University of Birmingham"
+    ],
+    [
+      "K84 Kingston University",
+      "Kingston University"
+    ],
+    [
+      "Y75 York St John University",
+      "York St John University"
+    ],
+    [
+      "B90 University of Buckingham",
+      "The University of Buckingham"
+    ],
+    [
+      "S27 University of Southampton",
+      "The University of Southampton"
+    ],
+    [
+      "C60 City St George's, University of London",
+      "City St George's, University of London"
+    ],
+    [
+      "B35 University College Birmingham",
+      "University College Birmingham"
+    ],
+    [
+      "I50 Imperial College London",
+      "Imperial College of Science, Technology and Medicine"
+    ],
+    [
+      "P56 University Centre Peterborough",
+      "University Centre Peterborough"
+    ],
+    [
+      "A66 Arts University Bournemouth",
+      "The Arts University Bournemouth"
+    ],
+    [
+      "A11 Amity University [IN] London",
+      "Amity University [IN] London"
+    ],
+    [
+      "C30 University of Lancashire",
+      "University of Lancashire"
+    ],
+    [
+      "B72 University of Brighton",
+      "The University of Brighton"
+    ],
+    [
+      "L64 London School of Theology",
+      "London School of Theology"
+    ],
+    [
+      "H12 Harper Adams University",
+      "Harper Adams University"
+    ],
+    [
+      "I35 Istituto Marangoni London",
+      "Istituto Marangoni Limited"
+    ],
+    [
+      "L48 Liverpool Institute for Performing Arts",
+      "The Liverpool Institute for Performing Arts"
+    ],
+    [
+      "B44 University of Greater Manchester",
+      "University of Greater Manchester"
+    ],
+    [
+      "L58 London Interdisciplinary School (LIS)",
+      "The London Interdisciplinary School Ltd"
+    ],
+    [
+      "B50 Bournemouth University",
+      "Bournemouth University"
+    ],
+    [
+      "B73 British Academy of Jewellery",
+      "British Academy of Jewellery Limited"
+    ],
+    [
+      "R25 Arden University",
+      "Arden University"
+    ],
+    [
+      "H72 University of Hull",
+      "The University of Hull"
+    ],
+    [
+      "J01 SP Jain London School of Management",
+      "S P Jain London School of Management Limited"
+    ],
+    [
+      "C10 Canterbury Christ Church University",
+      "Canterbury Christ Church University"
+    ],
+    [
+      "L34 University of Leicester",
+      "The University of Leicester"
+    ],
+    [
+      "T15 BIMM London",
+      "BIMM University"
+    ],
+    [
+      "R12 University of Reading",
+      "The University of Reading"
+    ],
+    [
+      "Y50 University of York",
+      "The University of York"
+    ],
+    [
+      "G70 University of Greenwich",
+      "The University of Greenwich"
+    ],
+    [
+      "Q50 Queen Mary University of London",
+      "Queen Mary University of London"
+    ],
+    [
+      "E41 Edge Hotel School",
+      "Edge Hill University"
+    ],
+    [
+      "L41 University of Liverpool",
+      "The University of Liverpool"
+    ],
+    [
+      "H22 Hartpury University",
+      "Hartpury University"
+    ]
+  ],
+  "saved_at": "2026-07-11T18:52:29"
+}
