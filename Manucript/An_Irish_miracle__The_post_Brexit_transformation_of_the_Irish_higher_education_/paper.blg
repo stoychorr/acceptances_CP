@@ -1,0 +1,15 @@
+[0] Config.pm:311> INFO - This is Biber 2.16
+[0] Config.pm:314> INFO - Logfile is 'paper.blg'
+[54] biber-darwin:340> INFO - === Sat Aug  8, 2026, 19:21:35
+[67] Biber.pm:415> INFO - Reading 'paper.bcf'
+[148] Biber.pm:952> INFO - Found 33 citekeys in bib section 0
+[161] Biber.pm:4340> INFO - Processing section 0
+[168] Biber.pm:4531> INFO - Looking for bibtex format file 'references.bib' for section 0
+[170] bibtex.pm:1689> INFO - LaTeX decoding ...
+[192] bibtex.pm:1494> INFO - Found BibTeX data source 'references.bib'
+[336] UCollate.pm:68> INFO - Overriding locale 'en-GB' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[336] UCollate.pm:68> INFO - Overriding locale 'en-GB' defaults 'variable = shifted' with 'variable = non-ignorable'
+[336] Biber.pm:4168> INFO - Sorting list 'nyt/global//global/global' of type 'entry' with template 'nyt' and locale 'en-GB'
+[336] Biber.pm:4174> INFO - No sort tailoring available for locale 'en-GB'
+[369] bbl.pm:654> INFO - Writing 'paper.bbl' with encoding 'UTF-8'
+[383] bbl.pm:757> INFO - Output to paper.bbl
