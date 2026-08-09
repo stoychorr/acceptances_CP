@@ -364,27 +364,54 @@ The field split applies the same causal design as a mechanism test that holds th
 \section{Event studies}
 % =====================================================================
 
-Figure~\ref{fig:taught-pretrends} provides the principal identifying check. The left panel shows the observed European Union mean and the weighted Non-EU path for the preferred specification. Their levels differ because synthetic difference-in-differences includes an intercept, but their changes are close in the three pre-treatment years. The right panel removes that level difference and plots the treated-minus-synthetic gap. The gap is near zero before treatment and opens sharply in 2021/22.
+Figure~\ref{fig:twfe-events} reports the four two-way fixed-effects event studies that mirror the main synthetic difference-in-differences specifications. The reference year is 2020/21, the final pre-treatment year. Because the panel begins in 2018/19, there are two estimable pre-treatment coefficients. None is individually significant at five percent. In the preferred taught specification, which excludes India and China, the two leads are $-3.50$ (standard error 2.01) and $-2.73$ (standard error 1.79), and the post-treatment coefficients are positive in every year. The full-pool taught estimates are much less stable, which anticipates the donor-pool sensitivity in the average estimates.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{taught_pretrends.pdf}
-\caption{Observed and synthetic taught master's paths, preferred donor pool.}
-\label{fig:taught-pretrends}
+\includegraphics[width=\textwidth]{twfe_event_studies.png}
+\caption{Two-way fixed-effects event studies for the four main specifications.}
+\label{fig:twfe-events}
 \end{figure}
-\noindent{\small\textit{Note.} The preferred donor pool excludes India and China. The right panel centres the gap on 2018/19. Error bars are 95 percent leave-one-treated-unit-out jackknife intervals. The dashed line marks the 2021/22 onset.}
+\noindent{\small\textit{Note.} Coefficients are European Union-by-year interactions with 2020/21 omitted. Error bars use standard errors clustered by domicile country. The horizontal line marks zero.}
 
 \medskip
-Table~\ref{tab:taught-event} reports every period-specific coefficient. None of the three pre-treatment coefficients is individually significant. Their joint two-way fixed-effects test has p equal to 0.116. A fake onset placed in 2020/21 produces an effect of 3.04 with p equal to 0.067. The placebo is close to zero in magnitude compared with the post-treatment average and is not significant at five percent, although the short three-year pre-period warrants caution. Each post-treatment coefficient is positive, and the effect does not depend on a single post year.
+Figures~\ref{fig:sdid-taught-paths} and~\ref{fig:sdid-research-paths} show the package-native \texttt{synthdid} path diagnostics for every main specification. The treated and synthetic paths are close before treatment in the preferred taught specification. After 2021/22 the treated path rises well above the synthetic path. Including India and China makes the synthetic taught path rise much faster and compresses the estimated gap, which is why that donor pool is not preferred.
 
-\begin{table}[H]
+\begin{figure}[H]
 \centering
-\caption{Preferred taught master's event study.}
-\label{tab:taught-event}
-\small
-\input{analysis/results/taught_preferred_event_table.tex}
-\end{table}
-\noindent{\small\textit{Note.} Coefficients are the treated-minus-synthetic gap centred on 2018/19. Standard errors use the leave-one-treated-unit-out jackknife. Appendix~\ref{app:pretrends} reports the corresponding diagnostics for every main and robustness specification.}
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{sdid_taught_full.png}\\[-0.4em]
+{\small (a) Full donor pool}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{sdid_taught_ex_india_china.png}\\[-0.4em]
+{\small (b) India and China excluded}
+\end{minipage}
+\caption{Package-native synthetic difference-in-differences paths for taught master's enrolment.}
+\label{fig:sdid-taught-paths}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{sdid_research_full.png}\\[-0.4em]
+{\small (a) Full donor pool}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{sdid_research_ex_india_china.png}\\[-0.4em]
+{\small (b) India and China excluded}
+\end{minipage}
+\caption{Package-native synthetic difference-in-differences paths for research master's enrolment.}
+\label{fig:sdid-research-paths}
+\end{figure}
+\noindent{\small\textit{Note.} The dashed vertical line marks the 2021/22 treatment onset. The black arrow in the package output marks the estimated treated-minus-synthetic post-treatment contrast.}
+
+\medskip
+The research plots move in the opposite direction after treatment. Synthetic research enrolment rises while treated European Union research enrolment falls, yielding a negative gap. That divergence is consistent with a binding supervision margin or substitution away from research places when the taught segment expands. It is not, by itself, proof of rationing. Enrolment is an equilibrium quantity that combines applications, offers, acceptances, and available capacity. The stronger mechanism evidence is therefore the contrast across programme technologies under the same external shock, with a positive taught response and no comparable research response. Appendix~\ref{app:pretrends} reports the additional pre-treatment and placebo diagnostics.
 
 % =====================================================================
 \section{Results}
@@ -449,37 +476,33 @@ A broader accounting estimate can be constructed by growing internationally mobi
 
 \subsection{Causal results}
 
-Table~\ref{tab:taught-sdid} reports the taught master's estimates across four specifications. The coefficient is the average treatment effect on the treated, expressed as extra enrolments per European Union country per post-treatment year. The full donor-pool estimate is positive but not statistically significant. This is informative rather than fatal. India and China carry very large post-pandemic and global mobility shocks, so they are questionable controls for the European Union Brexit channel. Once India and China are removed, the estimate sharpens to about 19 additional students per European Union country per post-treatment year and becomes statistically significant. The robust-noise version gives a similar estimate.
+Table~\ref{tab:taught-sdid} reports the updated taught master's estimates. The coefficient is the average treatment effect on the treated, expressed as extra enrolments per European Union country per post-treatment year. The full donor-pool estimate is 10.02 and is not statistically significant. India and China carry large post-pandemic and global mobility shocks, so they are questionable controls for the European Union Brexit channel. Once they are removed, the estimate rises to 19.10 additional students per European Union country per post-treatment year and is statistically significant at one percent.
 
 \begin{table}[H]
 \centering
 \caption{Effect of Brexit on European Union postgraduate taught enrolment in Ireland.}
 \label{tab:taught-sdid}
 \small
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}lcc@{}}
 \toprule
- & \textbf{(1)} & \textbf{(2)} & \textbf{(3)} & \textbf{(4)} \\
+ & \textbf{Full pool} & \textbf{Excluding India and China} \\
 \midrule
-Treated $\times$ Post ($\beta$) & 12.93 & 15.95* & 19.04** & 18.06** \\
- & (8.96) & (9.34) & (7.36) & (7.51) \\
-z statistic & 1.44 & 1.71 & 2.59 & 2.40 \\
-p value & 0.149 & 0.088 & 0.010 & 0.016 \\
-Unit fixed effects & Yes & Yes & Yes & Yes \\
-Time fixed effects & Yes & Yes & Yes & Yes \\
-Unit weights & Yes & Yes & Yes & Yes \\
-Time weights & Yes & Yes & Yes & Yes \\
-Treated units, EU & 26 & 26 & 26 & 26 \\
-Control units, Non-EU & 117 & 117 & 115 & 115 \\
-Observations & 1,001 & 1,001 & 987 & 987 \\
-Donor pool & Full & Full & ex IN, CN & ex IN, CN \\
-Noise scale & Standard & Robust & Standard & Robust \\
+Treated $\times$ Post ($\beta$) & 10.019 & 19.099** \\
+ & (7.942) & (6.923) \\
+z statistic & 1.262 & 2.759 \\
+p value & 0.207 & 0.006 \\
+Unit and time fixed effects & Yes & Yes \\
+Unit and time weights & Yes & Yes \\
+Treated units, EU & 26 & 26 \\
+Control units, Non-EU & 117 & 115 \\
+Observations & 1,001 & 987 \\
 \bottomrule
 \end{tabular}
 \end{table}
-\noindent{\small\textit{Note.} Dependent variable is enrolments per country and year. The coefficient is the average treatment effect on the treated from the synthetic difference-in-differences estimator, equal to the coefficient on the treated-by-post indicator in the weighted two-way fixed-effects regression. Package bootstrap standard errors are in parentheses. Two stars indicate p below 0.05 and one star indicates p below 0.10. Columns 3 and 4 drop India and China from the donor pool. The pre-period spans 2018/19 to 2020/21 and treatment begins in 2021/22.}
+\noindent{\small\textit{Note.} Dependent variable is enrolments per country and year. Package bootstrap standard errors are in parentheses. Two stars indicate p below 0.01. The pre-period spans 2018/19 to 2020/21 and treatment begins in 2021/22.}
 
 \medskip
-Table~\ref{tab:research-sdid} reports the research master's estimates. These results are small, negative, and statistically insignificant. They should not be interpreted as evidence that Brexit reduced research master's enrolment. The panel is thin and many country cells are very small. Their value is comparative. The research segment does not show the same expansion as taught master's programmes, which strengthens the interpretation that the post-Brexit financial effect moved through scalable taught provision.
+Table~\ref{tab:research-sdid} reports the research master's estimates. They are negative in both donor pools and do not reject zero at five percent. The specification excluding India and China is marginal at ten percent, with p equal to 0.065. These estimates should not be read as proof that Brexit reduced latent demand for research study. The panel is thin and enrolment cannot reveal applications that were rationed out. Their comparative value is that research provision does not show the expansion observed in taught master's programmes.
 
 \begin{table}[H]
 \centering
@@ -490,20 +513,50 @@ Table~\ref{tab:research-sdid} reports the research master's estimates. These res
 \toprule
  & \textbf{(5)} & \textbf{(6)} \\
 \midrule
-Treated $\times$ Post ($\beta$) & $-1.84$ & $-1.95$ \\
- & (1.18) & (1.20) \\
-z statistic & $-1.56$ & $-1.63$ \\
-p value & 0.120 & 0.105 \\
+Treated $\times$ Post ($\beta$) & $-1.839$ & $-1.938$* \\
+ & (1.133) & (1.052) \\
+z statistic & $-1.623$ & $-1.842$ \\
+p value & 0.105 & 0.065 \\
 Unit and time fixed effects & Yes & Yes \\
 Unit and time weights & Yes & Yes \\
 Treated units, EU & 11 & 11 \\
-Control units, Non-EU & 28 & 28 \\
-Observations & 273 & 273 \\
-Noise scale & Standard & Robust \\
+Control units, Non-EU & 28 & 26 \\
+Observations & 273 & 259 \\
 \bottomrule
 \end{tabular}
 \end{table}
-\noindent{\small\textit{Note.} Specification as in Table~\ref{tab:taught-sdid}. Estimates are not significant and the panel is thin, so they are reported for comparison rather than as a substantive negative effect.}
+\noindent{\small\textit{Note.} Specification as in Table~\ref{tab:taught-sdid}. One star indicates p below 0.10. The estimates are reported for comparison and not as evidence that latent research demand fell.}
+
+\medskip
+Table~\ref{tab:twfe-mirrors} reports unweighted two-way fixed-effects regressions on the same four samples. The preferred taught coefficient is 17.36, close to the synthetic difference-in-differences estimate of 19.10, and remains statistically significant with country-clustered standard errors. The full-pool taught coefficient changes sign and is extremely imprecise. This contrast shows why the India and China restriction matters. The two research coefficients remain negative and imprecise.
+
+\begin{table}[H]
+\centering
+\caption{Two-way fixed-effects robustness regressions.}
+\label{tab:twfe-mirrors}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \textbf{Taught full} & \textbf{Taught ex IN, CN} & \textbf{Research full} & \textbf{Research ex IN, CN} \\
+\midrule
+EU $\times$ Post & $-7.601$ & 17.360* & $-3.910$ & $-1.423$ \\
+Clustered standard error & (22.850) & (7.203) & (2.750) & (0.949) \\
+t statistic & $-0.333$ & 2.410 & $-1.422$ & $-1.499$ \\
+p value & 0.740 & 0.017 & 0.163 & 0.143 \\
+Unit fixed effects & Yes & Yes & Yes & Yes \\
+Year fixed effects & Yes & Yes & Yes & Yes \\
+Observations & 1,001 & 987 & 273 & 259 \\
+$R^2$ & 0.810 & 0.968 & 0.810 & 0.675 \\
+Adjusted $R^2$ & 0.777 & 0.962 & 0.772 & 0.610 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\noindent{\small\textit{Note.} Each regression includes domicile-country and academic-year fixed effects. Standard errors are clustered by domicile country. The p values use a clustered t reference distribution. One star indicates p below 0.05.}
+
+\medskip
+Taken together with Figures~\ref{fig:sdid-taught-paths} and~\ref{fig:sdid-research-paths}, the estimates are consistent with differential rationing across programme technologies. Taught provision converts the shock into observed enrolment, while research provision does not. The opposite post-treatment movement in the research treated and synthetic paths is suggestive of a capacity-constrained margin, but it cannot distinguish capacity rationing from changes in applications, offers, acceptance, or donor-specific shocks. The claim is therefore comparative and mechanism-based, not a direct measurement of excess research demand.
 
 \subsection{The field split, broad social sciences versus hard sciences}
 
@@ -560,7 +613,7 @@ Figure~\ref{fig:optimal-enrol} places the marginal value of an enrolled student 
 
 Figure~\ref{fig:deadweight} turns to the cost the provider does not pay. A university keeps its private marginal cost low by scaling cohorts faster than it scales physical capacity such as housing, so the social marginal cost, which adds the congestion pushed onto the local rental market, lies above the private one. The provider optimises against the private line and lands at the private optimum, while the socially efficient point sits to the left where the social line meets the value line. The shaded triangle between the two is the deadweight loss, the housing cost borne by students who compete for scarce accommodation. The scalability that makes broad social sciences the natural conduit for displaced demand is also what lets this accommodation constraint be externalised, so the revenue gain in the results and the housing burden are two faces of the same expansion. The paper estimates the first and does not estimate the second, so the triangle is drawn as a mechanism and not as a measured euro figure.
 
-Since the preferred taught master's estimate is 19.04 extra students per European Union country per post-treatment year. With 26 treated European Union countries, this equals about 495 additional student-years per year. Across four post-transition years, the estimate implies about 1,980 additional European Union student-years. Priced at the 7,500 euro European Union taught master's fee, the cumulative European Union tuition revenue attributable to the causal Brexit channel is about 14.85 million euro. The baseline full-pool coefficient of 12.93 implies about 10.1 million euro on the same arithmetic. Each additional point in the per-country coefficient is worth 26 times 7,500 euro, or 195,000 euro per year, and 780,000 euro over the four post-treatment years.
+The preferred taught master's estimate is 19.10 extra students per European Union country per post-treatment year. With 26 treated European Union countries, this equals about 497 additional student-years per year. Across four post-transition years, the estimate implies about 1,986 additional European Union student-years. Priced at the 7,500 euro European Union taught master's fee, the cumulative European Union tuition revenue attributable to the causal Brexit channel is about 14.90 million euro. The full-pool coefficient of 10.02 implies about 7.82 million euro on the same arithmetic. Each additional point in the per-country coefficient is worth 26 times 7,500 euro, or 195,000 euro per year, and 780,000 euro over the four post-treatment years.
 
 The congestion externality in Figure~\ref{fig:deadweight} can be given rough magnitudes from the same counterfactual used for revenue. Applying the 3.0 percent trend to every internationally mobile group across undergraduate, taught master's and research master's provision, and taking above-trend excess from 2021/22, the system carried about 9,976 additional internationally mobile students in 2024/25 and about 21,634 cumulative student-years across the four post-transition years \parencite{hea2025}. Taught master's programmes account for 72 percent of the 2024/25 excess, undergraduate for 26 percent and research master's for 1 percent, which is the same scalability ordering that appears in the enrolment and revenue results. At the central attribution share of one half, the Brexit-attributable part is about 4,988 additional students in 2024/25 and 10,817 cumulative student-years.
 
@@ -585,13 +638,13 @@ Brexit-attributable, central & about 25 million & about 55 million \\
 \medskip
 This demand lands on a market with fixed short-run supply. Analysis by the estate agent Sherry FitzGerald put the shortfall at no fewer than 38,900 purpose-built student beds in Dublin, Cork, Limerick and Galway at the end of 2025, only about 650 new beds were delivered that year, and the national strategy targets roughly 42,000 additional beds by 2035 \parencite{rte2026,dfheris2026}. With supply this inelastic, the added demand clears through higher rents and displacement into longer commutes and insecure arrangements, which is the congestion the model pushes onto students. The 2024/25 inflow equals about 26 percent of the national bed deficit and the Brexit-attributable part about 13 percent, so the shock is a material contributor to the shortage and not the whole of it.
 
-The comparison with the revenue result is the substantive point. The institution captures the tuition, the roughly 131.5-million-euro accounting envelope or the 14.85 million euro European Union causal figure, while accommodation pressure of a similar order of magnitude is externalised onto the rental market. Two boundaries apply. The housing figures price the rent the additional students themselves pay, so they measure the scale of demand the inflow injects and not the price increase imposed on incumbent renters, which is the externality proper and would need a rental demand elasticity to estimate. The split by attribution share carries the same assumption dependence as the revenue envelope, so the result is a band and not a point.
+The comparison with the revenue result is the substantive point. The institution captures the tuition, the roughly 131.5-million-euro accounting envelope or the 14.90 million euro European Union causal figure, while accommodation pressure of a similar order of magnitude is externalised onto the rental market. Two boundaries apply. The housing figures price the rent the additional students themselves pay, so they measure the scale of demand the inflow injects and not the price increase imposed on incumbent renters, which is the externality proper and would need a rental demand elasticity to estimate. The split by attribution share carries the same assumption dependence as the revenue envelope, so the result is a band and not a point.
 
 % =====================================================================
 \section{Reconciling the accounting and causal estimates}
 % =====================================================================
 
-The two headline figures are not competing answers. They describe different layers of the same story. The accounting reconstruction asks how much extra tuition revenue the observed postgraduate expansion generated, and then uses an attribution rule to define a broad Brexit envelope. That is why it can reach 131.5 million euro under the central attribution assumption and why it leans heavily on Non-EU growth. The causal design asks a narrower question. It estimates the European Union channel by comparing European Union countries to a synthetic Non-EU counterfactual. That is why it gives a cleaner but smaller figure of about 14.85 million euro.
+The two headline figures are not competing answers. They describe different layers of the same story. The accounting reconstruction asks how much extra tuition revenue the observed postgraduate expansion generated, and then uses an attribution rule to define a broad Brexit envelope. That is why it can reach 131.5 million euro under the central attribution assumption and why it leans heavily on Non-EU growth. The causal design asks a narrower question. It estimates the European Union channel by comparing European Union countries to a synthetic Non-EU counterfactual. That is why it gives a cleaner but smaller figure of about 14.90 million euro.
 
 The gap between the two estimates is substantively important. If the India-led Non-EU expansion is entirely a global demand shock unrelated to Brexit, then the causal European Union estimate is the clean number and the broader accounting figure is optimistic. If part of the Non-EU surge is also United Kingdom diversion caused by Brexit-related visa, fee, and mobility turbulence, then the control group is partly treated and the causal estimate is a lower bound. The paper therefore presents the European Union channel as the conservative causal estimate and the accounting envelope as the wider financial exposure.
 
@@ -668,7 +721,7 @@ The check leaves the within-master's mechanism intact because taught versus rese
 
 Brexit created a positive external demand shock for Irish higher education, but the system did not absorb it uniformly. The preferred synthetic difference-in-differences estimate implies about 19 additional taught master's enrolments per European Union origin and post-treatment year. Research master's provision does not show a corresponding rise. Within taught provision, the response is concentrated in broad social sciences, while hard sciences remain small and statistically indistinguishable from zero. The pre-treatment paths, fake-onset tests, and alternative donor pools support the taught and field results. The undergraduate exercise does not pass the same pretrend standard and is therefore reported only as qualified auxiliary evidence.
 
-The accounting and causal estimates answer different questions. Observed postgraduate growth generated about 436.5 million euro above the 2018/19 revenue baseline across the full window. A broad, assumption-dependent Brexit envelope places 131.5 million euro at the centre of a wide band. The narrower causal European Union channel implies about 14.85 million euro. These quantities should not be collapsed into one headline because the first includes the wider Non-EU expansion and the second identifies a specific change in European Union enrolment relative to a synthetic counterfactual.
+The accounting and causal estimates answer different questions. Observed postgraduate growth generated about 436.5 million euro above the 2018/19 revenue baseline across the full window. A broad, assumption-dependent Brexit envelope places 131.5 million euro at the centre of a wide band. The narrower causal European Union channel implies about 14.90 million euro. These quantities should not be collapsed into one headline because the first includes the wider Non-EU expansion and the second identifies a specific change in European Union enrolment relative to a synthetic counterfactual.
 
 The composition of the response is the main substantive result. Irish providers expanded most where additional students could be accommodated with comparatively little growth in scarce programme inputs. That private scalability does not remove social constraints. Official assessments describe Ireland as operating near capacity, with persistent housing shortages, skills bottlenecks, and substantial graduate mismatch \parencite{ncpc2024,oecd2025,housingcommission2024}. The paper does not estimate the welfare loss from those constraints. It shows that the tuition gain and the probability of congestion arise from the same allocation decision. A complete policy evaluation must therefore ask not only how many students were enrolled, but where capacity expanded and who bore the resulting costs.
 
@@ -711,7 +764,7 @@ The preferred donor pool removes India and China because their post-pandemic gro
 \small
 \resizebox{\textwidth}{!}{\input{analysis/results/alternative_control_groups_table.tex}}
 \end{table}
-\noindent{\small\textit{Note.} Estimates are a first-principles implementation of the synthetic difference-in-differences objective with leave-one-treated-unit-out jackknife inference. It reproduces the maintained package estimate closely. The small difference for the preferred estimate, 19.27 here compared with 19.04 in Table~\ref{tab:taught-sdid}, reflects the package's final weight-sparsification step.}
+\noindent{\small\textit{Note.} Estimates are a first-principles implementation of the synthetic difference-in-differences objective with leave-one-treated-unit-out jackknife inference. It reproduces the maintained package estimate closely. The small difference for the preferred estimate, 19.27 here compared with 19.10 in Table~\ref{tab:taught-sdid}, reflects the package's final weight-sparsification step.}
 
 \begin{figure}[H]
 \centering

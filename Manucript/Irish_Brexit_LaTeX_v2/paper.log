@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2021) (preloaded format=pdflatex 2021.12.25)  8 AUG 2026 23:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2021) (preloaded format=pdflatex 2021.12.25)  9 AUG 2026 01:59
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -574,72 +574,98 @@ Package pdftex.def Info: figures//tuition_offer.png  used on input line 278.
 (pdftex.def)             Requested size: 362.37569pt x 241.58495pt.
  [12] [13 <./figures//tuition_offer.png (PNG copy)>]
 [14] [15] [16]
-<figures//taught_pretrends.pdf, id=446, 751.22723pt x 287.8096pt>
-File: figures//taught_pretrends.pdf Graphic file (type pdf)
-<use figures//taught_pretrends.pdf>
-Package pdftex.def Info: figures//taught_pretrends.pdf  used on input line 371.
+<figures//twfe_event_studies.png, id=446, 1349.04pt x 963.6pt>
+File: figures//twfe_event_studies.png Graphic file (type png)
+<use figures//twfe_event_studies.png>
+Package pdftex.def Info: figures//twfe_event_studies.png  used on input line 37
+1.
+(pdftex.def)             Requested size: 452.9679pt x 323.54684pt.
+<figures//sdid_taught_full.png, id=450, 1349.04pt x 963.6pt>
+File: figures//sdid_taught_full.png Graphic file (type png)
+<use figures//sdid_taught_full.png>
+Package pdftex.def Info: figures//sdid_taught_full.png  used on input line 384.
 
-(pdftex.def)             Requested size: 452.9679pt x 173.53905pt.
- (./analysis/results/taught_preferred_event_table.tex) [17 <./figures//taught_p
-retrends.pdf>]
-<figures//gross_revenue.png, id=506, 1063.975pt x 582.175pt>
+(pdftex.def)             Requested size: 221.95676pt x 158.53133pt.
+<figures//sdid_taught_ex_india_china.png, id=451, 1349.04pt x 963.6pt>
+File: figures//sdid_taught_ex_india_china.png Graphic file (type png)
+<use figures//sdid_taught_ex_india_china.png>
+Package pdftex.def Info: figures//sdid_taught_ex_india_china.png  used on input
+ line 389.
+(pdftex.def)             Requested size: 221.95676pt x 158.53133pt.
+ [17 <./figures//twfe_event_studies.png>]
+<figures//sdid_research_full.png, id=461, 1349.04pt x 963.6pt>
+File: figures//sdid_research_full.png Graphic file (type png)
+<use figures//sdid_research_full.png>
+Package pdftex.def Info: figures//sdid_research_full.png  used on input line 40
+0.
+(pdftex.def)             Requested size: 221.95676pt x 158.53133pt.
+<figures//sdid_research_ex_india_china.png, id=462, 1349.04pt x 963.6pt>
+File: figures//sdid_research_ex_india_china.png Graphic file (type png)
+<use figures//sdid_research_ex_india_china.png>
+Package pdftex.def Info: figures//sdid_research_ex_india_china.png  used on inp
+ut line 405.
+(pdftex.def)             Requested size: 221.95676pt x 158.53133pt.
+ [18 <./figures//sdid_taught_full.png> <./figures//sdid_taught_ex_india_china.p
+ng> <./figures//sdid_research_full.png> <./figures//sdid_research_ex_india_chin
+a.png>]
+<figures//gross_revenue.png, id=474, 1063.975pt x 582.175pt>
 File: figures//gross_revenue.png Graphic file (type png)
 <use figures//gross_revenue.png>
-Package pdftex.def Info: figures//gross_revenue.png  used on input line 427.
+Package pdftex.def Info: figures//gross_revenue.png  used on input line 454.
 (pdftex.def)             Requested size: 385.02547pt x 210.6666pt.
- [18]
-<figures//counterfactual_revenue.png, id=512, 1059.96pt x 582.175pt>
+ [19 <./figures//gross_revenue.png (PNG copy)>]
+<figures//counterfactual_revenue.png, id=481, 1059.96pt x 582.175pt>
 File: figures//counterfactual_revenue.png Graphic file (type png)
 <use figures//counterfactual_revenue.png>
 Package pdftex.def Info: figures//counterfactual_revenue.png  used on input lin
-e 438.
+e 465.
 (pdftex.def)             Requested size: 385.02547pt x 211.47498pt.
-<figures//brexit_attributable.png, id=513, 883.3pt x 582.175pt>
+<figures//brexit_attributable.png, id=482, 883.3pt x 582.175pt>
 File: figures//brexit_attributable.png Graphic file (type png)
 <use figures//brexit_attributable.png>
 Package pdftex.def Info: figures//brexit_attributable.png  used on input line 4
-45.
+72.
 (pdftex.def)             Requested size: 317.07614pt x 208.97878pt.
- [19 <./figures//gross_revenue.png (PNG copy)> <./figures//counterfactual_reven
-ue.png (PNG copy)>] [20 <./figures//brexit_attributable.png (PNG copy)>] [21]
-<figures//optimal_enrolment.png, id=538, 899.36pt x 623.32875pt>
+ [20 <./figures//counterfactual_revenue.png (PNG copy)> <./figures//brexit_attr
+ibutable.png (PNG copy)>] [21] [22]
+<figures//optimal_enrolment.png, id=510, 899.36pt x 623.32875pt>
 File: figures//optimal_enrolment.png Graphic file (type png)
 <use figures//optimal_enrolment.png>
-Package pdftex.def Info: figures//optimal_enrolment.png  used on input line 547
+Package pdftex.def Info: figures//optimal_enrolment.png  used on input line 600
 .
 (pdftex.def)             Requested size: 362.37569pt x 251.15323pt.
- [22 <./figures//optimal_enrolment.png (PNG copy)>]
-<figures//deadweight_loss.png, id=545, 900.36375pt x 638.385pt>
+ [23 <./figures//optimal_enrolment.png (PNG copy)>]
+<figures//deadweight_loss.png, id=517, 900.36375pt x 638.385pt>
 File: figures//deadweight_loss.png Graphic file (type png)
 <use figures//deadweight_loss.png>
-Package pdftex.def Info: figures//deadweight_loss.png  used on input line 556.
+Package pdftex.def Info: figures//deadweight_loss.png  used on input line 609.
 (pdftex.def)             Requested size: 362.37569pt x 256.93724pt.
- [23 <./figures//deadweight_loss.png (PNG copy)>] [24] [25]
-<figures//ug_paths.png, id=585, 1059.96pt x 582.175pt>
+ [24 <./figures//deadweight_loss.png (PNG copy)>] [25] [26]
+<figures//ug_paths.png, id=558, 1059.96pt x 582.175pt>
 File: figures//ug_paths.png Graphic file (type png)
 <use figures//ug_paths.png>
-Package pdftex.def Info: figures//ug_paths.png  used on input line 656.
+Package pdftex.def Info: figures//ug_paths.png  used on input line 709.
 (pdftex.def)             Requested size: 385.02547pt x 211.47498pt.
- [26] [27 <./figures//ug_paths.png (PNG copy)>] (./analysis/results/pretrend_su
-mmary_table.tex)
-<figures//all_pretrend_event_paths.pdf, id=604, 796.84903pt x 475.4982pt>
+ [27] [28 <./figures//ug_paths.png (PNG copy)>]
+(./analysis/results/pretrend_summary_table.tex)
+<figures//all_pretrend_event_paths.pdf, id=576, 796.84903pt x 475.4982pt>
 File: figures//all_pretrend_event_paths.pdf Graphic file (type pdf)
 <use figures//all_pretrend_event_paths.pdf>
 Package pdftex.def Info: figures//all_pretrend_event_paths.pdf  used on input l
-ine 694.
+ine 747.
 (pdftex.def)             Requested size: 452.9679pt x 270.29672pt.
-
-[28] (./analysis/results/alternative_control_groups_table.tex) [29 <./figures//
-all_pretrend_event_paths.pdf>]
-<figures//alternative_control_groups.pdf, id=675, 556.38615pt x 317.1687pt>
+ [29]
+(./analysis/results/alternative_control_groups_table.tex) [30 <./figures//all_p
+retrend_event_paths.pdf>]
+<figures//alternative_control_groups.pdf, id=647, 556.38615pt x 317.1687pt>
 File: figures//alternative_control_groups.pdf Graphic file (type pdf)
 <use figures//alternative_control_groups.pdf>
 Package pdftex.def Info: figures//alternative_control_groups.pdf  used on input
- line 718.
+ line 771.
 (pdftex.def)             Requested size: 398.61395pt x 227.23364pt.
-
-(./analysis/results/leave_one_donor_out_table.tex) [30 <./figures//alternative_
-control_groups.pdf>] (./paper.bbl [31] [32]) [33] (./paper.aux)
+ (./analysis/results/leave_one_donor_out_table.tex)
+[31 <./figures//alternative_control_groups.pdf>] (./paper.bbl [32] [33])
+[34] (./paper.aux)
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
@@ -647,10 +673,10 @@ Package rerunfilecheck Info: File `paper.out' has not changed.
 (rerunfilecheck)             Checksum: 4D218F3744F562395452101621578A56;7088.
  ) 
 Here is how much of TeX's memory you used:
- 13525 strings out of 478994
- 201782 string characters out of 5858183
- 555069 words of memory out of 5000000
- 30609 multiletter control sequences out of 15000+600000
+ 13550 strings out of 478994
+ 202557 string characters out of 5858183
+ 555529 words of memory out of 5000000
+ 30630 multiletter control sequences out of 15000+600000
  427365 words of font info for 90 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  71i,9n,74p,1614b,558s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -663,30 +689,31 @@ sr/local/texlive/2021/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr
 ocal/texlive/2021/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/loc
 al/texlive/2021/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local
 /texlive/2021/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/te
-xlive/2021/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texli
-ve/2021/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texliv
-e/2021/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/
-2021/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/20
-21/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2021
-/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2021/t
-exmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></usr/local/texlive/2021/tex
-mf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2021/texmf
--dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2021/texmf-d
-ist/fonts/type1/public/cm-super/sfbx1728.pfb></usr/local/texlive/2021/texmf-dis
-t/fonts/type1/public/cm-super/sfrm0600.pfb></usr/local/texlive/2021/texmf-dist/
-fonts/type1/public/cm-super/sfrm0800.pfb></usr/local/texlive/2021/texmf-dist/fo
-nts/type1/public/cm-super/sfrm0900.pfb></usr/local/texlive/2021/texmf-dist/font
-s/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2021/texmf-dist/fonts/
-type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2021/texmf-dist/fonts/ty
-pe1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2021/texmf-dist/fonts/type
-1/public/cm-super/sfti1000.pfb></usr/local/texlive/2021/texmf-dist/fonts/type1/
-public/cm-super/sfti1095.pfb></usr/local/texlive/2021/texmf-dist/fonts/type1/pu
-blic/cm-super/sftt1095.pfb></usr/local/texlive/2021/texmf-dist/fonts/type1/publ
-ic/cm-super/sftt1200.pfb>
-Output written on paper.pdf (33 pages, 1367664 bytes).
+xlive/2021/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texli
+ve/2021/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/
+2021/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2
+021/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/202
+1/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2021/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2021/te
+xmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2021/texm
+f-dist/fonts/type1/public/cm-super/sfbx1095.pfb></usr/local/texlive/2021/texmf-
+dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2021/texmf-di
+st/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2021/texmf-dist
+/fonts/type1/public/cm-super/sfbx1728.pfb></usr/local/texlive/2021/texmf-dist/f
+onts/type1/public/cm-super/sfrm0600.pfb></usr/local/texlive/2021/texmf-dist/fon
+ts/type1/public/cm-super/sfrm0800.pfb></usr/local/texlive/2021/texmf-dist/fonts
+/type1/public/cm-super/sfrm0900.pfb></usr/local/texlive/2021/texmf-dist/fonts/t
+ype1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2021/texmf-dist/fonts/typ
+e1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2021/texmf-dist/fonts/type1
+/public/cm-super/sfrm1200.pfb></usr/local/texlive/2021/texmf-dist/fonts/type1/p
+ublic/cm-super/sfti1000.pfb></usr/local/texlive/2021/texmf-dist/fonts/type1/pub
+lic/cm-super/sfti1095.pfb></usr/local/texlive/2021/texmf-dist/fonts/type1/publi
+c/cm-super/sftt1095.pfb></usr/local/texlive/2021/texmf-dist/fonts/type1/public/
+cm-super/sftt1200.pfb>
+Output written on paper.pdf (34 pages, 1785702 bytes).
 PDF statistics:
- 936 PDF objects out of 1000 (max. 8388607)
- 716 compressed objects within 8 object streams
- 153 named destinations out of 1000 (max. 500000)
- 317 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 910 PDF objects out of 1000 (max. 8388607)
+ 724 compressed objects within 8 object streams
+ 156 named destinations out of 1000 (max. 500000)
+ 337 words of extra memory for PDF output out of 10000 (max. 10000000)
 
