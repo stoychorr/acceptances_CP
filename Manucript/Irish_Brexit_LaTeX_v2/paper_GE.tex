@@ -1,0 +1,723 @@
+\documentclass[11pt]{article}
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{textcomp}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage[british]{babel}
+\usepackage{csquotes}
+\usepackage[round,authoryear]{natbib}
+\newcommand{\parencite}[1]{\citep{#1}}
+\newcommand{\textcite}[1]{\citet{#1}}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+\onehalfspacing
+
+% ---------- Theorem environment ----------
+\newtheorem{proposition}{Proposition}
+
+\title{\textbf{An Irish miracle? The post-Brexit transformation of the Irish higher education.}}
+\author{Stoycho Rusinov\\ University of Mannheim, Germany\\ \texttt{srrusinov@yahoo.com}}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Brexit removed home-fee status and public loan access for European Union students in the United Kingdom, displacing a large pool of demand toward the nearest English-speaking European Union destination. This paper asks how the Irish higher education system absorbed that shock and shows that the expansion concentrated in the programmes and fields that were easiest to scale. A financial reconstruction prices the observed postgraduate expansion, a synthetic difference-in-differences design isolates the European Union channel, and a small equilibrium model of the receiving system, in which programmes compete for one scarce academic input and students for housing, supplies the mechanism. The taught master's margin, and within it the broad social sciences, carries the post-Brexit rise, while research provision and the hard sciences do not. The tuition gain that universities capture coexists with congestion costs, in housing and in the graduate labour market, that they do not fully bear.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+% =====================================================================
+
+Brexit removed home-fee status and public loan access for European Union students in the United Kingdom. Ireland, the nearest English-speaking destination inside the European Union, became a natural outlet for part of the displaced demand \parencite{clarke2026}. European Union applications to United Kingdom universities fell by about one half once the higher-fee regime took effect in 2021/22 \parencite{clifton-sprigg2025}.\footnote{Our reading is that this estimate may be conservative and that the decline exceeded 60 percent.} The shock therefore provides an unusually clear setting in which to study how a capacity-constrained higher education system converts new demand into enrolment.
+
+The paper makes three contributions. It first reconstructs the gross tuition revenue associated with postgraduate growth between 2018/19 and 2024/25. It then uses synthetic difference-in-differences to isolate the European Union Brexit channel. Finally, it compares taught with research master's programmes and broad social sciences with hard sciences. These within-system contrasts test whether enrolment expanded most where scarce inputs such as supervision, laboratories, and clinical capacity were least binding.
+
+The evidence supports that interpretation. The post-Brexit rise is concentrated in taught master's programmes and, within taught provision, in broad social sciences. Research master's provision and hard sciences do not show comparable effects. The same scalability that allows universities to capture tuition income can shift part of the cost to teaching capacity, student accommodation, and a graduate labour market in which mismatch is already substantial. The paper therefore distinguishes the institution's private financial return from the wider congestion costs that it does not fully bear.
+
+% =====================================================================
+\section{Literature review}
+% =====================================================================
+
+The paper is concerned with an external demand shock, Brexit, hitting a receiving higher education system whose capacity was already strained. The literature clarifies where such a shock can be converted into enrolment, which parts of the system can absorb it quickly, and where the costs of that conversion are likely to appear. The mechanism has four steps. First, programme technologies differ in scalability. Second, scalability determines whether a larger applicant pipeline becomes enrolment or is blocked by supervision, laboratories, assessment, administration, or accommodation. Third, taught master's programmes, and especially broad generalist fields inside them, are the most plausible scalable margin. Fourth, if universities expand cohorts faster than housing and labour-market capacity expand, the private tuition gain can coexist with congestion costs borne by students and local markets.
+
+\subsection{Scalability and capacity in higher education}
+
+Scalability is the ability to convert additional demand into enrolment without an equivalent increase in scarce inputs. Taught master's programmes can often reuse curricula, lectures, assessment routines, and administrative systems as cohorts grow. Research master's programmes require more student-specific supervision and usually last longer \parencite{gradireland_nd}. Scalability does not imply zero marginal cost. It means that the marginal congestion cost rises more slowly with cohort size.
+
+The same ordering applies within taught provision. Broad social sciences, business, arts, education, and services rely heavily on cohort teaching. Hard sciences, engineering, health, and natural sciences use more laboratories, equipment, clinical placements, safety systems, and specialist supervision. Irish cost evidence places classroom fields below laboratory and clinical fields in delivery cost \parencite{oecd2022}. Irish programme evidence is consistent with this distinction. Economics and creative arts channel meaningful shares of their graduates through taught postgraduate programmes \parencite{reillyharvey2022,reillyetal2022}, while research degrees are concentrated in natural sciences, mathematics, engineering, and health \parencite{reillyharvey2023}. The taught-research and field comparisons therefore test the same mechanism at two levels.
+
+\subsection{Industrial organization of higher education}
+
+The provider problem in this paper sits inside the industrial organization tradition that treats universities as firms choosing quantities, prices, and capacity in a market, and not as passive administrators of a public service. That tradition starts from the observation that higher education is an unusual industry. \textcite{rothschild1995} show that its defining feature is that the customers are also inputs, since the quality of what a student receives depends on the other students admitted, so a provider that expands a cohort changes its own production technology as it grows. \textcite{winston1999} develops the related point that higher education is an awkward industry in which posted prices cover only part of production cost, subsidies are large and uneven, and hierarchy is sustained by peer quality more than by ordinary competition. These features weaken in the international taught segment that this paper studies, because full fee-paying students from abroad are priced close to cost recovery and the peer subsidy logic is thinner, which is one reason the Brexit revenue channel appears there first. Irish policy analysis frames this reliance on international fee income as a growing but volatile source of revenue for the sector \parencite{clarke2026}.
+
+The firm in this market is also multiproduct. \textcite{cohn1989} estimate a multiple output cost function for universities and find economies of scale and scope across undergraduate teaching, graduate teaching, and research, with returns that differ by output and by sector. That finding is the empirical counterpart of the scalability parameter used below, since taught and research master's provision are two products that draw on the same scarce academic input at different rates, and when the scalable one can grow a cohort without a proportional claim on that input, the provider expands the product line where the capacity rent per student is lowest.
+
+The provider also chooses whom to admit and how hard to convert applicants. \textcite{epple2006} build an equilibrium model of the market for higher education in which admission, tuition, and financial aid are simultaneous choices that generate a hierarchy of institutions differing in quality. Their framework establishes that enrolment is an optimizing decision and not a mechanical response to demand, which is what the conversion intensity in the model formalizes. The model below keeps that premise but replaces student-level sorting with a programme-level allocation in which a shared capacity price ties the product lines together and a housing market sits outside the university, and it asks which product line and which fields a receiving system hit by an external demand shock chooses to scale.
+
+Irish higher education entered the post-Brexit period under sustained funding pressure. Core public funding per student had declined after the financial crisis, while successive reforms shifted more of the cost toward student contributions and encouraged institutions to develop alternative revenue streams \parencite{chapman2019}. The resulting importance of non-public income is substantial and often difficult to observe directly in institutional accounts \parencite{omaonaigh2025}. International tuition became one of the most valuable of these revenue sources, particularly as global student mobility was being reshaped by Brexit and wider changes in the international tertiary market \parencite{britishcouncil2022,oecd2009}. Ireland's growing exposure to international fee income therefore created both a financial opportunity and a source of volatility \parencite{marginson2026}. A displaced-demand shock entering the fee-paying taught segment consequently carried strong institutional incentives, even where domestic enrolment remained flat.
+
+\subsection{The Irish receiving system}
+
+The Irish policy literature explains the receiving environment into which the demand shock arrived. Ireland entered the post-Brexit period with a labour market that had almost no slack left to give. The National Competitiveness and Productivity Council \parencite{ncpc2024} described an economy at full employment with capacity constraints emerging on several fronts, and it concluded that inward migration would keep filling critical vacancies. The same report placed shortages in green, digital, and construction roles at the centre of the competitiveness problem, and noted that salary thresholds for employment permits had been left unchanged for almost a decade \parencite{ncpc2024}. The spring commentary by \textcite{mcquinn2024} reached a compatible view, judging that the economy was operating at or beyond sustainable capacity, with domestic demand held back by supply constraints and not by weak orders. The OECD survey of Ireland made the same point from outside, tracing a robust domestic economy and a strong labour market while flagging that capacity constraints and skills shortages were the binding limits on further growth \parencite{oecd2025}.
+
+Aggregate tightness hides a mismatch that runs along fields of study. Ireland has one of the highest shares of graduates in the adult population in the European Union, and about three in ten employed third-level graduates work in jobs that do not require their qualification, roughly 333,500 workers in 2019, up from about 243,000 in 2008, a rise shown in Figure~\ref{fig:overqual-count} \parencite{nugent2022}. Almost three quarters of the net rise in employment between 2008 and 2019 was taken by graduates working below their qualification \parencite{nugent2022}. The mismatch is very uneven across fields, as Figure~\ref{fig:overqual-field} shows. It is heaviest in broad generalist areas, around 32 percent in business, administration and law, 34 to 35 percent in arts and humanities and in social sciences and journalism, and above 50 percent in services. It is lightest in fields that lead to a specific licensed or technical role, close to 19 percent in education and near 22 to 24 percent in health and welfare, information and communications technology, and natural sciences \parencite{nugent2022}. \textcite{nugent2022} attributes the pattern to a general skills education regime that turns out broad graduates faster than the economy creates the specific roles that use them, and notes that Ireland carries one of the highest overqualification rates in the European Union.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{overqual_field.png}
+\caption{Overqualification rate by field of study, Ireland 2019, with fields coloured by the paper's field split.}
+\label{fig:overqual-field}
+\end{figure}
+\noindent{\small\textit{Note.} \textcite{nugent2022}, from CSO Labour Force Survey data.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{overqual_count.png}
+\caption{Overqualified third-level graduates in employment, Ireland, thousands.}
+\label{fig:overqual-count}
+\end{figure}
+\noindent{\small\textit{Note.} \textcite{nugent2022}, from CSO Labour Force Survey data.}
+
+This matters because the scalable taught master's margin is not the same thing as the shortage-solving margin. The shortages that keep the Irish labour market tight sit in health, engineering, information and communications technology, and construction \parencite{ncpc2024}. The more scalable taught segment is more likely to expand through business, arts, education, services, and the social sciences, which overlap strongly with the fields where overqualification is already high \parencite{nugent2022}. The expansion can therefore add fee-paying students and later graduates without necessarily relieving the vacancies that make the labour market tight. The labour-market channel is therefore not a simple absorption story. It is a field-mismatch story, where private enrolment growth can feed the crowded generalist end of the graduate pool.
+
+\subsection{Housing and student accommodation}
+
+Housing is the second receiving constraint, and it is the one that makes the scalability mechanism politically sharp. \textcite{housingcommission2024}, established by the government to advise on housing policy, estimated an underlying housing deficit of between 212,500 and 256,000 homes as of the 2022 Census, close to a tenth of the national stock, and it called for a radical strategic reset of housing policy. The Commission argued that policy had been overindexed toward avoiding oversupply while discounting the costs of undersupply, and that Ireland combined some of the highest public spending on housing in Europe with some of the poorest outcomes \parencite{housingcommission2024}. It cited Residential Tenancies Board figures showing that average rents on new Dublin tenancies had more than doubled between 2012 and 2022 \parencite{housingcommission2024}. \textcite{oecd2025} endorsed the diagnosis and framed the deficit as requiring emergency action instead of incremental adjustment. Connecting to the main research question, a university that scales a taught cohort faster than it scales accommodation is not acting in a vacuum. It adds demand to a rental market that official bodies already describe as deeply undersupplied, and it sends additional graduates into a labour market where the binding shortages sit partly outside the scalable generalist fields. This congestion externality is the possible connection between the provider's revenue opportunity and the housing and labour-market pressures already documented by Irish policy bodies and student unions.
+
+To that end, the current policy record treats student accommodation as a distinct and worsening problem. A Higher Education Authority study put demand for student bed spaces at 57,104 in 2014 and projected a rise to about 68,670 by 2024, against supply that lagged well behind \parencite{hea2015}. Later work placed the shortfall near 25,000 beds with three quarters of it in Dublin, which forced students into the private rental sector \parencite{reynolds2024}. The first National Student Accommodation Strategy set a target of 21,000 additional purpose-built beds by 2024 \parencite{des2017}, and its successor conceded a projected need for 42,000 beds that already carried a deficit of 15,000, and committed to meeting that demand without further recourse to the private rental sector \parencite{dfheris2026}. Much of what was built came as high-cost purpose-built accommodation financed as an international asset class, which lifted supply while also lifting rents, so that monthly student rents above a thousand euro became routine in Dublin \parencite{reynolds2024}.
+
+The political salience of the problem shows in a decade of student mobilisation that the unions organised and the state repeatedly had to answer. The Shanowen Shakedown campaign in 2018 met rent increases at purpose-built accommodation with street protests and overnight sleep-outs, and it drew support from Take Back Trinity and from the building occupations that the Take Back the City network ran across Dublin between 2015 and 2018 \parencite{reynolds2024}. In 2021 the Union of Students in Ireland and Trinity College Dublin Students' Union joined the Raise the Roof protests at the parliament under the banner of housing for students and not for profit. In October 2023 the Union of Students in Ireland \parencite{usi2023} led a national demonstration to the Dáil ahead of Budget 2024, demanding that the government direct roughly a twentieth of its projected sixty-five-billion-euro surplus toward student accommodation and calling for thirty thousand new beds. The recognized national and college unions were addressed by opposition representatives, and framed housing as a barrier to entry into higher education itself.
+
+% =====================================================================
+\section{Data, measurement, and fee assumptions}
+% =====================================================================
+
+The enrolment data come from the Higher Education Authority of Ireland and are tabulated by domicile group and academic year. Two programme types are used throughout the note, postgraduate taught master's and postgraduate research master's. The counts are headcounts of students active in each academic year, so the revenue figures are annual tuition income for that year and not lifetime income by intake cohort. HEA rounds cells to the nearest five and suppresses very small cells. For this reason, the revenue and causal calculations use published group totals where necessary, while country detail is retained for the origin-level causal design.
+
+Fees are sector-wide central estimates and are treated as transparent pricing assumptions rather than exact institution-specific charges. Taught master's places are priced at 7,500 euro for European Union students and 18,000 euro for Non-EU students. Research master's places are priced at 6,000 euro for European Union students and 10,000 euro for Non-EU students. Great Britain and Northern Ireland are priced at the European Union rate because Ireland retained favourable treatment for United Kingdom students under the Common Travel Area. This means the Brexit channel in this note works through diverted European Union and Non-EU flows into Ireland, not through a fee reclassification of United Kingdom students inside Ireland. These central levels are triangulated from published Irish university fee schedules and sector fee guidance, and they sit within the ranges those sources report for European Union and Non-EU postgraduate study \parencite{studyeu2026,ucc2025}.
+
+% =====================================================================
+\section{An equilibrium model of the scalable margin}
+\label{sec:model}
+% =====================================================================
+
+The model has three blocks. Students supply an applicant pool to each programme type, a multiproduct provider converts pools into cohorts, and two scarce resources are priced in equilibrium. The first is academic capacity, which every programme draws on and whose shadow price clears inside the university. The second is housing, which every student pays for and the university does not. The capacity price is what ties the programmes to one another, so that expansion on one margin is felt on the others, and the housing cost is what separates the provider's optimum from the social one. Both are needed to read the results, since the taught and research estimates move in opposite directions and the revenue the provider captures sits beside a congestion cost it does not pay.
+
+\subsection{Environment}
+
+Index programme types by $h$. In the application $h$ is taught or research provision and, within taught provision, broad social sciences or hard sciences. Each programme faces an applicant pool $A_h > 0$, the mass of students who would enrol at the posted fee if offered a place. Brexit shifts the pool. European Union students lost home-fee status and loan access in the United Kingdom, which lowers the value of their best alternative and moves part of their demand into the Irish pool, so for European Union origins $A_h = A^0_h + \Delta A_h D_t$, with $D_t$ equal to one from 2021/22 onward and $\Delta A_h > 0$. Non-EU pools are untreated.
+
+The provider posts a fee $p_h$, incurs a direct cost $c_h$ per student, and attaches a non-fee value $\nu_h$ to each enrolment, whether reputational, peer, or diversification value, so the net value of a converted applicant is $\alpha_h = p_h - c_h + \nu_h > 0$. Converting a cohort $E_h$ out of a pool $A_h$ is costly on two margins. The first is conversion. Reaching a larger share of the pool means making offers further down it, to students with lower reservation prices who need more discounting, more recruitment effort, and more institutional aid, which is the aid margin of \textcite{epple2006} in reduced form. The simplest convex representation is a conversion cost $\theta E_h^2/(2A_h)$, whose marginal value $\theta E_h/A_h$ rises with the conversion intensity $r_h = E_h/A_h$ and falls with pool depth. The second margin is capacity. Every programme draws on one scarce academic input, made up of supervision time, laboratory and clinical places, and specialist staff, and a student in programme $h$ absorbs $1/s_h$ units of it. The parameter $s_h > 0$ is scalability, the number of students one unit of scarce capacity can carry. Total load is $X = \sum_h E_h/s_h$ and the cost of carrying it is $\kappa X^2/2$ with $\kappa > 0$, so capacity becomes dearer to stretch the more it is already stretched, which is the sense in which students are inputs as well as customers \parencite{rothschild1995}. The provider chooses cohorts to solve
+\begin{equation}
+\max_{\{E_h\}} \; \sum_h \left[ \alpha_h E_h - \frac{\theta}{2A_h}\, E_h^2 \right] - \frac{\kappa}{2}\Big( \sum_h \frac{E_h}{s_h} \Big)^{2}.
+\label{eq:provider}
+\end{equation}
+
+Housing is the resource the provider does not price. Let $N = \sum_h E_h$ be total enrolment and $H_t$ the bed stock, fixed within the year. Each additional student raises the rent and the search cost that every other student faces, and the external cost of the cohort is $\lambda N^2/(2H_t)$ with $\lambda > 0$. It is absent from equation~\eqref{eq:provider} because students and incumbent renters pay it, and it returns in the planner's problem below.
+
+\subsection{Equilibrium}
+
+Let $w = \kappa X$ denote the shadow price of academic capacity. The first-order condition of equation~\eqref{eq:provider} for programme $h$ is
+\begin{equation}
+\alpha_h = \frac{\theta}{A_h}\, E_h + \frac{w}{s_h},
+\label{eq:foc}
+\end{equation}
+which says that the provider expands a cohort until the net value of the marginal student equals the marginal conversion cost plus the capacity rent that student consumes. The rent per student, $w/s_h$, carries the whole of the scalability mechanism. A scalable programme pays little of it because each unit of capacity serves many students. Solving,
+\begin{equation}
+E_h = \frac{A_h}{\theta}\left( \alpha_h - \frac{w}{s_h} \right), \qquad
+r_h = \frac{E_h}{A_h} = \frac{1}{\theta}\left( \alpha_h - \frac{w}{s_h} \right).
+\label{eq:enrol}
+\end{equation}
+Enrolment is the pool times the conversion intensity, and the conversion intensity is the margin net of capacity rent, scaled by the conversion cost. Programme $h$ is active when $\alpha_h s_h > w$, and the pool is never exhausted when $\theta > \alpha_h$, which is assumed throughout.
+
+The capacity price is not a parameter. The cohorts the provider chooses determine it through $w = \kappa \sum_h E_h/s_h$, and substituting equation~\eqref{eq:enrol} and solving gives
+\begin{equation}
+w = \frac{\sum_h \alpha_h s_h b_h}{1 + \sum_h b_h}, \qquad b_h \equiv \frac{\kappa A_h}{\theta s_h^2}.
+\label{eq:w}
+\end{equation}
+The weight $b_h$ is programme $h$'s claim on capacity. It rises with the pool and falls with the square of scalability. An equilibrium is a capacity price $w$ and a vector of cohorts $\{E_h\}$ that satisfy equations~\eqref{eq:enrol} and~\eqref{eq:w}. Because the objective in equation~\eqref{eq:provider} is strictly concave and the conditions are linear, the equilibrium exists and is unique for any pool vector. Origins enter only through the pool. If origin $i$ contributes $A_{ih}$ to the pool and the conversion cost is incurred origin by origin, enrolment from that origin is $E_{ih} = A_{ih} r_h$ and the programme totals are unchanged, which is what allows the design below to treat European Union origins as the treated units.
+
+\subsection{The scalable margin}
+
+Consider an increase in the pool of programme $h$. Holding the capacity price fixed, equation~\eqref{eq:enrol} gives $\partial E_h/\partial A_h = r_h$. The direct pass-through of a pool shock is the programme's own conversion intensity, and by equation~\eqref{eq:enrol} it is higher where $s_h$ is higher. The equilibrium response adds the movement in the capacity price. Differentiating equation~\eqref{eq:w},
+\begin{equation}
+\frac{\partial w}{\partial A_h} = \frac{\kappa\, r_h}{s_h \left( 1 + \sum_g b_g \right)} > 0,
+\label{eq:dw}
+\end{equation}
+so a deeper pool in any one programme makes capacity dearer for all of them. Substituting into equation~\eqref{eq:enrol} gives the own and cross responses,
+\begin{equation}
+\frac{\partial E_h}{\partial A_h} = r_h\, \frac{1 + \sum_{g \neq h} b_g}{1 + \sum_g b_g} > 0,
+\qquad
+\frac{\partial E_g}{\partial A_h} = - \frac{\kappa A_g\, r_h}{\theta\, s_g s_h \left( 1 + \sum_g b_g \right)} < 0 \quad (g \neq h).
+\label{eq:responses}
+\end{equation}
+The own response is the direct pass-through shrunk by a factor below one, since part of the new cohort's capacity has to be bid away from the other programmes. The cross response is the crowding out that bidding produces, and it is proportional to $A_g/s_g$, so it falls hardest on programmes with deep pools and low scalability.
+
+\begin{proposition}[Scalable margin]
+Suppose two active programmes face the same increase in their pools. The own response in equation~\eqref{eq:responses} is larger in the programme with the higher scalability, both at a fixed capacity price and in equilibrium.
+\end{proposition}
+\begin{proof}
+At a fixed capacity price the response is $r_h = (\alpha_h - w/s_h)/\theta$, which increases in $s_h$. In equilibrium write $\Lambda = 1 + \sum_g b_g$ and substitute equation~\eqref{eq:w} into $r_h$ to obtain
+\[
+\frac{\partial E_h}{\partial A_h} = \frac{1}{\theta}\,
+\frac{\Big[ \alpha_h \big(1 + \sum_{g \neq h} b_g\big) - s_h^{-1} \sum_{g \neq h} \alpha_g s_g b_g \Big]\big(1 + \sum_{g \neq h} b_g\big)}{\Lambda^2}.
+\]
+A higher $s_h$ lowers $b_h$ and hence $\Lambda$, and lowers the subtracted term inside the bracket, while $\sum_{g \neq h} b_g$ does not depend on $s_h$. Each movement raises the expression, and the bracket is positive whenever the programme is active.
+\end{proof}
+
+\begin{proposition}[Crowding out]
+A pool shock confined to programme $h$ lowers enrolment in every other programme $g$ in proportion to $A_g/s_g$. When the shock reaches every pool, the net response of programme $g$ is its direct pass-through $r_g \Delta A_g$ less its exposure to the higher capacity price, and it is negative whenever the second term dominates.
+\end{proposition}
+\begin{proof}
+Sum the two parts of equation~\eqref{eq:responses} over the shocked pools.
+\end{proof}
+
+Let $T$ denote taught and $R$ research master's provision. Taught programmes expand through shared modules, larger lectures, repeated classes, and standardised assessment, while research programmes depend on individual supervision, specialist academic time, laboratory access, and multiyear capacity, so $s_T > s_R$. Displaced European Union demand raised both pools. The taught segment combines a large pass-through with a small exposure to the capacity price, so its response is positive and large. The research segment combines a small pass-through with a large exposure, so its response is small and can be negative even though its own pool grew. The model therefore does not need latent research demand to have fallen in order to produce a negative research estimate. Within taught provision, classroom delivery, shared modules, and cohort assessment give broad social sciences a higher scalability than the laboratory and clinical fields grouped as hard sciences, $s_{\mathrm{soc}} > s_{\mathrm{hard}}$, and the same ordering applies with the degree type held fixed, so the field split isolates scalability alone.
+
+\subsection{Conversion intensity and tuition dependence}
+
+By equation~\eqref{eq:enrol}, conversion intensity rises with the net value $\alpha_h$ and with scalability, and falls with the capacity price. Two consequences follow. Because $w$ rises with the pool by equation~\eqref{eq:dw}, a provider can expand a cohort while converting a smaller share of it, so enrolment growth does not by itself imply a rising acceptance rate. And because $\alpha_h$ rises with the share of the provider's return that comes from tuition, financing structure moves conversion directly. A provider funded through research grants, government allocation, or endowment income can leave demand unconverted, so its effective $\alpha$ on the marginal fee-paying student is lower. A tuition-dependent provider places a higher net value on that same student, which raises $r_h$. The cross-institutional relationship between tuition dependence and offer rates reported below is the empirical shadow of this comparative static, and it lets scalability be read as an institutional business model as well as a technical property of a programme.
+
+Data on the number of applicants for master's programmes in Ireland are not available, because the application processes are decentralised. In the United Kingdom such data exist for bachelor's programmes, from HESA, and merged with the UCAS microdata they reveal a strong positive correlation, shown in Figure~\ref{fig:tuition-offer}, between the two constructs. We were the first to perform such a merge, and the procedure required the development of specialised merging software.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{tuition_offer.png}
+\caption{Tuition dependence and offer rates among large providers.}
+\label{fig:tuition-offer}
+\end{figure}
+\noindent{\small\textit{Note.} Data obtained from the merge between the UCAS provider-level data for the 2024 cycle and the HESA financial data for the same period. We used custom software called ``MATCHLAB'' developed specifically for this project. Out of the 460 proposed merges, we identified only about 200 which we later collapsed to 115 that were limited to institutions with at least 5000 main scheme applicants. Offer rate is the percentage of applicants who were offered a place.}
+
+\medskip
+In the fitted relationship, moving from zero tuition dependence to full tuition dependence is associated with about a 43.6 percentage-point increase in the offer rate. A more realistic 10 percentage-point increase in tuition dependence corresponds to roughly a 4.4 percentage-point increase in the predicted offer rate. The model explains about 23.6\% of the cross-institutional variation among the 115 larger providers. The implication is that financing structure and admissions behaviour are connected. Admissions are not only a response to academic quality or applicant merit. They are also part of the institution's revenue technology, and a tuition-dependent university has a stronger financial reason to turn applicants into offers and offers into enrolments, which makes it more capable, and more motivated, to absorb sudden demand increases.
+
+\subsection{Private and social enrolment}
+
+A planner adds the housing cost to equation~\eqref{eq:provider}. The social first-order condition is
+\begin{equation}
+\alpha_h = \frac{\theta}{A_h}\, E_h + \frac{w}{s_h} + \frac{\lambda}{H_t}\, N,
+\label{eq:social-foc}
+\end{equation}
+and the provider omits the last term. Since the planner subtracts a convex function of total enrolment from the provider's objective, a revealed-preference argument gives $N^{P} > N^{S}$ for any number of programmes. The one-programme case shows the size of the gap and its dependence on scalability. Dropping the subscript,
+\begin{equation}
+E^{P} = \frac{A\alpha}{\theta + \kappa A/s^2}, \qquad
+E^{S} = \frac{A\alpha}{\theta + \kappa A/s^2 + \lambda A/H_t},
+\label{eq:levels}
+\end{equation}
+so that
+\begin{equation}
+E^{P} - E^{S} = \frac{\lambda A}{H_t}\cdot\frac{A\alpha}{\big(\theta + \kappa A/s^2\big)\big(\theta + \kappa A/s^2 + \lambda A/H_t\big)}.
+\label{eq:gap}
+\end{equation}
+The gap rises with scalability, rises with the pool, and falls with the bed stock. Scalable programmes are where the provider's own costs let it go furthest, so they are also where the unpriced housing cost is largest. After Brexit the pool grew and the bed stock did not, which moves both remaining terms in the same direction. The programmes that let universities absorb displaced demand most cheaply therefore create the largest divergence between institutional revenue incentives and external social capacity, and Figure~\ref{fig:deadweight} draws that divergence.
+
+\subsection{Empirical implications}
+
+The model generates four predictions that map onto the synthetic difference-in-differences design, and each is stated so the design can accept or reject it.
+
+\begin{description}
+\item[\textbf{H1.}] European Union taught master's enrolment in Ireland should rise after 2021/22 relative to a synthetic control built from Non-EU origins. The shock enters only the European Union pool, as $\Delta A_h D_t$, the own response in equation~\eqref{eq:responses} is positive, and untreated Non-EU origins hold their counterfactual path and so form a valid comparison.
+\item[\textbf{H2.}] Because the own response rises with scalability and the crowding-out term falls with it, the post-Brexit rise should appear in taught master's enrolment and be weak, absent, or negative in research master's enrolment. This is the two-programme reading of equation~\eqref{eq:responses} with $s_T > s_R$.
+\item[\textbf{H3.}] Because scalability also varies within taught provision, the same rise should concentrate in high-scalability fields such as broad social sciences and stay near zero in low-scalability fields such as hard sciences. This is the Scalable margin proposition with the degree type held fixed, so that only scalability varies.
+\item[\textbf{H4.}] Because the shock is dated at the end of the transition period, the treated and synthetic-control paths should coincide before 2021/22 and separate afterwards.
+\end{description}
+
+The design does not estimate the equilibrium. It tests its orderings. When an external demand shock reaches a multiproduct university that shares one scarce academic input across its programmes, additional enrolment should be allocated toward the programmes in which the capacity rent per student is lowest, and the programmes with the highest rent should be squeezed, while the housing cost of the expansion is paid outside the university.
+
+% =====================================================================
+\section{Methodology}
+% =====================================================================
+
+The empirical strategy has two layers that answer two different questions. The first layer is an accounting reconstruction that prices the observed postgraduate expansion and bounds the share of it that Brexit can plausibly explain. The second layer is a causal design that isolates the European Union channel inside that expansion. The two layers are complementary, since the accounting layer fixes the size of the financial prize and the causal layer identifies how much of it follows from the shock the model describes.
+
+\subsection{Financial reconstruction and the broad Brexit envelope}
+
+The financial reconstruction applies the central fee schedule set out in the data section to the published Higher Education Authority group totals, so that gross revenue in each year is annual tuition income for the students active in that year and not a lifetime figure by intake cohort. Great Britain and Northern Ireland are priced at the European Union rate because Ireland retained favourable treatment for United Kingdom students under the Common Travel Area, so the Brexit channel here runs through diverted European Union and Non-EU flows and not through a fee reclassification of United Kingdom students.
+
+Let $E_{g,t}$ denote published enrolment in domicile group $g$ in academic year $t$, and let $f_g$ denote the annual tuition fee for that group. Gross tuition revenue in year $t$, and the international-only revenue that removes the Irish home component, are
+\begin{equation}
+R_t = \sum_g E_{g,t}\, f_g, \qquad R_t^{\text{intl}} = R_t - E_{\text{IRL},t}\, f_{\text{IRL}},
+\end{equation}
+where the sum runs over the six domicile groups. The Higher Education Authority rounds every cell to the nearest five and suppresses very small cells, so country rows sum slightly below the published group totals, and the reconstruction therefore prices the published group totals directly. The assumption-light growth figure sums the annual gain over the 2018/19 baseline across the window,
+\begin{equation}
+\Delta R = \sum_{t = t_0 + 1}^{T} \left( R_t - R_{t_0} \right),
+\end{equation}
+with $t_0$ being the 2018/19 baseline and $T$ the 2024/25 endpoint. This quantity is the gross financial expansion that needs explaining and is not yet a Brexit estimate. The envelope isolates the internationally mobile part of it. The mobile set $M$ is Other EU, Great Britain and Non-EU, since Irish home, Northern Ireland and unknown domicile are non-mobile and excluded from attribution. Each mobile group is grown from its 2018/19 level at a constant counterfactual rate $\gamma$ that stands in for ordinary internationalisation, giving the counterfactual path
+\begin{equation}
+E^{cf}_{g,t} = E_{g,t_0}\, (1 + \gamma)^{\, t - t_0}.
+\end{equation}
+Above-trend excess enrolment is the positive gap between actual and counterfactual, floored at zero and counted only from the first full post-Brexit intake year $t^{*}$, which is 2021/22,
+\begin{equation}
+X_{g,t} = \max\left\{ 0,\ E_{g,t} - E^{cf}_{g,t} \right\} \cdot \mathbf{1}[t \geq t^{*}].
+\end{equation}
+Excess enrolment is priced at the group fee and summed across mobile groups and post-transition years to give the gross above-trend revenue $G$, and a Brexit attribution share $s$ scales that gross figure into the attributable envelope,
+\begin{equation}
+G = \sum_{t \geq t^{*}} \sum_{g \in M} X_{g,t}\, f_g, \qquad B(s) = s\, G, \quad s \in \{0.25,\ 0.50,\ 0.75\}.
+\end{equation}
+The central case sets $\gamma$ to 0.03 and $s$ to 0.50, with 0.25 and 0.75 as the reported bounds, because part of the surge reflects global demand, notably the India-led Non-EU expansion, and not Brexit alone. Great Britain enrolment fell over the period, so its excess is zero and the envelope is carried by diverted European Union and Non-EU flows. The counterfactual rate and the attribution share are the two assumptions that move the headline, so the result is reported as a band and not as a single number.
+
+\subsection{The causal design}
+
+The treated units are European Union origin countries and the controls are Non-EU origins. European Union students lost United Kingdom home-fee status and loan access after the Brexit transition, while Non-EU students never held those rights. The donor pool therefore absorbs common pandemic and mobility shocks, but it can be invalidated by donor-specific demand surges. This is why the full pool is shown and the specification excluding India and China is preferred. Further donor-pool restrictions are reported in Appendix~\ref{app:controls}.
+
+Synthetic difference-in-differences reweights control countries and pre-treatment years to reproduce the treated pre-period path before differencing \parencite{abadie2010,arkhangelsky2021}. Treatment begins in 2021/22 and the pre-period spans 2018/19 to 2020/21. The main taught and research tables use the package bootstrap. The field estimates and the first-principles diagnostic exercises use a leave-one-treated-unit-out jackknife. The estimand is the coefficient $\beta$ in the corresponding weighted two-way fixed-effects representation,
+\begin{equation}
+\text{Enrolment}_{it} = \lambda_t + \lambda_i + \beta \cdot \text{Brexit}_t \times \text{EU}_i + \varepsilon_{it},
+\end{equation}
+where $i$ indexes origin country, $t$ indexes academic year, and the fixed effects absorb country and common-year components. In ordinary two-way fixed effects all units receive equal weight. Synthetic difference-in-differences estimates unit and time weights from the pre-period. The coefficient remains an average treatment effect on treated European Union origins, measured as additional enrolments per origin and post-treatment year.
+
+The field split applies the same causal design as a mechanism test that holds the degree type fixed. It asks whether the post-Brexit European Union effect concentrates in the taught fields where scalability should be greatest, so a result concentrated in the scalable group would mark Brexit as both a revenue shock and evidence that Irish providers converted displaced demand through the segment where private congestion costs were easiest to suppress.
+
+% =====================================================================
+\section{Event studies}
+% =====================================================================
+
+Figure~\ref{fig:twfe-events} reports the four two-way fixed-effects event studies that mirror the main synthetic difference-in-differences specifications. The reference year is 2020/21, the final pre-treatment year. Because the panel begins in 2018/19, there are two estimable pre-treatment coefficients. None is individually significant at five percent. In the preferred taught specification, which excludes India and China, the two leads are $-3.50$ (standard error 2.01) and $-2.73$ (standard error 1.79), and the post-treatment coefficients are positive in every year. The full-pool taught estimates are much less stable, which anticipates the donor-pool sensitivity in the average estimates.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{twfe_event_studies.png}
+\caption{Two-way fixed-effects event studies for the four main specifications.}
+\label{fig:twfe-events}
+\end{figure}
+\noindent{\small\textit{Note.} Coefficients are European Union-by-year interactions with 2020/21 omitted. Error bars use standard errors clustered by domicile country. The horizontal line marks zero.}
+
+\medskip
+Figures~\ref{fig:sdid-taught-paths} and~\ref{fig:sdid-research-paths} show the package-native \texttt{synthdid} path diagnostics for every main specification. The treated and synthetic paths are close before treatment in the preferred taught specification. After 2021/22 the treated path rises well above the synthetic path. Including India and China makes the synthetic taught path rise much faster and compresses the estimated gap, which is why that donor pool is not preferred.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{sdid_taught_full.png}\\[-0.4em]
+{\small (a) Full donor pool}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{sdid_taught_ex_india_china.png}\\[-0.4em]
+{\small (b) India and China excluded}
+\end{minipage}
+\caption{Package-native synthetic difference-in-differences paths for taught master's enrolment.}
+\label{fig:sdid-taught-paths}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{sdid_research_full.png}\\[-0.4em]
+{\small (a) Full donor pool}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{sdid_research_ex_india_china.png}\\[-0.4em]
+{\small (b) India and China excluded}
+\end{minipage}
+\caption{Package-native synthetic difference-in-differences paths for research master's enrolment.}
+\label{fig:sdid-research-paths}
+\end{figure}
+\noindent{\small\textit{Note.} The dashed vertical line marks the 2021/22 treatment onset. The black arrow in the package output marks the estimated treated-minus-synthetic post-treatment contrast.}
+
+\medskip
+The research plots move in the opposite direction after treatment. Synthetic research enrolment rises while treated European Union research enrolment falls, yielding a negative gap. That divergence is what the crowding-out proposition in Section~\ref{sec:model} predicts when the taught segment bids scarce supervision and specialist capacity away from research provision, and it is also consistent with substitution away from research places on the demand side. It is not, by itself, proof of rationing. Enrolment is an equilibrium quantity that combines applications, offers, acceptances, and available capacity. The stronger mechanism evidence is therefore the contrast across programme technologies under the same external shock, with a positive taught response and no comparable research response. Appendix~\ref{app:pretrends} reports the additional pre-treatment and placebo diagnostics.
+
+% =====================================================================
+\section{Results}
+% =====================================================================
+
+\subsection{Financial effects}
+
+Table~\ref{tab:enrol-rev} sets out enrolment and gross tuition revenue by year for both programme types. The first empirical fact is the asymmetry between the two segments. Taught master's enrolment rises from 24,305 in 2018/19 to 34,235 in 2024/25, while research master's enrolment remains close to 1,500 students by the end of the period. The money follows the same pattern. Gross taught fee income rises from about 237.8 million euro in 2018/19 to about 391.8 million euro in 2024/25. Research master's revenue remains small by comparison and broadly flat near 10 to 12 million euro per year. This table is descriptive, but it already reveals where the financial shock is located.
+
+\begin{table}[H]
+\centering
+\caption{Enrolment and gross tuition revenue by year, all domicile groups (euro).}
+\label{tab:enrol-rev}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Year} & \textbf{Taught enrolment} & \textbf{Taught gross revenue} & \textbf{Research enrolment} & \textbf{Research gross revenue} \\
+\midrule
+2018/19 & 24,305 & 237,832,500 & 1,425 & 9,230,000 \\
+2019/20 & 25,830 & 261,292,500 & 1,730 & 11,280,000 \\
+2020/21 & 28,575 & 266,917,500 & 1,810 & 11,660,000 \\
+2021/22 & 29,995 & 295,522,500 & 1,835 & 11,970,000 \\
+2022/23 & 28,530 & 292,200,000 & 1,640 & 11,060,000 \\
+2023/24 & 31,170 & 344,760,000 & 1,470 & 10,100,000 \\
+2024/25 & 34,235 & 391,792,500 & 1,500 & 10,320,000 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\noindent{\small\textit{Note.} Gross revenue prices published group enrolment at the central fee schedule. Revenue is annual tuition income for students active in each year.}
+
+\medskip
+Pricing that enrolment at the central fee schedule turns the two segments into a financial picture. The remainder of this subsection reports the accounting reconstruction and the broad Brexit envelope, and the causal estimates follow in the next subsection.
+
+The first estimate is deliberately assumption-light. Summing each year's gain over the 2018/19 baseline gives the cumulative extra revenue that observed enrolment growth delivered across the window. For taught master's programmes, that cumulative gain is about 425.5 million euro. For research master's programmes, it is about 11.0 million euro. Combined, the total is about 436.5 million euro. This is not yet a causal Brexit estimate. It is the gross financial expansion that needs explaining.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{gross_revenue.png}
+\caption{Gross postgraduate tuition revenue by year and programme type, with the international-only taught component shown inside the taught total. The dashed line marks the 2021/22 onset.}
+\label{fig:gross-revenue}
+\end{figure}
+\noindent{\small\textit{Note.} Higher Education Authority group totals priced at the central fee schedule.}
+
+\medskip
+A broader accounting estimate can be constructed by growing internationally mobile enrolment forward from its 2018/19 level at a modest counterfactual trend, treating post-2021/22 enrolment above that trend as excess growth, and assigning a share of that excess to Brexit. Under a 3.0 percent counterfactual trend and a central attribution share of one half, this route gives about 131.5 million euro in combined Brexit-attributable revenue across the four post-transition years. A one-quarter attribution share gives about 65.8 million euro, while a three-quarter share gives about 197.3 million euro. This envelope is useful because it captures the scale of the international surge, including the India-led Non-EU expansion. It is also explicitly assumption-dependent, which is why the causal estimates reported next are necessary.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{counterfactual_revenue.png}
+\caption{Actual versus counterfactual internationally mobile taught revenue. The counterfactual grows the 2018/19 mobile-group revenue at a 3.0 percent trend, and the shaded area is the above-trend excess from 2021/22 that feeds the Brexit envelope.}
+\label{fig:counterfactual}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{brexit_attributable.png}
+\caption{Brexit-attributable revenue over 2021/22 to 2024/25 under low, central and high attribution shares, split by programme type. Values above each bar are the combined totals in EUR millions.}
+\label{fig:brexit-attrib}
+\end{figure}
+
+\subsection{Causal results}
+
+Table~\ref{tab:taught-sdid} reports the updated taught master's estimates. The coefficient is the average treatment effect on the treated, expressed as extra enrolments per European Union country per post-treatment year. The full donor-pool estimate is 10.02 and is not statistically significant. India and China carry large post-pandemic and global mobility shocks, so they are questionable controls for the European Union Brexit channel. Once they are removed, the estimate rises to 19.10 additional students per European Union country per post-treatment year and is statistically significant at one percent.
+
+\begin{table}[H]
+\centering
+\caption{Effect of Brexit on European Union postgraduate taught enrolment in Ireland.}
+\label{tab:taught-sdid}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \textbf{Full pool} & \textbf{Excluding India and China} \\
+\midrule
+Treated $\times$ Post ($\beta$) & 10.019 & 19.099** \\
+ & (7.942) & (6.923) \\
+z statistic & 1.262 & 2.759 \\
+p value & 0.207 & 0.006 \\
+Unit and time fixed effects & Yes & Yes \\
+Unit and time weights & Yes & Yes \\
+Treated units, EU & 26 & 26 \\
+Control units, Non-EU & 117 & 115 \\
+Observations & 1,001 & 987 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent{\small\textit{Note.} Dependent variable is enrolments per country and year. Package bootstrap standard errors are in parentheses. Two stars indicate p below 0.01. The pre-period spans 2018/19 to 2020/21 and treatment begins in 2021/22.}
+
+\medskip
+Table~\ref{tab:research-sdid} reports the research master's estimates. They are negative in both donor pools and do not reject zero at five percent. The specification excluding India and China is marginal at ten percent, with p equal to 0.065. These estimates should not be read as proof that Brexit reduced latent demand for research study. The panel is thin and enrolment cannot reveal applications that were rationed out. Their comparative value is that research provision does not show the expansion observed in taught master's programmes.
+
+\begin{table}[H]
+\centering
+\caption{Effect on European Union postgraduate research enrolment.}
+\label{tab:research-sdid}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \textbf{(5)} & \textbf{(6)} \\
+\midrule
+Treated $\times$ Post ($\beta$) & $-1.839$ & $-1.938$* \\
+ & (1.133) & (1.052) \\
+z statistic & $-1.623$ & $-1.842$ \\
+p value & 0.105 & 0.065 \\
+Unit and time fixed effects & Yes & Yes \\
+Unit and time weights & Yes & Yes \\
+Treated units, EU & 11 & 11 \\
+Control units, Non-EU & 28 & 26 \\
+Observations & 273 & 259 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent{\small\textit{Note.} Specification as in Table~\ref{tab:taught-sdid}. One star indicates p below 0.10. The estimates are reported for comparison and not as evidence that latent research demand fell.}
+
+\medskip
+Table~\ref{tab:twfe-mirrors} reports unweighted two-way fixed-effects regressions on the same four samples. The preferred taught coefficient is 17.36, close to the synthetic difference-in-differences estimate of 19.10, and remains statistically significant with country-clustered standard errors. The full-pool taught coefficient changes sign and is extremely imprecise. This contrast shows why the India and China restriction matters. The two research coefficients remain negative and imprecise.
+
+\begin{table}[H]
+\centering
+\caption{Two-way fixed-effects robustness regressions.}
+\label{tab:twfe-mirrors}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \textbf{Taught full} & \textbf{Taught ex IN, CN} & \textbf{Research full} & \textbf{Research ex IN, CN} \\
+\midrule
+EU $\times$ Post & $-7.601$ & 17.360* & $-3.910$ & $-1.423$ \\
+Clustered standard error & (22.850) & (7.203) & (2.750) & (0.949) \\
+t statistic & $-0.333$ & 2.410 & $-1.422$ & $-1.499$ \\
+p value & 0.740 & 0.017 & 0.163 & 0.143 \\
+Unit fixed effects & Yes & Yes & Yes & Yes \\
+Year fixed effects & Yes & Yes & Yes & Yes \\
+Observations & 1,001 & 987 & 273 & 259 \\
+$R^2$ & 0.810 & 0.968 & 0.810 & 0.675 \\
+Adjusted $R^2$ & 0.777 & 0.962 & 0.772 & 0.610 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\noindent{\small\textit{Note.} Each regression includes domicile-country and academic-year fixed effects. Standard errors are clustered by domicile country. The p values use a clustered t reference distribution. One star indicates p below 0.05.}
+
+\medskip
+Taken together with Figures~\ref{fig:sdid-taught-paths} and~\ref{fig:sdid-research-paths}, the estimates are consistent with differential rationing across programme technologies. Taught provision converts the shock into observed enrolment, while research provision does not. The opposite post-treatment movement in the research treated and synthetic paths is suggestive of a capacity-constrained margin, but it cannot distinguish capacity rationing from changes in applications, offers, acceptance, or donor-specific shocks. The claim is therefore comparative and mechanism-based, not a direct measurement of excess research demand.
+
+\subsection{The field split, broad social sciences versus hard sciences}
+
+The field test holds degree type fixed. Broad social sciences pool arts and humanities, business and administration, education, services, and social sciences and journalism. Hard sciences pool agriculture, engineering and manufacturing, generic programmes, health and welfare, and natural sciences and mathematics. The outcome is taught master's graduates by domicile and year. Because graduation follows enrolment, the onset is estimated at both 2021/22 and 2022/23.
+
+Table~\ref{tab:field-split} shows a concentrated response. With India and China excluded, broad social sciences gain 7.77 graduates per European Union origin and year, with p equal to 0.008. Moving the onset one year later produces 9.13, with p equal to 0.017. The corresponding hard-science estimates are about two and are not statistically significant. The preferred social-science placebo has p equal to 0.850 and its joint pretrend test has p equal to 0.515. For hard sciences the same p values are 0.898 and 0.419. The within-taught contrast therefore matches the predicted scalability ordering without evidence of differential pre-treatment movement.
+
+\begin{table}[H]
+\centering
+\caption{Effect of Brexit on European Union taught master's graduates by field group.}
+\label{tab:field-split}
+\small
+\begin{tabular}{@{}lllrrrrr@{}}
+\toprule
+\textbf{Field} & \textbf{Onset} & \textbf{Donor pool} & \textbf{ATT} & \textbf{SE} & \textbf{z} & \textbf{p} & \textbf{Donors} \\
+\midrule
+Broad social sciences & 2021/22 & ex IN, CN & 7.77 & 2.92 & 2.66 & 0.008 & 76 \\
+Broad social sciences & 2021/22 & Full      & 7.18 & 3.71 & 1.94 & 0.053 & 78 \\
+Broad social sciences & 2022/23 & ex IN, CN & 9.13 & 3.81 & 2.40 & 0.017 & 76 \\
+Broad social sciences & 2022/23 & Full      & 7.93 & 4.83 & 1.64 & 0.101 & 78 \\
+Hard sciences         & 2021/22 & ex IN, CN & 2.13 & 1.53 & 1.39 & 0.164 & 56 \\
+Hard sciences         & 2021/22 & Full      & 1.79 & 1.66 & 1.08 & 0.281 & 58 \\
+Hard sciences         & 2022/23 & ex IN, CN & 2.47 & 1.81 & 1.37 & 0.172 & 56 \\
+Hard sciences         & 2022/23 & Full      & 2.02 & 2.07 & 0.98 & 0.329 & 58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent{\small\textit{Note.} Average treatment effect on the treated in extra graduates per European Union country per post year, from synthetic difference-in-differences with leave-one-unit-out jackknife standard errors. Treated units are 26 European Union origins in every row. Preferred rows drop India and China from the donor pool. The 2022/23 rows shift the treatment date to absorb the roughly one-year graduation lag.}
+
+\medskip
+The complete field event paths appear in Appendix~\ref{app:pretrends}.
+
+% =====================================================================
+\section{The mechanism, scalability, congestion, and deadweight loss}
+% =====================================================================
+
+The field split does more than sharpen the estimate. It isolates the mechanism the model describes, so this section reads the two results through the model's own diagram.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{optimal_enrolment.png}
+\caption{Optimal enrolment where the marginal value of a student meets the marginal congestion cost, for a high scalability field and a low scalability field.}
+\label{fig:optimal-enrol}
+\end{figure}
+
+Figure~\ref{fig:optimal-enrol} places the marginal value of an enrolled student against the marginal cost of admitting one more. The value line is flat because each converted applicant carries the same net value $\alpha_h$, and revenue is linear in enrolment. The cost line is the right-hand side of equation~\eqref{eq:foc}. It rises with the cohort because conversion reaches further down the pool and because the capacity rent $w/s_h$ climbs with total load, and its slope in own enrolment, $\theta/A_h + \kappa/s_h^2$, is set by pool depth and scalability. A high scalability field has a flat cost line and so a distant optimum, while a low scalability field has a steep line and a near one. When the European Union applicant pool expands after Brexit, each field converts the addition at its own conversion intensity, which by equation~\eqref{eq:enrol} rises with scalability, so the high scalability field moves further than the low scalability one, which is why the significant response sits in broad social sciences and not in hard sciences. The estimated contrast between about 7.8 and about 2.1 graduates per country for the social sciences and hard sciences motivates the relative gap between the lines.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{deadweight_loss.png}
+\caption{Private and social marginal cost with the deadweight loss from over-enrolment on the scalable margin shaded.}
+\label{fig:deadweight}
+\end{figure}
+
+Figure~\ref{fig:deadweight} turns to the cost the provider does not pay. A university keeps its private marginal cost low by scaling cohorts faster than it scales physical capacity such as housing, so the social marginal cost, which adds the housing term $\lambda N/H_t$ of equation~\eqref{eq:social-foc}, lies above the private one. The provider optimises against the private line and lands at the private optimum, while the socially efficient point sits to the left where the social line meets the value line. The shaded triangle between the two is the deadweight loss, the housing cost borne by students who compete for scarce accommodation. The scalability that makes broad social sciences the natural conduit for displaced demand is also what lets this accommodation constraint be externalised, so the revenue gain in the results and the housing burden are two faces of the same expansion. The paper estimates the first and does not estimate the second, so the triangle is drawn as a mechanism and not as a measured euro figure.
+
+The preferred taught master's estimate is 19.10 extra students per European Union country per post-treatment year. With 26 treated European Union countries, this equals about 497 additional student-years per year. Across four post-transition years, the estimate implies about 1,986 additional European Union student-years. Priced at the 7,500 euro European Union taught master's fee, the cumulative European Union tuition revenue attributable to the causal Brexit channel is about 14.90 million euro. The full-pool coefficient of 10.02 implies about 7.82 million euro on the same arithmetic. Each additional point in the per-country coefficient is worth 26 times 7,500 euro, or 195,000 euro per year, and 780,000 euro over the four post-treatment years.
+
+The congestion externality in Figure~\ref{fig:deadweight} can be given rough magnitudes from the same counterfactual used for revenue. Applying the 3.0 percent trend to every internationally mobile group across undergraduate, taught master's and research master's provision, and taking above-trend excess from 2021/22, the system carried about 9,976 additional internationally mobile students in 2024/25 and about 21,634 cumulative student-years across the four post-transition years \parencite{hea2025}. Taught master's programmes account for 72 percent of the 2024/25 excess, undergraduate for 26 percent and research master's for 1 percent, which is the same scalability ordering that appears in the enrolment and revenue results. At the central attribution share of one half, the Brexit-attributable part is about 4,988 additional students in 2024/25 and 10,817 cumulative student-years.
+
+Internationally mobile students almost all need accommodation, and most students rely on the private rental market \parencite{dfheris2026}. Priced at the national average student room rent of 565 euro per month from Residential Tenancies Board registered tenancies, which is 5,085 euro over a nine-month academic year, the inflow injects the additional accommodation demand shown in Table~\ref{tab:accom} \parencite{myroom2026}.
+
+\begin{table}[H]
+\centering
+\caption{Additional student accommodation demand from the post-Brexit international inflow (EUR).}
+\label{tab:accom}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \textbf{2024/25, per year} & \textbf{Cumulative 2021/22 to 2024/25} \\
+\midrule
+Gross above-trend inflow & about 51 million & about 110 million \\
+Brexit-attributable, central & about 25 million & about 55 million \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent{\small\textit{Note.} Priced on a nine-month academic year at 565 euro per bed per month. A twelve-month basis raises each figure by about one third, to roughly 68 and 147 million euro gross and 34 and 73 million euro attributable. Heads are internationally mobile students above the 3.0 percent counterfactual, so the demand is additional rather than total.}
+
+\medskip
+This demand lands on a market with fixed short-run supply. Analysis by the estate agent Sherry FitzGerald put the shortfall at no fewer than 38,900 purpose-built student beds in Dublin, Cork, Limerick and Galway at the end of 2025, only about 650 new beds were delivered that year, and the national strategy targets roughly 42,000 additional beds by 2035 \parencite{rte2026,dfheris2026}. With supply this inelastic, the added demand clears through higher rents and displacement into longer commutes and insecure arrangements, which is the congestion the model pushes onto students. The 2024/25 inflow equals about 26 percent of the national bed deficit and the Brexit-attributable part about 13 percent, so the shock is a material contributor to the shortage and not the whole of it.
+
+The comparison with the revenue result is the substantive point. The institution captures the tuition, the roughly 131.5-million-euro accounting envelope or the 14.90 million euro European Union causal figure, while accommodation pressure of a similar order of magnitude is externalised onto the rental market. Two boundaries apply. The housing figures price the rent the additional students themselves pay, so they measure the scale of demand the inflow injects and not the price increase imposed on incumbent renters, which is the externality proper and would need a rental demand elasticity to estimate. The split by attribution share carries the same assumption dependence as the revenue envelope, so the result is a band and not a point.
+
+% =====================================================================
+\section{Reconciling the accounting and causal estimates}
+% =====================================================================
+
+The two headline figures are not competing answers. They describe different layers of the same story. The accounting reconstruction asks how much extra tuition revenue the observed postgraduate expansion generated, and then uses an attribution rule to define a broad Brexit envelope. That is why it can reach 131.5 million euro under the central attribution assumption and why it leans heavily on Non-EU growth. The causal design asks a narrower question. It estimates the European Union channel by comparing European Union countries to a synthetic Non-EU counterfactual. That is why it gives a cleaner but smaller figure of about 14.90 million euro.
+
+The gap between the two estimates is substantively important. If the India-led Non-EU expansion is entirely a global demand shock unrelated to Brexit, then the causal European Union estimate is the clean number and the broader accounting figure is optimistic. If part of the Non-EU surge is also United Kingdom diversion caused by Brexit-related visa, fee, and mobility turbulence, then the control group is partly treated and the causal estimate is a lower bound. The paper therefore presents the European Union channel as the conservative causal estimate and the accounting envelope as the wider financial exposure.
+
+% =====================================================================
+\section{Undergraduate robustness check}
+% =====================================================================
+
+Undergraduate honours and ordinary degree enrolments provide a demanding auxiliary check because places are rationed through the Central Applications Office and European Union undergraduates pay the student contribution under the Free Fees Initiative, not an international fee. The data again come from the Higher Education Authority and treatment begins in 2021/22 \parencite{hea2025}.
+
+Table~\ref{tab:ug-sdid} gives both ordinary two-way fixed effects and synthetic difference-in-differences. Two-way fixed effects produces a large positive coefficient, but synthetic difference-in-differences is smaller, imprecise, and statistically insignificant. More importantly, the joint lead test rejects no differential pretrend in both donor pools. The undergraduate exercise therefore cannot carry the causal interpretation assigned to the preferred taught master's estimate.
+
+\begin{table}[H]
+\centering
+\caption{Effect of Brexit on European Union undergraduate enrolment in Ireland.}
+\label{tab:ug-sdid}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \textbf{(1)}& \textbf{(2)}& \textbf{(3)}&\textbf{(4)}\\
+\midrule
+Treated $\times$ Post ($\beta$) & 52.7 & 53.6 & 38.24 & 26.26\\
+ & (17.3) & (17.2) & (23.88) & (33.91)\\
+p value & 0.002 & 0.002 & 0.109 & 0.439\\
+Joint pretrend p & 0.010 & 0.016 & 0.010 & 0.016\\
+Unit and time fixed effects& Yes & Yes & Yes & Yes\\
+Unit and time weights& No & No & Yes & Yes\\
+Treated units, EU & 26 & 26 & 26 & 26\\
+Control units, Non-EU & 161 & 159 & 161 & 159\\
+Donor pool & Full & ex IN, CN & Full & ex IN, CN\\
+Estimator& \multicolumn{2}{c}{TWFE}& \multicolumn{2}{c}{SDID}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent{\small\textit{Note.} Dependent variable is undergraduate enrolment per domicile country and year. TWFE standard errors are clustered by country. SDID standard errors use a leave-one-treated-unit-out jackknife. The joint pretrend p value comes from the two TWFE leads.}
+
+\medskip
+The event study in Table~\ref{tab:ug-es} explains the warning. The 2019/20 lead is statistically significant and the leads are jointly significant. Later coefficients grow after 2021/22, but that sequence is also consistent with a differential trend that began before treatment. Figure~\ref{fig:ug-paths} is therefore descriptive evidence of undergraduate reallocation, not a clean causal confirmation of the master's result.
+
+\begin{table}[H]
+\centering
+\caption{Event study leads and lags, European Union undergraduate enrolment, India and China dropped.}
+\label{tab:ug-es}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Year} & \textbf{Relative period} & \textbf{Coefficient} & \textbf{Std. error} & \textbf{z} & \textbf{p} \\
+\midrule
+2018/19 & lead & $-1.62$ & 9.01 & $-0.18$ & 0.857 \\
+2019/20 & lead & $-12.10$ & 4.59 & $-2.64$ & 0.008 \\
+2020/21 & reference & 0.00 & & & \\
+2021/22 & lag & $+10.32$ & 7.50 & $1.38$ & 0.169 \\
+2022/23 & lag & $+38.30$ & 14.88 & $2.57$ & 0.010 \\
+2023/24 & lag & $+62.21$ & 20.64 & $3.01$ & 0.003 \\
+2024/25 & lag & $+85.29$ & 25.61 & $3.33$ & 0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent{\small\textit{Note.} Coefficients are European Union by year interactions from the fixed-effects regression, with 2020/21 as the reference year and standard errors clustered by country. The z and p columns are computed from the coefficient and its standard error.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{ug_paths.png}
+\caption{Indexed undergraduate enrolment paths by domicile group, 2018/19 equal to 100. The dashed line marks the 2021/22 onset.}
+\label{fig:ug-paths}
+\end{figure}
+\noindent{\small\textit{Source.} Higher Education Authority undergraduate degree enrolments by domicile country.}
+
+\medskip
+The check leaves the within-master's mechanism intact because taught versus research and broad social sciences versus hard sciences hold the level of study fixed. It does not enter the revenue reconstruction, since European Union undergraduates do not pay the international master's fee. Its value is mainly diagnostic. It shows why evidence from a rationed segment cannot be interpreted using enrolment alone without stronger trend support.
+
+% =====================================================================
+\section{Conclusion}
+% =====================================================================
+
+Brexit created a positive external demand shock for Irish higher education, but the system did not absorb it uniformly. The preferred synthetic difference-in-differences estimate implies about 19 additional taught master's enrolments per European Union origin and post-treatment year. Research master's provision does not show a corresponding rise. Within taught provision, the response is concentrated in broad social sciences, while hard sciences remain small and statistically indistinguishable from zero. The pre-treatment paths, fake-onset tests, and alternative donor pools support the taught and field results. The undergraduate exercise does not pass the same pretrend standard and is therefore reported only as qualified auxiliary evidence.
+
+The accounting and causal estimates answer different questions. Observed postgraduate growth generated about 436.5 million euro above the 2018/19 revenue baseline across the full window. A broad, assumption-dependent Brexit envelope places 131.5 million euro at the centre of a wide band. The narrower causal European Union channel implies about 14.90 million euro. These quantities should not be collapsed into one headline because the first includes the wider Non-EU expansion and the second identifies a specific change in European Union enrolment relative to a synthetic counterfactual.
+
+The composition of the response is the main substantive result. Irish providers expanded most where additional students could be accommodated with comparatively little growth in scarce programme inputs. That private scalability does not remove social constraints. Official assessments describe Ireland as operating near capacity, with persistent housing shortages, skills bottlenecks, and substantial graduate mismatch \parencite{ncpc2024,oecd2025,housingcommission2024}. The paper does not estimate the welfare loss from those constraints. It shows that the tuition gain and the probability of congestion arise from the same allocation decision. A complete policy evaluation must therefore ask not only how many students were enrolled, but where capacity expanded and who bore the resulting costs.
+
+% =====================================================================
+\appendix
+\section{Pre-treatment diagnostics for every specification}
+\label{app:pretrends}
+% =====================================================================
+
+Table~\ref{tab:all-pretrends} reports a common set of diagnostics for every outcome and donor pool used in the paper. Pre RMSPE is the root mean squared treated-minus-synthetic gap in the three pre-treatment years. The fake-onset test moves treatment to 2020/21 and uses only the original pre-period. The final column jointly tests the two non-reference leads in an unweighted two-way fixed-effects event study. Taught master's, research master's, and both field groups fail to reject a common pretrend at five percent. The undergraduate panel rejects it.
+
+\begin{table}[H]
+\centering
+\caption{Pre-treatment fit, fake-onset tests, and joint lead tests.}
+\label{tab:all-pretrends}
+\small
+\resizebox{\textwidth}{!}{\input{analysis/results/pretrend_summary_table.tex}}
+\end{table}
+\noindent{\small\textit{Note.} Preferred specifications exclude India and China. Placebo standard errors use the leave-one-treated-unit-out jackknife. The undergraduate pretrend rejection is why that result is not used as causal confirmation.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{all_pretrend_event_paths.pdf}
+\caption{Event paths for the preferred taught, research, field, and undergraduate specifications.}
+\label{fig:all-event-paths}
+\end{figure}
+\noindent{\small\textit{Note.} Gaps are centred on 2018/19. Error bars are 95 percent leave-one-treated-unit-out jackknife intervals. The dashed line marks the 2021/22 onset.}
+
+% =====================================================================
+\section{Alternative control groups}
+\label{app:controls}
+% =====================================================================
+
+The preferred donor pool removes India and China because their post-pandemic growth is unusually large and unrelated to the European Union fee shock. Table~\ref{tab:control-families} tests broader donor definitions. The previously flagged set additionally removes Qatar, Pakistan, Saudi Arabia, Macao, and Bahrain. The regional exclusions remove all available donors in the named region. The estimated effect remains positive in every case and ranges from 13.43 to 20.08. Excluding the previously flagged set produces 20.08 with p equal to 0.007 and slightly improves pre-treatment fit. No single regional family determines the sign or scale of the result.
+
+\begin{table}[H]
+\centering
+\caption{Taught master's estimates under alternative control groups.}
+\label{tab:control-families}
+\small
+\resizebox{\textwidth}{!}{\input{analysis/results/alternative_control_groups_table.tex}}
+\end{table}
+\noindent{\small\textit{Note.} Estimates are a first-principles implementation of the synthetic difference-in-differences objective with leave-one-treated-unit-out jackknife inference. It reproduces the maintained package estimate closely. The small difference for the preferred estimate, 19.27 here compared with 19.10 in Table~\ref{tab:taught-sdid}, reflects the package's final weight-sparsification step.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{alternative_control_groups.pdf}
+\caption{Preferred taught master's estimate across donor-pool families.}
+\label{fig:control-families}
+\end{figure}
+
+Table~\ref{tab:leave-one-donor} reports targeted leave-one-donor checks. The first five rows remove the largest or substantively important donors from the full pool. The remaining rows remove the most heavily weighted donors one at a time from the preferred pool. The preferred estimate stays between 19.22 and 20.03.
+
+\begin{table}[H]
+\centering
+\caption{Leave-one-donor sensitivity.}
+\label{tab:leave-one-donor}
+\small
+\resizebox{0.82\textwidth}{!}{\input{analysis/results/leave_one_donor_out_table.tex}}
+\end{table}
+
+% =====================================================================
+\section{Reproducibility note}
+% =====================================================================
+
+The main estimates use the maintained \texttt{synthdid} implementation of \textcite{arkhangelsky2021}. The accompanying analysis reconstructs the unit weights, time weights, event paths, placebo timing, donor-family exclusions, and leave-one-treated-unit-out jackknife directly from the Higher Education Authority panels. Zero-only donor rows are removed before estimation. All European Union treated rows are retained so that the estimand remains the average response across the 26 treated origins. The first-principles estimates are used for diagnostics and are compared with the package values wherever final sparsification creates a small numerical difference.
+
+% =====================================================================
+\begingroup
+\def\\url#1{\url{#1}}
+\bibliographystyle{apalike}
+\bibliography{references_compile}
+\endgroup
+
+\end{document}
